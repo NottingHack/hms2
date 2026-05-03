@@ -6,6 +6,7 @@ use App\Jobs\Gatekeeper\ZoneOccupantResetJob;
 use App\Jobs\Membership\AuditYoungHackersJob;
 use App\Jobs\Membership\RetentionEmailJob;
 use App\Jobs\PostGitDeployedJob;
+use App\Jobs\Printers\PrinterJobChecksJob;
 use HMS\Facades\Features;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -49,4 +50,10 @@ if (Features::isEnabled('retention_email')) {
     Artisan::command('hms:members:retentionEmail', function () {
         RetentionEmailJob::dispatchSync();
     })->describe('Email members shortly after becoming members');
+}
+
+if (Features::isEnabled('printers')) {
+    Artisan::command('hms:printers:jobs:check', function () {
+        PrinterJobChecksJob::dispatchSync();
+    })->describe('Confirm the status of printer jobs');
 }

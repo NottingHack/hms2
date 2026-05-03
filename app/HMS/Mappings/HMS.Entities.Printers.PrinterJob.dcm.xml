@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping
+    xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+    xmlns:gedmo="http://gediminasm.org/schemas/orm/doctrine-extensions-mapping"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+			http://doctrine-project.org/schemas/orm/doctrine-mapping
+			https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd
+			http://gediminasm.org/schemas/orm/doctrine-extensions-mapping
+			https://raw.githubusercontent.com/doctrine-extensions/DoctrineExtensions/main/lib/Gedmo/Mapping/Driver/Xml/schema.xsd"
+    >
+  <entity
+      name="HMS\Entities\Printers\PrinterJob"
+      table="printer_jobs"
+      repository-class="HMS\Repositories\Printers\Doctrine\DoctrinePrinterJobRepository"
+      >
+    <id name="jobId" type="integer" unique="true">
+      <generator strategy="AUTO"/>
+    </id>
+
+    <field name="ippJobId" type="integer"/>
+    <field name="status" type="integer"/>
+    <field name="jobName" type="string"/>
+    <field name="pagesA4Black" type="integer"/>
+    <field name="pagesA4Colour" type="integer"/>
+    <field name="pagesA3Black" type="integer"/>
+    <field name="pagesA3Colour" type="integer"/>
+    <field name="deletedAt" type="datetime" nullable="true"/>
+
+    <field name="createdAt" type="datetime">
+      <gedmo:timestampable on="create"/>
+    </field>
+    <field name="updatedAt" type="datetime">
+      <gedmo:timestampable on="update"/>
+    </field>
+
+    <many-to-one field="user" target-entity="HMS\Entities\User">
+      <join-column
+          name="user_id"
+          referenced-column-name="id"
+          nullable="false"
+          />
+    </many-to-one>
+
+    <many-to-one field="printer" target-entity="HMS\Entities\Printers\Printer">
+      <join-column
+          name="printer_id"
+          referenced-column-name="printer_id"
+          />
+    </many-to-one>
+
+    <gedmo:soft-deleteable field-name="deletedAt" time-aware="false"/>
+  </entity>
+</doctrine-mapping>

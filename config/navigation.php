@@ -69,6 +69,31 @@ return [
                 ],
             ],
         ],
+        'printers' => [
+            'text' => 'Printers',
+            'permissions' => ['printers.print'],
+            'feature' => 'printers',
+            'links' => [
+                'index' => [
+                    'text' => '<i class="far fa-print fa-fw"></i> Printers',
+                    'route' => 'printing.index',
+                    'match' => 'printing.index',
+                    'permissions' => ['printers.print'],
+                ],
+                'jobs' => [
+                    'text' => '<i class="far fa-history fa-fw"></i> Job History',
+                    'route' => 'printing.jobs',
+                    'match' => 'printing.jobs',
+                    'permissions' => ['printers.print'],
+                ],
+                'webprint' => [
+                    'text' => '<i class="fas fa-file-pdf fa-fw"></i> Web Print',
+                    'route' => 'printing.webprint',
+                    'match' => 'printing.webprint',
+                    'permissions' => ['printers.print'],
+                ],
+            ],
+        ],
         'codes' => [
             'text' => 'Space Access',
             'route' => 'gatekeeper.accessCodes',

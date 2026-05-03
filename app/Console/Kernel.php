@@ -14,6 +14,7 @@ use App\Jobs\Membership\AuditYoungHackersJob;
 use App\Jobs\Membership\RetentionEmailJob;
 use App\Jobs\Snackspace\LogDebtJob;
 use App\Jobs\Snackspace\MemberDebtNotificationJob;
+use App\Jobs\Printers\PrinterJobChecksJob;
 use HMS\Facades\Features;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
@@ -79,6 +80,10 @@ class Kernel extends ConsoleKernel
                      ->weekdays()
                      ->dailyAt('11:00');
         }
+
+        if (Features::isEnabled('printers')) {
+            $schedule->job(new PrinterJobChecksJob)->everyMinute();
+        };
     }
 
     /**

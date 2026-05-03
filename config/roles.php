@@ -151,6 +151,8 @@ return [
         'forms.edit',
         'forms.viewResponses',
         'forms.index',
+        'printers.print',
+        'printers.edit',
     ],
 
     /*
@@ -284,6 +286,7 @@ return [
                 'phones.edit.self',
                 'phones.view.directory.limited',
                 'forms.index',
+                'printers.print',
             ],
         ],
         'member.temporarybanned' => [
@@ -558,6 +561,7 @@ return [
                 'phones.edit.all',
                 'phones.view.all',
                 'phones.view.directory.all',
+                'printers.edit',
             ],
         ],
     ],

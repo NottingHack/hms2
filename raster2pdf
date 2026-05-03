@@ -1,0 +1,4 @@
+#!/bin/sh
+
+/usr/lib/cups/filter/rastertopdf 0 root 0 1 0 < "$1" > "$1.pdf"
+mv "$1.pdf" "$1"

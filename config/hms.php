@@ -33,6 +33,7 @@ return [
         'retention_email' => env('FEATURE_RETENTION_EMAIL', false),
         'phones' => env('FEATURE_PHONES', false),
         'forms' => env('FEATURE_FORMS', false),
+        'printers' => env('FEATURE_PRINTERS', false),
     ],
 
     /*
@@ -60,6 +61,37 @@ return [
     */
     'team_slack_webhook' => env('TEAM_SLACK_WEBHOOK', false),
     'trustees_slack_webhook' => env('TRUSTEE_SLACK_WEBHOOK', false),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Printing options
+    |--------------------------------------------------------------------------
+    | ipp.username and password are used to authenticate with the remote CUPS server.
+    | key is used to create JWT which is used to identify the printer and user.
+    */
+    'printers' => [
+        'ipp' => [
+            'username' => env('PRINTERS_IPP_USERNAME', null),
+            'password' => env('PRINTERS_IPP_PASSWORD', null),
+            'curlOptions' => [
+                [
+                    'key' => CURLOPT_SSL_VERIFYPEER,
+                    'value' => env('PRINTERS_CURLOPT_VERIFYPEER', false),
+                ],
+                [
+                    'key' => CURLOPT_SSL_VERIFYHOST,
+                    'value' => env('PRINTERS_CURLOPT_VERIFYHOST', false),
+                ]
+            ]
+        ],
+
+        'key' => env('PRINTERS_KEY', null),
+
+        'filters' => [
+            'raster2pdf' => env('PRINTERS_FILTER_RASTER2PDF', '/usr/bin/raster2pdf'),
+            'pdfinfo' => env('PRINTERS_FILTER_PDFINFO', '/usr/bin/pdfinfo'),
+        ]
+    ],
 
     /*
     |--------------------------------------------------------------------------

@@ -228,7 +228,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('projects/{project}/tort', [ProjectController::class, 'tort'])
         ->name('projects.tort');
     Route::post('projects/{project}/tort', [ProjectController::class, 'performTort'])
-         ->name('projects.tort');
+         ->name('projects.performTort');
     Route::patch('projects/{project}/clear-tort', [ProjectController::class, 'clearTort'])
         ->name('projects.clearTort');
     Route::get('projects/{project}/print', [ProjectController::class, 'printLabel'])->name('projects.print');

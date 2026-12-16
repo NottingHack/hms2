@@ -5,7 +5,7 @@
 @section('content')
 <div class="container">
   <p>Please enter the reason for requesting removal. This will be included in the email after the project details.</p>
-  <form class="form-group" role="form" method="POST" action="{{ route('projects.tort', $project->getId()) }}">
+  <form class="form-group" role="form" method="POST" action="{{ route('projects.performTort', $project->getId()) }}">
     @csrf
 
     <div class="form-group">

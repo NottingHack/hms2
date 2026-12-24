@@ -137,7 +137,7 @@ class AsteriskController extends Controller
     {
         $validated = $request->validate([
             'Event' => 'required|string',
-            'Source' => 'required|string',
+            'Source' => 'nullable|string', // ConfBridge will do this
             'Destination' => 'required|string',
             'StartTime' => 'required|date_format:Y-m-d H:i:s',
             'AnswerTime' => 'nullable|date_format:Y-m-d H:i:s',
@@ -148,6 +148,10 @@ class AsteriskController extends Controller
         ]);
 
         if ($validated['Event'] !== 'Cdr') {
+            return response()->json(null, Response::HTTP_NOT_ACCEPTABLE);
+        }
+
+        if ($validated['Destination'] === 's' || !$validated['Source']) {
             return response()->json(null, Response::HTTP_NOT_ACCEPTABLE);
         }
 

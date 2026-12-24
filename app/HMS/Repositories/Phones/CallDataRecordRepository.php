@@ -7,7 +7,7 @@ use HMS\Entities\Phones\CallDataRecord;
 interface CallDataRecordRepository
 {
     /**
-     * Paginate all phone calls
+     * Paginate all phone calls.
      *
      * @param int $perPage
      * @param string $pageName
@@ -17,7 +17,7 @@ interface CallDataRecordRepository
     public function paginateAll($perPage = 100, $pageName = 'page');
 
     /**
-     * Paginate calls by a specific phone number
+     * Paginate calls by a specific phone number.
      *
      * @param string $number
      * @param int $perPage

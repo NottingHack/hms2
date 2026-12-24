@@ -7,7 +7,6 @@ use Carbon\Carbon;
 use HMS\Entities\Phones\CallDataRecord;
 use HMS\Entities\Phones\CallDispositionType;
 use HMS\Entities\Phones\ExtensionType;
-use HMS\Entities\Phones\PhoneRecord;
 use HMS\Repositories\Phones\CallDataRecordRepository;
 use HMS\Repositories\Phones\PhoneExtensionRepository;
 use Illuminate\Http\Request;
@@ -19,7 +18,6 @@ class AsteriskController extends Controller
      * @var PhoneExtensionRepository
      */
     protected $phoneExtensionRepository;
-
 
     /**
      * @var CallDataRecordRepository
@@ -144,14 +142,14 @@ class AsteriskController extends Controller
             'EndTime' => 'required|date_format:Y-m-d H:i:s',
             'Duration' => 'required|integer',
             'BillableSeconds' => 'required|integer',
-            'Disposition' => 'string|uppercase'
+            'Disposition' => 'string|uppercase',
         ]);
 
         if ($validated['Event'] !== 'Cdr') {
             return response()->json(null, Response::HTTP_NOT_ACCEPTABLE);
         }
 
-        if ($validated['Destination'] === 's' || !$validated['Source']) {
+        if ($validated['Destination'] === 's' || ! $validated['Source']) {
             return response()->json(null, Response::HTTP_NOT_ACCEPTABLE);
         }
 
@@ -169,5 +167,4 @@ class AsteriskController extends Controller
 
         return response()->json(null, Response::HTTP_NO_CONTENT);
     }
-
 }

@@ -28,7 +28,7 @@ class DoctrineCallDataRecordRepository extends EntityRepository implements CallD
     }
 
     /**
-     * Paginate calls by a specific phone number
+     * Paginate calls by a specific phone number.
      *
      * @param string $number
      * @param int $perPage
@@ -58,5 +58,4 @@ class DoctrineCallDataRecordRepository extends EntityRepository implements CallD
         $this->_em->persist($cdr);
         $this->_em->flush();
     }
-
 }

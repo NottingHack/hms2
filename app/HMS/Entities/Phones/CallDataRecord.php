@@ -3,7 +3,6 @@
 namespace HMS\Entities\Phones;
 
 use Carbon\Carbon;
-use HMS\Entities\Phones\CallDispositionType;
 
 class CallDataRecord
 {
@@ -13,56 +12,56 @@ class CallDataRecord
     protected $id;
 
     /**
-     * The caller as dialed
+     * The caller as dialed.
      *
      * @var string|null
      */
     protected $source;
 
     /**
-     * The recipient as dialed
+     * The recipient as dialed.
      *
      * @var string|null
      */
     protected $destination;
 
     /**
-     * The call disposition (answered / busy / etc)
+     * The call disposition (answered / busy / etc).
      *
      * @var int
      */
     protected $disposition;
 
     /**
-     * Call start date and time
+     * Call start date and time.
      *
      * @var Carbon
      */
     protected $startDateTime;
 
     /**
-     * Answered date and time
+     * Answered date and time.
      *
      * @var Carbon|null
      */
     protected $answeredDateTime;
 
     /**
-     * End date and time
+     * End date and time.
      *
      * @var Carbon
      */
     protected $endDateTime;
 
     /**
-     * Call duration
+     * Call duration.
      *
      * @var int
      */
     protected $durationSeconds;
 
     /**
-     * Billable seconds
+     * Billable seconds.
      *
      * @var int
      */

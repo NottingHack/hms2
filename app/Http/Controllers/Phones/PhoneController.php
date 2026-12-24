@@ -3,14 +3,12 @@
 namespace App\Http\Controllers\Phones;
 
 use App\Http\Controllers\Controller;
-use HMS\Entities\Phones\CallDataRecord;
-use HMS\Entities\Phones\CallDispositionType;
 use HMS\Entities\Phones\ExtensionCategory;
 use HMS\Entities\Phones\ExtensionType;
 use HMS\Entities\Phones\PhoneExtension;
 use HMS\Repositories\MetaRepository;
-use HMS\Repositories\Phones\PhoneExtensionRepository;
 use HMS\Repositories\Phones\CallDataRecordRepository;
+use HMS\Repositories\Phones\PhoneExtensionRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;

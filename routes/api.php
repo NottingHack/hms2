@@ -181,7 +181,7 @@ Route::name('client.')->prefix('cc')->middleware('client')->group(function () {
     Route::get('phones/dialplan', [AsteriskController::class, 'dialplan'])
         ->name('phones.dialplan');
     Route::post('phones/reporting/cdr', [AsteriskController::class, 'callDataReport'])
-        ->name('phones.reporting/cdr');
+        ->name('phones.reporting.cdr');
 });
 
 Route::name('webhook.')->group(function () {

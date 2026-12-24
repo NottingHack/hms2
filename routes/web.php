@@ -253,6 +253,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('phones/delete/{extension}', [PhoneController::class, 'deleteExtension'])->name('phones.extensions.delete');
     Route::get('phones/edit/{extension}', [PhoneController::class, 'editExtension'])->name('phones.extensions.edit');
     Route::post('phones/edit/{extension}', [PhoneController::class, 'updateExtension'])->name('phones.extensions.update');
+    Route::get('phones/cdr/{extension}', [PhoneController::class, 'cdr'])->name('phones.extensions.cdr');
 
     // Banking
     Route::name('banking.')->group(function () {

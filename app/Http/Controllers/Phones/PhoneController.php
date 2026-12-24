@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\Phones;
 
 use App\Http\Controllers\Controller;
+use HMS\Entities\Phones\CallDataRecord;
+use HMS\Entities\Phones\CallDispositionType;
 use HMS\Entities\Phones\ExtensionCategory;
 use HMS\Entities\Phones\ExtensionType;
 use HMS\Entities\Phones\PhoneExtension;
 use HMS\Repositories\MetaRepository;
 use HMS\Repositories\Phones\PhoneExtensionRepository;
+use HMS\Repositories\Phones\CallDataRecordRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -20,6 +23,11 @@ class PhoneController extends Controller
     protected $phoneExtensionRepository;
 
     /**
+     * @var CallDataRecordRepository
+     */
+    protected $callDataRecordRepository;
+
+    /**
      * @var MetaRepository
      */
     protected $metaRepository;
@@ -29,9 +37,11 @@ class PhoneController extends Controller
      */
     public function __construct(
         PhoneExtensionRepository $phoneExtensionRepository,
+        CallDataRecordRepository $callDataRecordRepository,
         MetaRepository $metaRepository
     ) {
         $this->phoneExtensionRepository = $phoneExtensionRepository;
+        $this->callDataRecordRepository = $callDataRecordRepository;
         $this->metaRepository = $metaRepository;
 
         $this->middleware('feature:phones');
@@ -228,6 +238,13 @@ class PhoneController extends Controller
             ]);
     }
 
+    /**
+     * Delete an extension.
+     *
+     * @param PhoneExtension $extension
+     *
+     * @return \Illuminate\Http\Response
+     */
     public function deleteExtension(PhoneExtension $extension)
     {
         if (! ($extension->getUser() == Auth::user() && Gate::allows('phones.edit.self')) &&
@@ -240,5 +257,30 @@ class PhoneController extends Controller
         $this->phoneExtensionRepository->delete($extension);
 
         return redirect()->route('phones.extensions');
+    }
+
+    /**
+     * View the call data records for an extension.
+     *
+     * @param PhoneExtension $extension
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function cdr(PhoneExtension $extension)
+    {
+        if (! ($extension->getUser() == Auth::user() && Gate::allows('phones.view.directory.limited')) &&
+            Gate::denies('phones.view.directory.all')) {
+            flash('Unauthorized')->error();
+
+            return redirect()->route('phones.extensions');
+        }
+
+        $records = $this->callDataRecordRepository->paginateByNumber($extension->getExtension(), 100);
+
+        return view('phones.cdr')
+            ->with([
+                'records' => $records,
+                'extension' => $extension,
+            ]);
     }
 }

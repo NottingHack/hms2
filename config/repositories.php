@@ -87,6 +87,7 @@ return [
         'Instrumentation\Service',
         'Instrumentation\Temperature',
         'Phones\PhoneExtension',
+        'Phones\CallDataRecord',
         'Forms\Form',
         'Forms\FormResponse',
     ],

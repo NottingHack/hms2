@@ -3,7 +3,11 @@
 namespace App\Http\Controllers\Api\Phones;
 
 use App\Http\Controllers\Controller;
+use Carbon\Carbon;
+use HMS\Entities\Phones\CallDataRecord;
+use HMS\Entities\Phones\CallDispositionType;
 use HMS\Entities\Phones\ExtensionType;
+use HMS\Repositories\Phones\CallDataRecordRepository;
 use HMS\Repositories\Phones\PhoneExtensionRepository;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -16,14 +20,22 @@ class AsteriskController extends Controller
     protected $phoneExtensionRepository;
 
     /**
+     * @var CallDataRecordRepository
+     */
+    protected $callDataRecordRepository;
+
+    /**
      * Create a new Asterisk Controller instance.
      *
      * @param PhoneExtensionRepository $phoneExtensionrepository
+     * @param CallDataRecordRepository $callDataRecordRepository
      */
     public function __construct(
-        PhoneExtensionRepository $phoneExtensionRepository
+        PhoneExtensionRepository $phoneExtensionRepository,
+        CallDataRecordRepository $callDataRecordRepository
     ) {
         $this->phoneExtensionRepository = $phoneExtensionRepository;
+        $this->callDataRecordRepository = $callDataRecordRepository;
 
         $this->middleware('feature:phones');
     }
@@ -115,6 +127,43 @@ class AsteriskController extends Controller
 
         $extension->setMappedNumber($validated['target']);
         $this->phoneExtensionRepository->save($extension);
+
+        return response()->json(null, Response::HTTP_NO_CONTENT);
+    }
+
+    public function callDataReport(Request $request)
+    {
+        $validated = $request->validate([
+            'Event' => 'required|string',
+            'Source' => 'nullable|string', // ConfBridge will do this
+            'Destination' => 'required|string',
+            'StartTime' => 'required|date_format:Y-m-d H:i:s',
+            'AnswerTime' => 'nullable|date_format:Y-m-d H:i:s',
+            'EndTime' => 'required|date_format:Y-m-d H:i:s',
+            'Duration' => 'required|integer',
+            'BillableSeconds' => 'required|integer',
+            'Disposition' => 'string|uppercase',
+        ]);
+
+        if ($validated['Event'] !== 'Cdr') {
+            return response()->json(null, Response::HTTP_NOT_ACCEPTABLE);
+        }
+
+        if ($validated['Destination'] === 's' || ! $validated['Source']) {
+            return response()->json(null, Response::HTTP_NOT_ACCEPTABLE);
+        }
+
+        $record = new CallDataRecord()
+            ->setSource($validated['Source'])
+            ->setDestination($validated['Destination'])
+            ->setStartDateTime(new Carbon($validated['StartTime']))
+            ->setAnsweredDateTime($validated['AnswerTime'] ? new Carbon($validated['AnswerTime']) : null)
+            ->setEndDateTime(new Carbon($validated['EndTime']))
+            ->setDurationSeconds((int) $validated['Duration'])
+            ->setBillableSeconds((int) $validated['BillableSeconds'])
+            ->setDisposition(CallDispositionType::STRING_TYPES[$validated['Disposition']]);
+
+        $this->callDataRecordRepository->save($record);
 
         return response()->json(null, Response::HTTP_NO_CONTENT);
     }

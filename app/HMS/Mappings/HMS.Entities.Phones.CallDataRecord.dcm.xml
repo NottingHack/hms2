@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Phones\CallDataRecord"
+          table="phone_cdr"
+          repository-class="HMS\Repositories\Phones\Doctrine\DoctrineCallDataRecordRepository">
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+
+    <field name="source" type="string" length="15"/>
+    <field name="destination" type="string" length="15"/>
+    <field name="disposition" type="integer">
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </field>
+    <field name="startDateTime" type="datetime"/>
+    <field name="answeredDateTime" type="datetime" nullable="true"/>
+    <field name="endDateTime" type="datetime"/>
+    <field name="durationSeconds" type="integer">
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </field>
+    <field name="billableSeconds" type="integer">
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </field>
+  </entity>
+</doctrine-mapping>

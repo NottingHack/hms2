@@ -13,7 +13,7 @@ class DoctrineElectricMeterRepository extends EntityRepository implements Electr
      *
      * @return ElectricMeter[]
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }

@@ -13,7 +13,7 @@ class DoctrineSensorBatteryRepository extends EntityRepository implements Sensor
      *
      * @return SensorBattery[]
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }

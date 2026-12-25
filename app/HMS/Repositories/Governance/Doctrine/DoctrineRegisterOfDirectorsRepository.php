@@ -15,7 +15,7 @@ class DoctrineRegisterOfDirectorsRepository extends EntityRepository implements 
     /**
      * @return RegisterOfDirectors[]
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findBy(
             [],
@@ -53,7 +53,7 @@ class DoctrineRegisterOfDirectorsRepository extends EntityRepository implements 
      *
      * @return \Illuminate\Pagination\LengthAwarePaginator
      */
-    public function paginateAll($perPage = 15, $pageName = 'page')
+    public function paginateAll(int $perPage = 15, string $pageName = 'page')
     {
         $query = $this->createQueryBuilder('rod')
             ->orderBy('rod.startedAt', 'ASC')

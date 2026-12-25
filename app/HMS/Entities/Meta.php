@@ -4,11 +4,11 @@ namespace HMS\Entities;
 
 use Carbon\Carbon;
 use HMS\Traits\Entities\SoftDeletable;
-use LaravelDoctrine\Extensions\Timestamps\Timestamps;
+use HMS\Traits\Entities\Timestampable;
 
 class Meta
 {
-    use SoftDeletable, Timestamps;
+    use SoftDeletable, Timestampable;
 
     /**
      * @var string

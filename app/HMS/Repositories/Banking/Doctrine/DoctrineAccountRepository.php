@@ -24,7 +24,7 @@ class DoctrineAccountRepository extends EntityRepository implements AccountRepos
     /**
      * @return Account[]
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }

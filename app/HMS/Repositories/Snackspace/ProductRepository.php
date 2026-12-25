@@ -28,7 +28,7 @@ interface ProductRepository
      *
      * @return \Illuminate\Pagination\LengthAwarePaginator
      */
-    public function paginateAll($perPage = 15, $pageName = 'page');
+    public function paginateAll(int $perPage = 15, string $pageName = 'page');
 
     /**
      * @param string $queryString

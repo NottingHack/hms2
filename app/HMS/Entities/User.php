@@ -3,6 +3,7 @@
 namespace HMS\Entities;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Exception;
 use HMS\Auth\KerberosPasswordStore;
 use HMS\Auth\PasswordStore;
@@ -24,8 +25,8 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
 use LaravelDoctrine\ACL\Contracts\HasPermissions as HasPermissionsContract;
 use LaravelDoctrine\ACL\Contracts\HasRoles as HasRoleContract;
-use LaravelDoctrine\ACL\Permissions\HasPermissions;
-use LaravelDoctrine\ACL\Roles\HasRoles;
+use LaravelDoctrine\ACL\Permissions\WithPermissions;
+use LaravelDoctrine\ACL\Roles\WithRoles;
 use LaravelDoctrine\ORM\Notifications\Notifiable;
 
 class User implements
@@ -38,8 +39,8 @@ class User implements
 {
     use CanResetPassword,
         Notifiable,
-        HasRoles,
-        HasPermissions,
+        WithRoles,
+        WithPermissions,
         SoftDeletable,
         Timestampable,
         Authorizable,
@@ -295,7 +296,7 @@ class User implements
     /**
      * @return \Doctrine\Common\Collections\Collection|Role[]
      */
-    public function getRoles()
+    public function getRoles(): Collection|array
     {
         return $this->roles;
     }
@@ -303,7 +304,7 @@ class User implements
     /**
      * @return \Doctrine\Common\Collections\Collection|\LaravelDoctrine\ACL\Permissions\Permission[]
      */
-    public function getPermissions()
+    public function getPermissions(): Collection|array
     {
         // user's don't directly have permissions, only via their roles
         return new ArrayCollection();

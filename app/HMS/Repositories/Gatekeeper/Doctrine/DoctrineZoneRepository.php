@@ -13,7 +13,7 @@ class DoctrineZoneRepository extends EntityRepository implements ZoneRepository
      *
      * @return Zone[]
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }

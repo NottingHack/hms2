@@ -18,7 +18,7 @@ class DoctrineAccessLogRepository extends EntityRepository implements AccessLogR
      *
      * @return array The entities.
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }

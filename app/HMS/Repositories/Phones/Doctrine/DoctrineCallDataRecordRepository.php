@@ -19,7 +19,7 @@ class DoctrineCallDataRecordRepository extends EntityRepository implements CallD
      *
      * @return null|CallDataRecord[]
      */
-    public function paginateAll($perPage = 100, $pageName = 'page')
+    public function paginateAll(int $perPage = 100, string $pageName = 'page')
     {
         $q = parent::createQueryBuilder('phone_cdr');
         $q = $q->getQuery();

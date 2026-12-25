@@ -13,8 +13,6 @@ class Version20190708042840_add_induction_request_to_meta extends AbstractMigrat
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $now = Carbon::now();
 
         $this->addSql(
@@ -27,8 +25,6 @@ class Version20190708042840_add_induction_request_to_meta extends AbstractMigrat
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql(
             'DELETE FROM meta WHERE `key` = \'induction_request_html\''
         );

@@ -5,18 +5,19 @@ namespace HMS\Entities;
 use App\Notifications\NotificationSensitivityInterface;
 use App\Notifications\NotificationSensitivityType;
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use HMS\Helpers\Discord;
 use HMS\Traits\Entities\SoftDeletable;
 use HMS\Traits\Entities\Timestampable;
 use Illuminate\Support\Facades\Crypt;
 use LaravelDoctrine\ACL\Contracts\Permission;
 use LaravelDoctrine\ACL\Contracts\Role as RoleContract;
-use LaravelDoctrine\ACL\Permissions\HasPermissions;
+use LaravelDoctrine\ACL\Permissions\WithPermissions;
 use LaravelDoctrine\ORM\Notifications\Notifiable;
 
 class Role implements RoleContract
 {
-    use HasPermissions, SoftDeletable, Timestampable, Notifiable;
+    use WithPermissions, SoftDeletable, Timestampable, Notifiable;
 
     /*
      * Member roles names.
@@ -233,7 +234,7 @@ class Role implements RoleContract
     /**
      * @return \Doctrine\Common\Collections\Collection|Permission[]
      */
-    public function getPermissions()
+    public function getPermissions(): Collection|array
     {
         return $this->permissions;
     }

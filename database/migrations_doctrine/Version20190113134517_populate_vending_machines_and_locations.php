@@ -98,8 +98,6 @@ class Version20190113134517_populate_vending_machines_and_locations extends Abst
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         foreach ($this->vendingMachines as [$id, $description, $type, $connection, $address]) {
             $this->addSql(
                 "INSERT INTO vending_machines (id, description, type, connection, address) VALUES ($id, '$description', '$type', '$connection', '$address')"
@@ -118,8 +116,6 @@ class Version20190113134517_populate_vending_machines_and_locations extends Abst
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         foreach ($this->vendingLocations as [$id, $vending_machine_id, $encoding, $name]) {
             $this->addSql(
                 "DELETE FROM vending_locations WHERE id = $id"

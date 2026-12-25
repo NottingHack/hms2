@@ -13,8 +13,6 @@ class Version20170711081031_populate_doors extends AbstractMigration
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $now = Carbon::now();
         $doors = [
             [1, 'Upstairs inner Gatekeeper door', 'UP-INNER', 'LOCKED', $now, 1],
@@ -35,8 +33,6 @@ class Version20170711081031_populate_doors extends AbstractMigration
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql(
             'DELETE FROM doors WHERE id IN (1, 2, 3)'
         );

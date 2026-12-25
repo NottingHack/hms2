@@ -26,7 +26,7 @@ class DoctrineBuildingRepository extends EntityRepository implements BuildingRep
      *
      * @return Building[]
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }

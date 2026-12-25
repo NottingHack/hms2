@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Tools\Tool" table="tools" repository-class="HMS\Repositories\Tools\Doctrine\DoctrineToolRepository">
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="name" type="string" length="20" unique="true"/>
+    <field name="displayName" type="string" length="100"/>
+    <field name="status" type="string" length="20"/>
+    <field name="restrictions" type="string" length="20"/>
+    <field name="statusText" type="string" column="status_text" nullable="true"/>
+    <field name="pph" type="integer"/>
+    <field name="bookingLength" type="integer" column="booking_length"/>
+    <field name="lengthMax" type="integer" column="length_max"/>
+    <field name="bookingsMax" type="integer" column="bookings_max"/>
+    <field name="hidden" type="boolean">
+      <options>
+        <option name="default">0</option>
+      </options>
+    </field>
+    <field name="transactionTypeOverride" type="string" column="transaction_type_override" length="255" nullable="true"/>
+    <one-to-many field="bookings" target-entity="HMS\Entities\Tools\Booking" mapped-by="tool"/>
+  </entity>
+</doctrine-mapping>

@@ -43,14 +43,14 @@ class Product
     /**
      * @var \Doctrine\Common\Collections\Collection|VendingLocation[]
      */
-    protected $vendingLoactions;
+    protected $vendingLocations;
 
     /**
      * A Product constructor.
      */
     public function __construct()
     {
-        $this->vendingLoactions = new ArrayCollection();
+        $this->vendingLocations = new ArrayCollection();
     }
 
     /**
@@ -166,19 +166,19 @@ class Product
     /**
      * @return \Doctrine\Common\Collections\Collection|VendingLocation[]
      */
-    public function getVendingLoaction()
+    public function getVendingLocations()
     {
-        return $this->vendingLoactions;
+        return $this->vendingLocations;
     }
 
     /**
-     * @param \Doctrine\Common\Collections\Collection|VendingLocation[] $vendingLoactions
+     * @param \Doctrine\Common\Collections\Collection|VendingLocation[] $vendingLocations
      *
      * @return self
      */
-    public function setVendingLoaction($vendingLoactions)
+    public function setVendingLocations($vendingLocations)
     {
-        $this->vendingLoactions = $vendingLoactions;
+        $this->vendingLocations = $vendingLocations;
 
         return $this;
     }

@@ -23,7 +23,7 @@ return [
     'managers' => [
         'default' => [
             'dev' => env('APP_DEBUG', false),
-            'meta' => env('DOCTRINE_METADATA', 'annotations'),
+            'meta' => 'xml',
             'connection' => env('DB_CONNECTION', 'mysql'),
             'namespaces' => [
                 'HMS\Entities',

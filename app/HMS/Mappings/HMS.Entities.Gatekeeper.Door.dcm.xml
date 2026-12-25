@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Gatekeeper\Door" table="doors" repository-class="HMS\Repositories\Gatekeeper\Doctrine\DoctrineDoorRepository">
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="description" type="string" length="100"/>
+    <field name="shortName" type="string" length="16"/>
+    <field name="state" type="string" length="20"/>
+    <field name="stateChange" type="datetime"/>
+    <many-to-one field="sideAZone" target-entity="HMS\Entities\Gatekeeper\Zone">
+      <join-column name="side_a_zone_id" referenced-column-name="id"/>
+    </many-to-one>
+    <many-to-one field="sideBZone" target-entity="HMS\Entities\Gatekeeper\Zone">
+      <join-column name="side_b_zone_id" referenced-column-name="id"/>
+    </many-to-one>
+    <many-to-many field="bells" target-entity="HMS\Entities\Gatekeeper\Bell" inversed-by="doors">
+      <join-table name="door_bell">
+        <join-columns>
+          <join-column name="door_id" referenced-column-name="id"/>
+        </join-columns>
+        <inverse-join-columns>
+          <join-column name="bell_id" referenced-column-name="id"/>
+        </inverse-join-columns>
+      </join-table>
+    </many-to-many>
+  </entity>
+</doctrine-mapping>

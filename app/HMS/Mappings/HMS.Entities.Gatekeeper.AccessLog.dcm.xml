@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:gedmo="http://gediminasm.org/schemas/orm/doctrine-extensions-mapping" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Gatekeeper\AccessLog" table="access_logs" repository-class="HMS\Repositories\Gatekeeper\Doctrine\DoctrineAccessLogRepository">
+    <indexes>
+      <index name="access_time_index" columns="access_time"/>
+    </indexes>
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="accessTime" type="datetime">
+      <gedmo:timestampable on="create"/>
+    </field>
+    <field name="rfidSerial" type="string" length="50" nullable="true"/>
+    <field name="pin" type="string" length="12" nullable="true"/>
+    <field name="accessResult" type="integer">
+      <options>
+        <option name="default">0</option>
+      </options>
+    </field>
+    <field name="deniedReason" type="string" length="100" nullable="true"/>
+    <many-to-one field="user" target-entity="HMS\Entities\User"/>
+    <many-to-one field="door" target-entity="HMS\Entities\Gatekeeper\Door"/>
+    <many-to-one field="enteredZone" target-entity="HMS\Entities\Gatekeeper\Zone"/>
+  </entity>
+</doctrine-mapping>

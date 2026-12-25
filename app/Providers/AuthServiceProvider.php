@@ -44,6 +44,8 @@ class AuthServiceProvider extends ServiceProvider
             now()->addDays((int) config('hms.passport_personal_access_token_expire_days', 20))
         );
 
+        Passport::authorizationView('vendor.passport.authorize');
+
         if (! $this->app->environment('local')) {
             Gate::define('viewLogViewer', function (?User $user) {
                 return $user?->can('logViewer.view') ?? false;

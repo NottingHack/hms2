@@ -4,7 +4,6 @@ namespace HMS\Entities;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Exception;
 use HMS\Auth\KerberosPasswordStore;
 use HMS\Auth\PasswordStore;
 use HMS\Entities\Banking\Account;
@@ -243,7 +242,8 @@ class User implements
     public function getAuthPassword()
     {
         if (App::make(PasswordStore::class) instanceof KerberosPasswordStore) {
-            throw new Exception('Not Supported');
+            // Kerberos holds the password. Laravel reads this on login and treats empty as no hash.
+            return '';
         }
 
         return $this->getPassword();

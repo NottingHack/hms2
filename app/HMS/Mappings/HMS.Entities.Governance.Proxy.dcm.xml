@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:gedmo="http://gediminasm.org/schemas/orm/doctrine-extensions-mapping" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Governance\Proxy" table="proxies" repository-class="HMS\Repositories\Governance\Doctrine\DoctrineProxyRepository">
+    <unique-constraints>
+      <unique-constraint name="duplicate_principal_idx" columns="meeting_id,principal_id"/>
+    </unique-constraints>
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="createdAt" type="datetime">
+      <gedmo:timestampable on="create"/>
+    </field>
+    <field name="updatedAt" type="datetime">
+      <gedmo:timestampable on="update"/>
+    </field>
+    <many-to-one field="meeting" target-entity="HMS\Entities\Governance\Meeting" inversed-by="proxies"/>
+    <many-to-one field="principal" target-entity="HMS\Entities\User"/>
+    <many-to-one field="proxy" target-entity="HMS\Entities\User" fetch="EAGER"/>
+  </entity>
+</doctrine-mapping>

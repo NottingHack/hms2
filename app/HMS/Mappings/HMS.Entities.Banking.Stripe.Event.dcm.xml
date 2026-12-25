@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:gedmo="http://gediminasm.org/schemas/orm/doctrine-extensions-mapping" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Banking\Stripe\Event" table="stripe_events" repository-class="HMS\Repositories\Banking\Stripe\Doctrine\DoctrineEventRepository">
+    <id name="id" type="string" length="140">
+      <generator strategy="NONE"/>
+    </id>
+    <field name="handledAt" type="datetime" nullable="true"/>
+    <field name="createdAt" type="datetime">
+      <gedmo:timestampable on="create"/>
+    </field>
+    <field name="updatedAt" type="datetime">
+      <gedmo:timestampable on="update"/>
+    </field>
+  </entity>
+</doctrine-mapping>

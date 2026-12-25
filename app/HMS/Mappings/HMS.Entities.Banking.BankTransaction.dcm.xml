@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Banking\BankTransaction" table="bank_transactions" repository-class="HMS\Repositories\Banking\Doctrine\DoctrineBankTransactionRepository">
+    <unique-constraints>
+      <unique-constraint name="duplicate_idx" columns="bank_id,transaction_date,description,amount"/>
+    </unique-constraints>
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="transactionDate" type="date"/>
+    <field name="description" type="string" length="255"/>
+    <field name="amount" type="integer"/>
+    <many-to-one field="bank" target-entity="HMS\Entities\Banking\Bank"/>
+    <many-to-one field="account" target-entity="HMS\Entities\Banking\Account"/>
+    <many-to-one field="transaction" target-entity="HMS\Entities\Snackspace\Transaction"/>
+  </entity>
+</doctrine-mapping>

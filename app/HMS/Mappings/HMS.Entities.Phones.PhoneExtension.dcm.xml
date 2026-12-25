@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Phones\PhoneExtension" table="phone_extensions" repository-class="HMS\Repositories\Phones\Doctrine\DoctrinePhoneExtensionRepository">
+    <unique-constraints>
+      <unique-constraint name="duplicate_idx" columns="extension"/>
+    </unique-constraints>
+    <id name="extension" type="string" length="8">
+      <generator strategy="NONE"/>
+    </id>
+    <field name="phoneword" type="string" length="8" nullable="true"/>
+    <field name="description" type="string"/>
+    <field name="type" type="string" length="16"/>
+    <field name="category" type="string" length="16"/>
+    <field name="sipPassword" type="string" length="32" nullable="true"/>
+    <field name="mappedNumber" type="string" length="12" nullable="true"/>
+    <field name="hidden" type="boolean">
+      <options>
+        <option name="default">0</option>
+      </options>
+    </field>
+    <many-to-one field="user" target-entity="HMS\Entities\User"/>
+  </entity>
+</doctrine-mapping>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Gatekeeper\ZoneOccupancyLog" table="zone_occupancy_logs" repository-class="HMS\Repositories\Gatekeeper\Doctrine\DoctrineZoneOccupancyLogRepository">
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="timeExited" type="datetime" nullable="true"/>
+    <field name="timeEntered" type="datetime" nullable="true"/>
+    <many-to-one field="zone" target-entity="HMS\Entities\Gatekeeper\Zone"/>
+    <many-to-one field="user" target-entity="HMS\Entities\User"/>
+  </entity>
+</doctrine-mapping>

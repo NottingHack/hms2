@@ -53,3 +53,10 @@ report.html
 porter.yml
 .phpactor.json
 phpstan.neon
+
+### Laravel Boost, recreated by php artisan boost:install ###
+/.agents/skills
+/.claude/skills
+/.codex/config.toml
+/.mcp.json
+/AGENTS.md

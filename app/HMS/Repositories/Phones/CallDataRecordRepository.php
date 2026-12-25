@@ -14,7 +14,7 @@ interface CallDataRecordRepository
      *
      * @return null|CallDataRecord[]
      */
-    public function paginateAll($perPage = 100, $pageName = 'page');
+    public function paginateAll(int $perPage = 100, string $pageName = 'page');
 
     /**
      * Paginate calls by a specific phone number.

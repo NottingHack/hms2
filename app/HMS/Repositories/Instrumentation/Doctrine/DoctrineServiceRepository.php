@@ -13,7 +13,7 @@ class DoctrineServiceRepository extends EntityRepository implements ServiceRepos
      *
      * @return array The entities.
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }

@@ -38,7 +38,7 @@ class HmsUserProvider extends DoctrineUserProvider
     }
 
     // overridden because we don't store the password on the user, we use an PasswordStore to check it instead
-    public function validateCredentials(IlluminateAuthenticatable $user, array $credentials)
+    public function validateCredentials(IlluminateAuthenticatable $user, array $credentials): bool
     {
         return $this->passwordStore->checkPassword($user->getUsername(), $credentials['password']);
     }

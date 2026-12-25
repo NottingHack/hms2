@@ -12,8 +12,6 @@ class Version20190113152311_correct_user_account_mapping extends AbstractMigrati
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE user DROP FOREIGN KEY FK_8D93D64986C91FE5');
         $this->addSql('DROP INDEX IDX_8D93D64986C91FE5 ON user');
         $this->addSql('ALTER TABLE user CHANGE acccount_id account_id INT UNSIGNED DEFAULT NULL');
@@ -26,8 +24,6 @@ class Version20190113152311_correct_user_account_mapping extends AbstractMigrati
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE user DROP FOREIGN KEY FK_8D93D6499B6B5FBA');
         $this->addSql('DROP INDEX IDX_8D93D6499B6B5FBA ON user');
         $this->addSql('ALTER TABLE user CHANGE account_id acccount_id INT UNSIGNED DEFAULT NULL');

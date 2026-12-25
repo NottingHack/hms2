@@ -16,7 +16,7 @@ class DoctrineRfidTagRepository extends EntityRepository implements RfidTagRepos
     /**
      * @return RfidTag[]
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }

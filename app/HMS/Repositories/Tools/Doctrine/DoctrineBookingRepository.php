@@ -4,6 +4,7 @@ namespace HMS\Repositories\Tools\Doctrine;
 
 use Carbon\Carbon;
 use Doctrine\Common\Collections\Criteria;
+use Doctrine\Common\Collections\Order;
 use Doctrine\ORM\EntityRepository;
 use HMS\Entities\Tools\Booking;
 use HMS\Entities\Tools\BookingType;
@@ -33,7 +34,7 @@ class DoctrineBookingRepository extends EntityRepository implements BookingRepos
                     $expr->eq('tool', $tool)
                 )
             )
-            ->orderBy(['start' => Criteria::ASC])
+            ->orderBy(['start' => Order::Ascending])
             ->setMaxResults(1);
 
         $results = $this->matching($criteria);
@@ -60,7 +61,7 @@ class DoctrineBookingRepository extends EntityRepository implements BookingRepos
                     $expr->eq('tool', $tool)
                 )
             )
-            ->orderBy(['start' => Criteria::ASC])
+            ->orderBy(['start' => Order::Ascending])
             ->setMaxResults(1);
 
         $results = $this->matching($criteria);
@@ -98,7 +99,7 @@ class DoctrineBookingRepository extends EntityRepository implements BookingRepos
                     )
                 )
             )
-            ->orderBy(['start' => Criteria::ASC]);
+            ->orderBy(['start' => Order::Ascending]);
 
         return $this->matching($criteria)->toArray();
     }
@@ -146,7 +147,7 @@ class DoctrineBookingRepository extends EntityRepository implements BookingRepos
                     $expr->gte('end', $now)
                 )
             )
-            ->orderBy(['start' => Criteria::ASC]);
+            ->orderBy(['start' => Order::Ascending]);
 
         // return $this->count($criteria); // cant do this https://github.com/doctrine/orm/issues/7523
         return $this->matching($criteria)->count(); // however this actually does the count on the db side
@@ -286,7 +287,7 @@ class DoctrineBookingRepository extends EntityRepository implements BookingRepos
                     $expr->gte('end', $now)
                 )
             )
-            ->orderBy(['start' => Criteria::ASC]);
+            ->orderBy(['start' => Order::Ascending]);
 
         return $this->matching($criteria)->toArray();
     }

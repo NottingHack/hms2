@@ -20,8 +20,6 @@ class Version20200518202400_alter_zone_building extends AbstractMigration
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE zones ADD building_id INT UNSIGNED DEFAULT NULL');
         $this->addSql('ALTER TABLE zones ADD CONSTRAINT FK_85CAB1684D2A7E12 FOREIGN KEY (building_id) REFERENCES buildings (id)');
         $this->addSql('CREATE INDEX IDX_85CAB1684D2A7E12 ON zones (building_id)');
@@ -36,8 +34,6 @@ class Version20200518202400_alter_zone_building extends AbstractMigration
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE zones DROP FOREIGN KEY FK_85CAB1684D2A7E12');
         $this->addSql('DROP INDEX IDX_85CAB1684D2A7E12 ON zones');
         $this->addSql('ALTER TABLE zones DROP building_id');

@@ -13,7 +13,7 @@ class DoctrineLightLevelRepository extends EntityRepository implements LightLeve
      *
      * @return LightLevel[]
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }

@@ -20,7 +20,7 @@ class DoctrinePhoneExtensionRepository extends EntityRepository implements Phone
      *
      * @return null|PhoneExtension[]
      */
-    public function paginateAll($perPage = 100, $pageName = 'page')
+    public function paginateAll(int $perPage = 100, string $pageName = 'page')
     {
         $q = parent::createQueryBuilder('phone_extensions');
         $q = $q->getQuery();

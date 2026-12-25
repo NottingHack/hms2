@@ -12,8 +12,6 @@ class Version20190626181021_alter_zone_id_to_signed extends AbstractMigration
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('SET foreign_key_checks = 0');
 
         $this->addSql('ALTER TABLE doors DROP FOREIGN KEY FK_5E5B762A49451B7F');
@@ -46,8 +44,6 @@ class Version20190626181021_alter_zone_id_to_signed extends AbstractMigration
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('SET foreign_key_checks = 0');
 
         // shift zone id's down by one

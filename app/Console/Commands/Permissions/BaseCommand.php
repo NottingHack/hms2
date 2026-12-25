@@ -6,8 +6,8 @@ use Doctrine\ORM\EntityManagerInterface;
 use HMS\Entities\Role;
 use HMS\Repositories\RoleRepository;
 use Illuminate\Console\Command;
+use LaravelDoctrine\ACL\PermissionManager;
 use LaravelDoctrine\ACL\Permissions\Permission;
-use LaravelDoctrine\ACL\Permissions\PermissionManager;
 
 abstract class BaseCommand extends Command
 {

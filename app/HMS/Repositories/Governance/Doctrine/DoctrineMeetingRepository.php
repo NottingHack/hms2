@@ -4,6 +4,7 @@ namespace HMS\Repositories\Governance\Doctrine;
 
 use Carbon\Carbon;
 use Doctrine\Common\Collections\Criteria;
+use Doctrine\Common\Collections\Order;
 use Doctrine\ORM\EntityRepository;
 use HMS\Entities\Governance\Meeting;
 use HMS\Repositories\Governance\MeetingRepository;
@@ -25,7 +26,7 @@ class DoctrineMeetingRepository extends EntityRepository implements MeetingRepos
         $expr = Criteria::expr();
         $criteria = Criteria::create()
             ->where($expr->gte('startTime', $now))
-            ->orderBy(['startTime' => Criteria::ASC])
+            ->orderBy(['startTime' => Order::Ascending])
             ->setMaxResults(1);
 
         $results = $this->matching($criteria);
@@ -76,7 +77,7 @@ class DoctrineMeetingRepository extends EntityRepository implements MeetingRepos
      *
      * @return Meeting[]
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findBy([], ['startTime' => 'DESC']);
     }
@@ -98,7 +99,7 @@ class DoctrineMeetingRepository extends EntityRepository implements MeetingRepos
      *
      * @return \Illuminate\Pagination\LengthAwarePaginator
      */
-    public function paginateAll($perPage = 15, $pageName = 'page')
+    public function paginateAll(int $perPage = 15, string $pageName = 'page')
     {
         $query = $this->createQueryBuilder('o')->orderBy('o.startTime', 'DESC')->getQuery();
 

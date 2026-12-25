@@ -12,8 +12,6 @@ class Version20190528052801_alter_produt_short_description extends AbstractMigra
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE products CHANGE short_description short_description VARCHAR(255) NOT NULL');
     }
 
@@ -22,8 +20,6 @@ class Version20190528052801_alter_produt_short_description extends AbstractMigra
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE products CHANGE short_description short_description VARCHAR(255) DEFAULT NULL COLLATE utf8mb4_unicode_ci');
     }
 }

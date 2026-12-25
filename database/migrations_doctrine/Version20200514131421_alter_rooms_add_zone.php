@@ -35,8 +35,6 @@ class Version20200514131421_alter_rooms_add_zone extends AbstractMigration
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE rooms ADD zone_id INT DEFAULT NULL');
         $this->addSql('ALTER TABLE rooms ADD CONSTRAINT FK_7CA11A969F2C3FAB FOREIGN KEY (zone_id) REFERENCES zones (id)');
         $this->addSql('CREATE INDEX IDX_7CA11A969F2C3FAB ON rooms (zone_id)');
@@ -51,8 +49,6 @@ class Version20200514131421_alter_rooms_add_zone extends AbstractMigration
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE rooms DROP FOREIGN KEY FK_7CA11A969F2C3FAB');
         $this->addSql('DROP INDEX IDX_7CA11A969F2C3FAB ON rooms');
         $this->addSql('ALTER TABLE rooms DROP zone_id');

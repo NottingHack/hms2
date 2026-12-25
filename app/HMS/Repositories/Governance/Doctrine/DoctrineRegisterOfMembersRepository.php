@@ -15,7 +15,7 @@ class DoctrineRegisterOfMembersRepository extends EntityRepository implements Re
     /**
      * @return RegisterOfMembers[]
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findBy(
             [],
@@ -53,7 +53,7 @@ class DoctrineRegisterOfMembersRepository extends EntityRepository implements Re
      *
      * @return \Illuminate\Pagination\LengthAwarePaginator
      */
-    public function paginateAll($perPage = 15, $pageName = 'page')
+    public function paginateAll(int $perPage = 15, string $pageName = 'page')
     {
         $query = $this->createQueryBuilder('rom')
             ->orderBy('rom.lastname', 'ASC')

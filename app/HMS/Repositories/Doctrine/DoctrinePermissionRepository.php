@@ -13,7 +13,7 @@ class DoctrinePermissionRepository extends EntityRepository implements Permissio
      *
      * @return array The entities.
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }

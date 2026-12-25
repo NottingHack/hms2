@@ -16,7 +16,7 @@ class DoctrineVendingMachineRepository extends EntityRepository implements Vendi
      *
      * @return VendingMachine[]
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }

@@ -15,7 +15,7 @@ interface PhoneExtensionRepository
      *
      * @return null|PhoneExtension[]
      */
-    public function paginateAll($perPage = 100, $pageName = 'page');
+    public function paginateAll(int $perPage = 100, string $pageName = 'page');
 
     /**
      * Paginate extensions of a specific user.

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Doctrine\ORM\Mapping\Driver\XmlDriver;
 use HMS\Auth\PasswordStore;
 use HMS\Auth\PasswordStoreManager;
 use HMS\Facades\Features;
@@ -10,6 +11,7 @@ use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use LaravelDoctrine\ORM\Configuration\MetaData\MetaDataManager;
 use Stripe\Stripe;
 
 class AppServiceProvider extends ServiceProvider
@@ -23,6 +25,13 @@ class AppServiceProvider extends ServiceProvider
             $passwordStoreManager = new PasswordStoreManager($app);
 
             return $passwordStoreManager->driver();
+        });
+
+        // Doctrine's XSD rejects the gedmo: elements in our mappings, so turn its validation off.
+        $this->app->resolving(MetaDataManager::class, function (MetaDataManager $manager) {
+            $manager->extend('xml', function (array $settings) {
+                return new XmlDriver($settings['paths'], XmlDriver::DEFAULT_FILE_EXTENSION, false);
+            });
         });
     }
 

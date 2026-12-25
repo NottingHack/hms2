@@ -12,8 +12,6 @@ class Version20190623211302_zero_credit_limit extends AbstractMigration
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql(
             'UPDATE meta SET `value` = 0 WHERE `key` = \'member_credit_limit\''
         );
@@ -28,8 +26,6 @@ class Version20190623211302_zero_credit_limit extends AbstractMigration
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql(
             'UPDATE meta SET `value` = 2000 WHERE `key` = \'member_credit_limit\''
         );

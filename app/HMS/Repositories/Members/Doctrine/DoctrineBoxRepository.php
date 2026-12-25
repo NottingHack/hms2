@@ -19,7 +19,7 @@ class DoctrineBoxRepository extends EntityRepository implements BoxRepository
      *
      * @return int Total number of boxes INUSE
      */
-    public function count(array $criteria = [])
+    public function count(array $criteria = []): int
     {
         return parent::count($criteria);
     }

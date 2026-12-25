@@ -12,8 +12,6 @@ class Version20230425175640_add_discord_username extends AbstractMigration
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE profile ADD discord_username VARCHAR(32) DEFAULT NULL');
     }
 
@@ -22,8 +20,6 @@ class Version20230425175640_add_discord_username extends AbstractMigration
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE profile DROP discord_username');
     }
 }

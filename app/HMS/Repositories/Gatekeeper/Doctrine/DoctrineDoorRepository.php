@@ -13,7 +13,7 @@ class DoctrineDoorRepository extends EntityRepository implements DoorRepository
      *
      * @return array The entities.
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }

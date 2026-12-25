@@ -19,7 +19,7 @@ class DoctrineBankTransactionRepository extends EntityRepository implements Bank
      *
      * @return array
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }

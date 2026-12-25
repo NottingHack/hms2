@@ -4,6 +4,7 @@ namespace HMS\Repositories\Gatekeeper\Doctrine;
 
 use Carbon\Carbon;
 use Doctrine\Common\Collections\Criteria;
+use Doctrine\Common\Collections\Order;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\Query\Expr\Join;
 use HMS\Entities\Gatekeeper\BookableArea;
@@ -164,7 +165,7 @@ class DoctrineTemporaryAccessBookingRepository extends EntityRepository implemen
             ->addCriteria($this->byUser($user))
             ->andWhere($expr->lt('temporaryAccessBooking.start', ':before'))
             ->andWhere($expr->eq('bookableArea.building', ':building'))
-            ->orderBy('temporaryAccessBooking.end', Criteria::DESC)
+            ->orderBy('temporaryAccessBooking.end', 'DESC')
             ->setMaxResults(1);
 
         $q = $qb->setParameter('building', $building)
@@ -300,7 +301,7 @@ class DoctrineTemporaryAccessBookingRepository extends EntityRepository implemen
                     $expr->gt('end', $start)
                 )
             )
-            ->orderBy(['start' => Criteria::ASC]);
+            ->orderBy(['start' => Order::Ascending]);
 
         return $criteria;
     }

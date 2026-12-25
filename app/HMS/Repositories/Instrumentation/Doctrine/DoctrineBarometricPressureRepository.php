@@ -25,7 +25,7 @@ class DoctrineBarometricPressureRepository extends EntityRepository implements B
      */
     public function save(BarometricPressure $barometricPressure)
     {
-        $this->_em->persist($barometricPressure);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($barometricPressure);
+        $this->getEntityManager()->flush();
     }
 }

@@ -84,7 +84,7 @@ class DoctrineTemporaryAccessBookingRepository extends EntityRepository implemen
             ->andWhere($expr->gte('temporaryAccessBooking.end', ':now'))
             ->getDQL();
 
-        $qb1 = $this->_em->createQueryBuilder();
+        $qb1 = $this->getEntityManager()->createQueryBuilder();
         $qb1->select('b AS building')
             ->addSelect('(' . $subQuery . ') AS booking_count')
             ->from(Building::class, 'b');
@@ -267,8 +267,8 @@ class DoctrineTemporaryAccessBookingRepository extends EntityRepository implemen
      */
     public function save(TemporaryAccessBooking $temporaryAccessBooking)
     {
-        $this->_em->persist($temporaryAccessBooking);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($temporaryAccessBooking);
+        $this->getEntityManager()->flush();
     }
 
     /**
@@ -278,8 +278,8 @@ class DoctrineTemporaryAccessBookingRepository extends EntityRepository implemen
      */
     public function remove(TemporaryAccessBooking $temporaryAccessBooking)
     {
-        $this->_em->remove($temporaryAccessBooking);
-        $this->_em->flush();
+        $this->getEntityManager()->remove($temporaryAccessBooking);
+        $this->getEntityManager()->flush();
     }
 
     /**

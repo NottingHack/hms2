@@ -90,7 +90,7 @@ class DoctrineFormResponseRepository extends EntityRepository implements FormRes
      */
     public function save(FormResponse $formResponse)
     {
-        $this->_em->persist($formResponse);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($formResponse);
+        $this->getEntityManager()->flush();
     }
 }

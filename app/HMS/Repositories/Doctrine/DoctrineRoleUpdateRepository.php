@@ -90,7 +90,7 @@ class DoctrineRoleUpdateRepository extends EntityRepository implements RoleUpdat
      */
     public function save(RoleUpdate $roleUpdate)
     {
-        $this->_em->persist($roleUpdate);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($roleUpdate);
+        $this->getEntityManager()->flush();
     }
 }

@@ -58,7 +58,7 @@ class DoctrineDebtRepository extends EntityRepository implements DebtRepository
      */
     public function save(Debt $debt)
     {
-        $this->_em->persist($debt);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($debt);
+        $this->getEntityManager()->flush();
     }
 }

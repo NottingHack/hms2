@@ -25,7 +25,7 @@ class DoctrineTemperatureRepository extends EntityRepository implements Temperat
      */
     public function save(Temperature $temperature)
     {
-        $this->_em->persist($temperature);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($temperature);
+        $this->getEntityManager()->flush();
     }
 }

@@ -71,7 +71,7 @@ class DoctrineRegisterOfDirectorsRepository extends EntityRepository implements 
      */
     public function save(RegisterOfDirectors $registerOfDirectors)
     {
-        $this->_em->persist($registerOfDirectors);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($registerOfDirectors);
+        $this->getEntityManager()->flush();
     }
 }

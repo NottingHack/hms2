@@ -90,7 +90,7 @@ class DoctrineAccountRepository extends EntityRepository implements AccountRepos
      */
     public function save(Account $account)
     {
-        $this->_em->persist($account);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($account);
+        $this->getEntityManager()->flush();
     }
 }

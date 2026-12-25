@@ -18,8 +18,8 @@ class DoctrineLinkRepository extends EntityRepository implements LinkRepository
      */
     public function save(Link $link)
     {
-        $this->_em->persist($link);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($link);
+        $this->getEntityManager()->flush();
     }
 
     /**
@@ -29,7 +29,7 @@ class DoctrineLinkRepository extends EntityRepository implements LinkRepository
      */
     public function remove(Link $link)
     {
-        $this->_em->remove($link);
-        $this->_em->flush();
+        $this->getEntityManager()->remove($link);
+        $this->getEntityManager()->flush();
     }
 }

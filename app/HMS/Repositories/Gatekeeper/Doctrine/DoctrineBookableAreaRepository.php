@@ -56,8 +56,8 @@ class DoctrineBookableAreaRepository extends EntityRepository implements Bookabl
      */
     public function save(BookableArea $bookableArea)
     {
-        $this->_em->persist($bookableArea);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($bookableArea);
+        $this->getEntityManager()->flush();
     }
 
     /**
@@ -67,7 +67,7 @@ class DoctrineBookableAreaRepository extends EntityRepository implements Bookabl
      */
     public function remove(BookableArea $bookableArea)
     {
-        $this->_em->remove($bookableArea);
-        $this->_em->flush();
+        $this->getEntityManager()->remove($bookableArea);
+        $this->getEntityManager()->flush();
     }
 }

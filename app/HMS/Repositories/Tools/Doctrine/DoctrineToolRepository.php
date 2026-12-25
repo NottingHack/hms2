@@ -23,8 +23,8 @@ class DoctrineToolRepository extends EntityRepository implements ToolRepository
      */
     public function save(Tool $tool)
     {
-        $this->_em->persist($tool);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($tool);
+        $this->getEntityManager()->flush();
     }
 
     /**
@@ -34,7 +34,7 @@ class DoctrineToolRepository extends EntityRepository implements ToolRepository
      */
     public function remove(Tool $tool)
     {
-        $this->_em->remove($tool);
-        $this->_em->flush();
+        $this->getEntityManager()->remove($tool);
+        $this->getEntityManager()->flush();
     }
 }

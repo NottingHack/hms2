@@ -25,7 +25,7 @@ class DoctrineSensorBatteryRepository extends EntityRepository implements Sensor
      */
     public function save(SensorBattery $sensorBattery)
     {
-        $this->_em->persist($sensorBattery);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($sensorBattery);
+        $this->getEntityManager()->flush();
     }
 }

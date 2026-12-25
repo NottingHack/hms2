@@ -37,7 +37,7 @@ class DoctrineZoneRepository extends EntityRepository implements ZoneRepository
      */
     public function save(Zone $zone)
     {
-        $this->_em->persist($zone);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($zone);
+        $this->getEntityManager()->flush();
     }
 }

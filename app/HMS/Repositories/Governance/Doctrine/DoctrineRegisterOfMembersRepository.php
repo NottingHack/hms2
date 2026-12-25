@@ -71,7 +71,7 @@ class DoctrineRegisterOfMembersRepository extends EntityRepository implements Re
      */
     public function save(RegisterOfMembers $registerOfMembers)
     {
-        $this->_em->persist($registerOfMembers);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($registerOfMembers);
+        $this->getEntityManager()->flush();
     }
 }

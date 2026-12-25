@@ -20,7 +20,7 @@ class DoctrineFormRepository extends EntityRepository implements FormRepository
      */
     public function save(Form $form)
     {
-        $this->_em->persist($form);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($form);
+        $this->getEntityManager()->flush();
     }
 }

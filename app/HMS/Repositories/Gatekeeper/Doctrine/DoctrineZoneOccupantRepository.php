@@ -28,7 +28,7 @@ class DoctrineZoneOccupantRepository extends EntityRepository implements ZoneOcc
      */
     public function save(ZoneOccupant $zoneOccupant)
     {
-        $this->_em->persist($zoneOccupant);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($zoneOccupant);
+        $this->getEntityManager()->flush();
     }
 }

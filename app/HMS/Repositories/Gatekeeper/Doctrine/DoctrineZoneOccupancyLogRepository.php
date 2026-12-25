@@ -15,7 +15,7 @@ class DoctrineZoneOccupancyLogRepository extends EntityRepository implements Zon
      */
     public function save(ZoneOccupancyLog $zoneOccupancyLog)
     {
-        $this->_em->persist($zoneOccupancyLog);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($zoneOccupancyLog);
+        $this->getEntityManager()->flush();
     }
 }

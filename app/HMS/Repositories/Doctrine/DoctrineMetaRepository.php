@@ -69,8 +69,8 @@ class DoctrineMetaRepository extends EntityRepository implements MetaRepository
             $meta->create($key);
         }
         $meta->setValue($value);
-        $this->_em->persist($meta);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($meta);
+        $this->getEntityManager()->flush();
     }
 
     /**
@@ -84,8 +84,8 @@ class DoctrineMetaRepository extends EntityRepository implements MetaRepository
     {
         $meta = parent::findOneByKey($key);
         if ($meta) {
-            $this->_em->remove($meta);
-            $this->_em->flush();
+            $this->getEntityManager()->remove($meta);
+            $this->getEntityManager()->flush();
         }
     }
 }

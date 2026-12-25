@@ -37,7 +37,7 @@ class DoctrineElectricMeterRepository extends EntityRepository implements Electr
      */
     public function save(ElectricMeter $electricMeter)
     {
-        $this->_em->persist($electricMeter);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($electricMeter);
+        $this->getEntityManager()->flush();
     }
 }

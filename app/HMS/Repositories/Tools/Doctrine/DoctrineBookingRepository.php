@@ -298,8 +298,8 @@ class DoctrineBookingRepository extends EntityRepository implements BookingRepos
      */
     public function save(Booking $booking)
     {
-        $this->_em->persist($booking);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($booking);
+        $this->getEntityManager()->flush();
     }
 
     /**
@@ -309,7 +309,7 @@ class DoctrineBookingRepository extends EntityRepository implements BookingRepos
      */
     public function remove(Booking $booking)
     {
-        $this->_em->remove($booking);
-        $this->_em->flush();
+        $this->getEntityManager()->remove($booking);
+        $this->getEntityManager()->flush();
     }
 }

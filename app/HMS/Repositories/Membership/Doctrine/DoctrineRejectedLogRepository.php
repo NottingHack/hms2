@@ -26,7 +26,7 @@ class DoctrineRejectedLogRepository extends EntityRepository implements Rejected
      */
     public function save(RejectedLog $rejectedLog)
     {
-        $this->_em->persist($rejectedLog);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($rejectedLog);
+        $this->getEntityManager()->flush();
     }
 }

@@ -38,7 +38,7 @@ class DoctrineVendingMachineRepository extends EntityRepository implements Vendi
      */
     public function save(VendingMachine $vendingMachine)
     {
-        $this->_em->persist($vendingMachine);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($vendingMachine);
+        $this->getEntityManager()->flush();
     }
 }

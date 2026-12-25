@@ -15,7 +15,7 @@ class DoctrineDummyClassRepository extends EntityRepository implements DummyClas
      */
     public function save(DummyClass $dummyClass)
     {
-        $this->_em->persist($dummyClass);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($dummyClass);
+        $this->getEntityManager()->flush();
     }
 }

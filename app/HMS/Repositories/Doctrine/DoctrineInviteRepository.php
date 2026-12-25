@@ -27,8 +27,8 @@ class DoctrineInviteRepository extends EntityRepository implements InviteReposit
             // Don't have a previous invite so create one
             $invite = new Invite();
             $invite->create($email);
-            $this->_em->persist($invite);
-            $this->_em->flush();
+            $this->getEntityManager()->persist($invite);
+            $this->getEntityManager()->flush();
         }
 
         return $invite;
@@ -122,9 +122,9 @@ class DoctrineInviteRepository extends EntityRepository implements InviteReposit
         $invites = $this->matching($criteria)->toArray();
 
         foreach ($invites as $invite) {
-            $this->_em->remove($invite);
+            $this->getEntityManager()->remove($invite);
         }
-        $this->_em->flush();
+        $this->getEntityManager()->flush();
     }
 
     /**
@@ -134,7 +134,7 @@ class DoctrineInviteRepository extends EntityRepository implements InviteReposit
      */
     public function remove(Invite $invite)
     {
-        $this->_em->remove($invite);
-        $this->_em->flush();
+        $this->getEntityManager()->remove($invite);
+        $this->getEntityManager()->flush();
     }
 }

@@ -72,8 +72,8 @@ class DoctrinePhoneExtensionRepository extends EntityRepository implements Phone
      */
     public function save(PhoneExtension $extension)
     {
-        $this->_em->persist($extension);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($extension);
+        $this->getEntityManager()->flush();
     }
 
     /**
@@ -83,7 +83,7 @@ class DoctrinePhoneExtensionRepository extends EntityRepository implements Phone
      */
     public function delete(PhoneExtension $extension)
     {
-        $this->_em->remove($extension);
-        $this->_em->flush();
+        $this->getEntityManager()->remove($extension);
+        $this->getEntityManager()->flush();
     }
 }

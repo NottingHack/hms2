@@ -72,8 +72,8 @@ class DoctrineRfidTagRepository extends EntityRepository implements RfidTagRepos
      */
     public function save(RfidTag $rfidTag)
     {
-        $this->_em->persist($rfidTag);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($rfidTag);
+        $this->getEntityManager()->flush();
     }
 
     /**
@@ -83,7 +83,7 @@ class DoctrineRfidTagRepository extends EntityRepository implements RfidTagRepos
      */
     public function remove(RfidTag $rfidTag)
     {
-        $this->_em->remove($rfidTag);
-        $this->_em->flush();
+        $this->getEntityManager()->remove($rfidTag);
+        $this->getEntityManager()->flush();
     }
 }

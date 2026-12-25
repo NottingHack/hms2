@@ -73,7 +73,7 @@ class DoctrineElectricReadingRepository extends EntityRepository implements Elec
      */
     public function save(ElectricReading $electricReading)
     {
-        $this->_em->persist($electricReading);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($electricReading);
+        $this->getEntityManager()->flush();
     }
 }

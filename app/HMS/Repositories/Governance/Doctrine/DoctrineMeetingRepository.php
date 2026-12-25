@@ -88,8 +88,8 @@ class DoctrineMeetingRepository extends EntityRepository implements MeetingRepos
      */
     public function save(Meeting $meeting)
     {
-        $this->_em->persist($meeting);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($meeting);
+        $this->getEntityManager()->flush();
     }
 
     /**

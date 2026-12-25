@@ -121,7 +121,7 @@ class DoctrineUsageRepository extends EntityRepository implements UsageRepositor
      */
     public function save(Usage $usage)
     {
-        $this->_em->persist($usage);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($usage);
+        $this->getEntityManager()->flush();
     }
 }

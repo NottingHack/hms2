@@ -37,7 +37,7 @@ class DoctrinePermissionRepository extends EntityRepository implements Permissio
      */
     public function save(Permission $permission)
     {
-        $this->_em->persist($permission);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($permission);
+        $this->getEntityManager()->flush();
     }
 }

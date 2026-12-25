@@ -83,8 +83,8 @@ class DoctrineProxyRepository extends EntityRepository implements ProxyRepositor
      */
     public function save(Proxy $proxy)
     {
-        $this->_em->persist($proxy);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($proxy);
+        $this->getEntityManager()->flush();
     }
 
     /**
@@ -94,7 +94,7 @@ class DoctrineProxyRepository extends EntityRepository implements ProxyRepositor
      */
     public function remove(Proxy $proxy)
     {
-        $this->_em->remove($proxy);
-        $this->_em->flush();
+        $this->getEntityManager()->remove($proxy);
+        $this->getEntityManager()->flush();
     }
 }

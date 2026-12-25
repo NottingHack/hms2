@@ -40,7 +40,7 @@ class DoctrineVendingLocationRepository extends EntityRepository implements Vend
      */
     public function save(VendingLocation $vendingLocation)
     {
-        $this->_em->persist($vendingLocation);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($vendingLocation);
+        $this->getEntityManager()->flush();
     }
 }

@@ -125,7 +125,7 @@ class DoctrineBoxRepository extends EntityRepository implements BoxRepository
      */
     public function save(Box $box)
     {
-        $this->_em->persist($box);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($box);
+        $this->getEntityManager()->flush();
     }
 }

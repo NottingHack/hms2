@@ -30,8 +30,8 @@ class DoctrineLabelTemplateRepository extends EntityRepository implements LabelT
      */
     public function save(LabelTemplate $labelTemplate)
     {
-        $this->_em->persist($labelTemplate);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($labelTemplate);
+        $this->getEntityManager()->flush();
     }
 
     /**
@@ -41,7 +41,7 @@ class DoctrineLabelTemplateRepository extends EntityRepository implements LabelT
      */
     public function remove(LabelTemplate $labelTemplate)
     {
-        $this->_em->remove($labelTemplate);
-        $this->_em->flush();
+        $this->getEntityManager()->remove($labelTemplate);
+        $this->getEntityManager()->flush();
     }
 }

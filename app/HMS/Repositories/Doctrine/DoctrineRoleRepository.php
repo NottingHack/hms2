@@ -130,8 +130,8 @@ class DoctrineRoleRepository extends EntityRepository implements RoleRepository
      */
     public function save(Role $role)
     {
-        $this->_em->persist($role);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($role);
+        $this->getEntityManager()->flush();
     }
 
     /**
@@ -143,8 +143,8 @@ class DoctrineRoleRepository extends EntityRepository implements RoleRepository
     {
         $role = $this->findOneByName($roleName);
         if (! is_null($role)) {
-            $this->_em->remove($role);
-            $this->_em->flush();
+            $this->getEntityManager()->remove($role);
+            $this->getEntityManager()->flush();
         }
     }
 }

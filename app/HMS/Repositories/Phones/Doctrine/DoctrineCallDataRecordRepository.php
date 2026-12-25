@@ -55,7 +55,7 @@ class DoctrineCallDataRecordRepository extends EntityRepository implements CallD
      */
     public function save(CallDataRecord $cdr)
     {
-        $this->_em->persist($cdr);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($cdr);
+        $this->getEntityManager()->flush();
     }
 }

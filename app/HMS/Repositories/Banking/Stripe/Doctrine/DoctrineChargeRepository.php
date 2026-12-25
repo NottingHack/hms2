@@ -29,8 +29,8 @@ class DoctrineChargeRepository extends EntityRepository implements ChargeReposit
      */
     public function save(Charge $charge)
     {
-        $this->_em->persist($charge);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($charge);
+        $this->getEntityManager()->flush();
 
         return $charge;
     }

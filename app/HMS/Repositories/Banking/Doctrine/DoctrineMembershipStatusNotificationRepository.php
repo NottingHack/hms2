@@ -51,7 +51,7 @@ class DoctrineMembershipStatusNotificationRepository extends EntityRepository im
      */
     public function save(MembershipStatusNotification $membershipStatusNotification)
     {
-        $this->_em->persist($membershipStatusNotification);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($membershipStatusNotification);
+        $this->getEntityManager()->flush();
     }
 }

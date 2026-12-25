@@ -37,7 +37,7 @@ class DoctrineDoorRepository extends EntityRepository implements DoorRepository
      */
     public function save(Door $door)
     {
-        $this->_em->persist($door);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($door);
+        $this->getEntityManager()->flush();
     }
 }

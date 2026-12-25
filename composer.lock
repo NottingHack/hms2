@@ -5228,21 +5228,21 @@
         },
         {
             "name": "lwk/vimbadmin-laravel-client",
-            "version": "1.2.8",
+            "version": "1.2.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dpslwk/vimbadmin-laravel-client.git",
-                "reference": "e526f418f716afd64fe5535dd49b88bb72f8bef0"
+                "reference": "6c33f83db7f56f93e65fbb770c7b37f867a30759"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dpslwk/vimbadmin-laravel-client/zipball/e526f418f716afd64fe5535dd49b88bb72f8bef0",
-                "reference": "e526f418f716afd64fe5535dd49b88bb72f8bef0",
+                "url": "https://api.github.com/repos/dpslwk/vimbadmin-laravel-client/zipball/6c33f83db7f56f93e65fbb770c7b37f867a30759",
+                "reference": "6c33f83db7f56f93e65fbb770c7b37f867a30759",
                 "shasum": ""
             },
             "require": {
                 "guzzlehttp/guzzle": "^7.0.1",
-                "illuminate/support": "^10.0|^11.0",
+                "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
                 "php": "^8.0",
                 "sainsburys/guzzle-oauth2-plugin": "^3.0",
                 "symfony/property-access": "^5.0|^6.0|^7.0|^8.0",
@@ -5283,9 +5283,10 @@
             ],
             "support": {
                 "issues": "https://github.com/dpslwk/vimbadmin-laravel-client/issues",
-                "source": "https://github.com/dpslwk/vimbadmin-laravel-client/tree/1.2.8"
+                "source": "https://github.com/dpslwk/vimbadmin-laravel-client/tree/1.2.9"
             },
-            "time": "2025-11-29T20:28:45+00:00"
+            "time": "2026-12-25T08:20:09+00:00",
+            "published-time": "2026-12-25T08:20:28+00:00"
         },
         {
             "name": "mailgun/mailgun-php",
@@ -17034,5 +17035,5 @@
         "ext-redis": "^5.0|^6.0"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

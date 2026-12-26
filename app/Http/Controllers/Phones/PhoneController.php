@@ -163,7 +163,6 @@ class PhoneController extends Controller
             'extension.numeric' => 'Phone numbers are numeric, hence the name.',
         ]);
 
-
         $extension = new PhoneExtension();
         $extension->setExtension($request->extension);
         $extension->setPhoneword($request->phoneword);

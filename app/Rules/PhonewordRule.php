@@ -12,7 +12,6 @@ class PhonewordRule implements ValidationRule
      */
     protected $extension;
 
-
     public function __construct(string $extension)
     {
         $this->extension = $extension;
@@ -35,6 +34,7 @@ class PhonewordRule implements ValidationRule
 
         if (strlen($value) !== strlen($this->extension)) {
             $fail('A phoneword should be the same length as the number.');
+
             return;
         }
 
@@ -54,6 +54,7 @@ class PhonewordRule implements ValidationRule
         foreach (str_split($this->extension) as $index => $digit) {
             if (! str_contains($digits[$digit], $value[$index])) {
                 $fail($value[$index] . ' is not a valid phoneword character for ' . $digit);
+
                 return;
             }
         }

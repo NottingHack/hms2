@@ -8,8 +8,6 @@ use HMS\Repositories\RoleRepository;
 use HMS\Repositories\UserRepository;
 use Illuminate\Mail\Events\MessageSent;
 use Symfony\Component\Mime\Email as MimeEmail;
-use Symfony\Component\Mime\Part\AbstractMultipartPart;
-use Symfony\Component\Mime\Part\TextPart;
 
 class LogSentMessage
 {
@@ -69,19 +67,12 @@ class LogSentMessage
             ->toArray();
         $subject = $originalMessage->getSubject();
 
-        $originalBody = $originalMessage->getBody();
-        if (! $originalBody instanceof AbstractMultipartPart) {
+        $body = $originalMessage->getHtmlBody();
+        if (! is_string($body)) {
             return;
         }
-        $part = collect($originalBody->getParts())
-            ->filter(fn ($tp) => $tp->getMediaSubtype() == 'html')
-            ->first();
-        if (! $part instanceof TextPart) {
-            return;
-        }
-        $body = $part->getBody();
 
-        $fullString = $originalMessage->toString();
+        $fullString = $this->withoutAttachmentContent($originalMessage)->toString();
 
         $email = new Email($toAddresses, $subject, $body, $fullString, $messageId);
 
@@ -96,5 +87,30 @@ class LogSentMessage
         }
 
         $this->emailRepository->save($email);
+    }
+
+    /**
+     * Get a copy of the message to log, that lists any attachments but does not hold their content.
+     * They can be large, or contain personal data.
+     *
+     * @param MimeEmail $message
+     *
+     * @return MimeEmail
+     */
+    protected function withoutAttachmentContent(MimeEmail $message): MimeEmail
+    {
+        if (empty($message->getAttachments())) {
+            return $message;
+        }
+
+        $copy = (new MimeEmail(clone $message->getHeaders()))
+            ->text($message->getTextBody())
+            ->html($message->getHtmlBody());
+
+        foreach ($message->getAttachments() as $attachment) {
+            $copy->attach('Attachment content not logged', $attachment->getFilename(), $attachment->getContentType());
+        }
+
+        return $copy;
     }
 }

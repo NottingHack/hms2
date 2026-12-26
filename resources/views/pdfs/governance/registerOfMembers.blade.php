@@ -23,12 +23,6 @@
       /*background-color: orange;*/
     }
 
-    #footer {
-      position: fixed;
-      left: -50px; bottom: -10px; right: -50px; height: 50px;
-      /*background-color: orange;*/
-    }
-
     h2 {
       font-size: 15px;
       margin-bottom: 0;
@@ -77,10 +71,6 @@
       page-break-before: auto;
     }
 
-    .page_number:before {
-      content: "Page " counter(page);
-    }
-
     .font-medium {
       font-weight: 500;
     }
@@ -104,10 +94,6 @@
 <body>
   <div id="header" align="center">
     <h2>Register Of Members for {{ config('branding.company_name') }} as of {{ today()->toDateString() }}</h2>
-  </div>
-
-  <div id="footer" align="center">
-    <p><span class="page_number"></span> of {{ $numPagesTotal }}</p>
   </div>
 
   <table width="100%" class="table" border="0">

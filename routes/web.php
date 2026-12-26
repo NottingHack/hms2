@@ -429,7 +429,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Register Of
         Route::get('register-of-members', [RegisterOfMembersController::class, 'index'])->name('registerOfMembers.index');
-        Route::get('register-of-members/pdf', [RegisterOfMembersController::class, 'pdf'])->name('registerOfMembers.pdf');
+        Route::post('register-of-members/pdf', [RegisterOfMembersController::class, 'pdf'])->name('registerOfMembers.pdf');
         Route::get('register-of-directors', [RegisterOfDirectorsController::class, 'index'])->name('registerOfDirectors.index');
         Route::get('register-of-directors/pdf', [RegisterOfDirectorsController::class, 'pdf'])->name('registerOfDirectors.pdf');
     });

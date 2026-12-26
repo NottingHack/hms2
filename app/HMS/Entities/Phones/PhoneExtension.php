@@ -280,7 +280,7 @@ class PhoneExtension
         $this->sipPasswordPlainText = $newPassword;
 
         $digest = $this->getExtension() . ':asterisk:' . $newPassword;
-        $this->sipPassword = 'SHA256:' . hash('sha256', $digest);
+        $this->sipPassword = 'SHA-256:' . hash('sha256', $digest);
 
         return $this;
     }

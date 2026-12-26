@@ -17,7 +17,7 @@ final class Version20261226005459_phones_extend_sip_password extends AbstractMig
     public function up(Schema $schema): void
     {
         $this->addSql(<<<'SQL'
-            ALTER TABLE phone_extensions CHANGE sip_password sip_password VARCHAR(128) DEFAULT NULL
+            ALTER TABLE phone_extensions CHANGE sip_password sip_password VARCHAR(255) DEFAULT NULL
         SQL);
     }
 

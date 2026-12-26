@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="container">
-  <div class="dropdown show">
+  <div class="dropdown show mt-2">
     <a class="btn btn-primary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
       Filter
     </a>
@@ -94,6 +94,7 @@
     Well, this is embarrassing. There aren't any extensions in the phone book currently. Why not be the first?
   </div>
   @endforelse
-  
+
+  @include ('phones.partials.logo')
 </div>
 @endsection

@@ -5,5 +5,6 @@
 @section('content')
 <div class="container">
   @include ('phones.partials.extension-form', ['submitButtonText' => 'Register Extension'])
+  @include ('phones.partials.logo')
 </div>
 @endsection

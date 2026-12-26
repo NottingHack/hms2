@@ -58,5 +58,6 @@
   @endif
   @endif
   Need more help? See <a href="{{ Meta::get('phones_help_link') }}">the documentation.</a>
+  @include ('phones.partials.logo')
 </div>
 @endsection

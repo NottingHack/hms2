@@ -67,5 +67,6 @@
   </div>
   @endforelse
 
+  @include ('phones.partials.logo')
 </div>
 @endsection

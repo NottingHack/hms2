@@ -10,6 +10,11 @@ abstract class ExtensionType
     public const SIP = 'SIP';
 
     /*
+     * WebRTC Extension
+     */
+    public const WEBRTC = 'WEBRTC';
+
+    /*
      * DECT Extension
      */
     public const DECT = 'DECT';
@@ -29,6 +34,7 @@ abstract class ExtensionType
      */
     public const TYPE_STRINGS = [
         self::SIP => 'SIP (VoIP)',
+        self::WEBRTC => 'WebRTC (VoIP)',
         self::DECT => 'DECT (Wireless Handset)',
         self::POTS => 'POTS (Analogue Voice via Copper Pair)',
         self::CUSTOM => 'Custom Asterisk Extension',

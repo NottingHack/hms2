@@ -153,7 +153,7 @@ class PhoneController extends Controller
         $this->validate($request, [
             'extension' => 'required|numeric|unique:HMS\Entities\Phones\PhoneExtension,extension|notin:999,112,111,101',
             'phoneword' => 'sometimes|max:6',
-            'type' => 'required|in:SIP,DECT,POTS,CUSTOM',
+            'type' => 'required|in:SIP,WEBRTC,DECT,POTS,CUSTOM',
             'description' => 'required|max:200',
             'category' => 'required|in:MEMBER,AREA,SERVICE',
         ], [
@@ -171,7 +171,7 @@ class PhoneController extends Controller
         $extension->setCategory($request->category);
         $extension->setHidden(isset($request->hidden));
 
-        if ($extension->getType() === 'SIP') {
+        if ($extension->getType() === ExtensionType::SIP || $extension->getType() == ExtensionType::WEBRTC) {
             $extension->generateSipPassword();
         }
 
@@ -251,8 +251,8 @@ class PhoneController extends Controller
             return redirect()->route('phones.extensions');
         }
 
-        if ($extension->getType() != ExtensionType::SIP) {
-            flash('Not a SIP Extension')->error();
+        if ($extension->getType() != ExtensionType::SIP && $extension->getType() != ExtensionType::WEBRTC) {
+            flash('Not a SIP/WebRTC Extension')->error();
 
             return redirect()->route('phones.extensions');
         }

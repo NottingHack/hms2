@@ -67,7 +67,7 @@ class AsteriskController extends Controller
     }
 
     /**
-     * Obtain SIP extensions and their passwords.
+     * Obtain SIP/WebRTC extensions and their passwords.
      *
      * @param Request $request
      *
@@ -79,13 +79,14 @@ class AsteriskController extends Controller
 
         $simplified = [];
         foreach ($extensions as $extension) {
-            if ($extension->getType() !== ExtensionType::SIP) {
+            if ($extension->getType() !== ExtensionType::SIP || $extension->getType() !== ExtensionType::WEBRTC) {
                 continue;
             }
 
             $simplified[] = [
                 'extension' => $extension->getExtension(),
                 'password' => $extension->getSipPassword(),
+                'type' => $extension->getType(),
             ];
         }
 

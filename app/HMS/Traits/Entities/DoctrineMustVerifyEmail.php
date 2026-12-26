@@ -41,6 +41,21 @@ trait DoctrineMustVerifyEmail
     }
 
     /**
+     * Mark the given user's email as unverified.
+     *
+     * @return bool
+     */
+    public function markEmailAsUnverified()
+    {
+        $repository = EntityManager::getRepository(get_class($this));
+        $this->emailVerifiedAt = null;
+        // @phpstan-ignore method.notFound
+        $repository->save($this);
+
+        return true;
+    }
+
+    /**
      * Send the email verification notification.
      *
      * @return void

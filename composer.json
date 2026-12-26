@@ -25,12 +25,12 @@
         "laravel-doctrine/migrations": "^3.2",
         "laravel-doctrine/orm": "^3.0",
         "laravel-notification-channels/discord": "^1.6",
-        "laravel/framework": "^12.0",
+        "laravel/framework": "^13.0",
         "laravel/horizon": "^5.27",
         "laravel/passport": "^13.0",
         "laravel/slack-notification-channel": "^3.0",
         "laravel/telescope": "^5.0",
-        "laravel/tinker": "^2.8",
+        "laravel/tinker": "^3.0",
         "laravel/ui": "^4.0",
         "lwk/vimbadmin-laravel-client": "^1.2.8",
         "mailgun/mailgun-php": "^4.3",
@@ -51,7 +51,7 @@
         "tremby/laravel-git-version": "^1.1"
     },
     "require-dev": {
-        "barryvdh/laravel-debugbar": "^3.2",
+        "barryvdh/laravel-debugbar": "^4.0",
         "fakerphp/faker": "^1.23",
         "larastan/larastan": "^3.0",
         "laravel/boost": "^2.11",
@@ -105,7 +105,9 @@
     },
     "config": {
         "audit": {
-            "block-insecure": false
+            "ignore": {
+                "CVE-2025-45769": "sainsburys/guzzle-oauth2-plugin holds firebase/php-jwt on 6"
+            }
         },
         "preferred-install": "dist",
         "sort-packages": true,

@@ -2,7 +2,7 @@
   <div class="alert-wrap" v-if="notifications.length > 0">
     <transition-group :name="transition" tag="div">
       <div :class="item.typeObject" role="alert" :key="item.id" v-for="item in notifications">
-        <span v-if="displayIcons" :class="item.iconObject"></span> <span v-html="item.message"></span>
+        <span v-if="displayIcons" :class="item.iconObject"></span> <span>{{ item.message }}</span>
       </div>
     </transition-group>
   </div>

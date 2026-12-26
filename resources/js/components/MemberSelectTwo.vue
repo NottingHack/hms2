@@ -126,18 +126,18 @@
       formatUser (user) {
         if (user.loading) return user.text;
         var markup = '<div class="membersearch">' +
-          '<div class="name"><span class="fullname">' + user.fullname + '</span> <span class="username">' + user.username + '</span></div>' +
-          '<div class="email">' + user.email + '</div>';
+          '<div class="name"><span class="fullname">' + _.escape(user.fullname) + '</span> <span class="username">' + _.escape(user.username) + '</span></div>' +
+          '<div class="email">' + _.escape(user.email) + '</div>';
 
         if (user.address1) {
-          markup += '<div class="address">' + user.address1 + ', ' + user.addressPostcode + '</div>';
+          markup += '<div class="address">' + _.escape(user.address1) + ', ' + _.escape(user.addressPostcode) + '</div>';
         }
 
         if (user.discordUsername) {
-          markup += '<div class="discordUsername">' + user.discordUsername + ' <i>on discord</i></div>';
+          markup += '<div class="discordUsername">' + _.escape(user.discordUsername) + ' <i>on discord</i></div>';
         }
 
-        markup += '<div class="paymentref">' + user.paymentRef + '</div>' +
+        markup += '<div class="paymentref">' + _.escape(user.paymentRef) + '</div>' +
           '</div>';
         return $(markup);
       },

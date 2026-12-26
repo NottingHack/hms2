@@ -15,11 +15,23 @@
       </tr>
       <tr>
         <th>User ID</th>
-        <td>{{ $extension->getExtension() }}</td>
+        <td><span class="text-monospace">{{ $extension->getExtension() }}</span></td>
       </tr>
       <tr>
         <th>Password</th>
-        <td>{{ $extension->getSipPassword() }}</td>
+        <td>
+          @if ($extension->getSipPasswordPlainText())
+            <div class="alert alert-primary" role="alert">
+              This password is only visible once. You will need to reset it again if you need it again.
+            </div>
+            <span class="text-monospace">{{ $extension->getSipPasswordPlainText() }}</span>
+          @else
+          <form method="POST" action="{{ route('phones.extensions.resetPassword', $extension->getExtension()) }}">
+            @csrf
+            <button type="submit" class="btn btn-primary btn-sm">Reset Password</button>
+          </form>
+          @endif
+        </td>
       </tr>
     </tbody>
   </table>

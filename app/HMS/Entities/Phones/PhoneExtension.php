@@ -49,6 +49,13 @@ class PhoneExtension
     protected $category;
 
     /**
+     * Plain-text SIP password, not stored.
+     *
+     * @var string
+     */
+    protected $sipPasswordPlainText;
+
+    /**
      * For SIP extensions, the password for SIP registration.
      *
      * @var string
@@ -244,13 +251,36 @@ class PhoneExtension
     }
 
     /**
+     * Get the SIP registration password in plain text.
+     *
+     * @return string
+     */
+    public function getSipPasswordPlainText()
+    {
+        return $this->sipPasswordPlainText;
+    }
+
+    /**
      * Generate a random password for the SIP endpoint.
      *
      * @return PhoneExtension
      */
     public function generateSipPassword()
     {
-        $this->sipPassword = uniqid();
+        $characterSet = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ$&()@?';
+        $maxIndex = strlen($characterSet) - 1;
+        $length = 16;
+
+        $newPassword = '';
+        for ($i = 0; $i < $length; $i++) {
+            $newPassword .= $characterSet[random_int(0, $maxIndex)];
+        }
+
+        // The plain text version is not stored.
+        $this->sipPasswordPlainText = $newPassword;
+
+        $digest = $this->getExtension() . ':asterisk:' . $newPassword;
+        $this->sipPassword = 'SHA256:' . hash('sha256', $digest);
 
         return $this;
     }

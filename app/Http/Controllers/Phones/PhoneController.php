@@ -237,6 +237,39 @@ class PhoneController extends Controller
     }
 
     /**
+     * Reset the password and display the setup page.
+     *
+     * @param PhoneExtension $extension
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function resetPassword(PhoneExtension $extension)
+    {
+        if ($extension->getUser() != Auth::user()) {
+            flash('Unauthorized')->error();
+
+            return redirect()->route('phones.extensions');
+        }
+
+        if ($extension->getType() != ExtensionType::SIP) {
+            flash('Not a SIP Extension')->error();
+
+            return redirect()->route('phones.extensions');
+        }
+
+        $extension->generateSipPassword();
+        $this->phoneExtensionRepository->save($extension);
+
+        return view('phones.setup')
+            ->with([
+                'extension' => $extension,
+                'sip_server' => $this->metaRepository->get('phones_sip_server'),
+                'dect_registration_pin' => '',
+                'link_prefix' => '',
+            ]);
+    }
+
+    /**
      * Delete an extension.
      *
      * @param PhoneExtension $extension

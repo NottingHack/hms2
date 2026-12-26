@@ -254,6 +254,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('phones/directory', [PhoneController::class, 'directory'])->name('phones.directory');
     Route::get('phones/extensions', [PhoneController::class, 'extensions'])->name('phones.extensions');
     Route::get('phones/setup/{extension}', [PhoneController::class, 'setup'])->name('phones.extensions.setup');
+    Route::post('phones/setup/{extension}/resetPassword', [PhoneController::class, 'resetPassword'])->name('phones.extensions.resetPassword');
     Route::get('phones/register', [PhoneController::class, 'registerExtension'])->name('phones.extensions.register');
     Route::post('phones/extensions', [PhoneController::class, 'createExtension'])->name('phones.extensions.doRegister');
     Route::delete('phones/delete/{extension}', [PhoneController::class, 'deleteExtension'])->name('phones.extensions.delete');

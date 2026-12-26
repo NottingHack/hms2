@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Phones;
 
 use App\Http\Controllers\Controller;
+use App\Rules\PhonewordRule;
 use HMS\Entities\Phones\ExtensionCategory;
 use HMS\Entities\Phones\ExtensionType;
 use HMS\Entities\Phones\PhoneExtension;
@@ -152,7 +153,7 @@ class PhoneController extends Controller
 
         $this->validate($request, [
             'extension' => 'required|numeric|unique:HMS\Entities\Phones\PhoneExtension,extension|notin:999,112,111,101',
-            'phoneword' => 'sometimes|max:6',
+            'phoneword' => ['sometimes', 'max:6', new PhonewordRule($request->extension)],
             'type' => 'required|in:SIP,WEBRTC,DECT,POTS,CUSTOM',
             'description' => 'required|max:200',
             'category' => 'required|in:MEMBER,AREA,SERVICE',
@@ -161,6 +162,7 @@ class PhoneController extends Controller
             'extension.unique' => 'The number you are trying to register is already in use.',
             'extension.numeric' => 'Phone numbers are numeric, hence the name.',
         ]);
+
 
         $extension = new PhoneExtension();
         $extension->setExtension($request->extension);
@@ -197,7 +199,7 @@ class PhoneController extends Controller
         }
 
         $this->validate($request, [
-            'phoneword' => 'sometimes|max:6',
+            'phoneword' => ['sometimes', 'max:6', new PhonewordRule($extension->getExtension())],
             'description' => 'required|max:200',
             'category' => 'required|in:MEMBER,AREA,SERVICE',
         ]);

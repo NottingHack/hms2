@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Phones;
 
 use App\Http\Controllers\Controller;
+use App\Rules\PhonewordRule;
 use HMS\Entities\Phones\ExtensionCategory;
 use HMS\Entities\Phones\ExtensionType;
 use HMS\Entities\Phones\PhoneExtension;
@@ -152,8 +153,8 @@ class PhoneController extends Controller
 
         $this->validate($request, [
             'extension' => 'required|numeric|unique:HMS\Entities\Phones\PhoneExtension,extension|notin:999,112,111,101',
-            'phoneword' => 'sometimes|max:6',
-            'type' => 'required|in:SIP,DECT,POTS,CUSTOM',
+            'phoneword' => ['sometimes', 'max:6', new PhonewordRule($request->extension)],
+            'type' => 'required|in:SIP,WEBRTC,DECT,POTS,CUSTOM',
             'description' => 'required|max:200',
             'category' => 'required|in:MEMBER,AREA,SERVICE',
         ], [
@@ -171,7 +172,7 @@ class PhoneController extends Controller
         $extension->setCategory($request->category);
         $extension->setHidden(isset($request->hidden));
 
-        if ($extension->getType() === 'SIP') {
+        if ($extension->getType() === ExtensionType::SIP || $extension->getType() == ExtensionType::WEBRTC) {
             $extension->generateSipPassword();
         }
 
@@ -197,7 +198,7 @@ class PhoneController extends Controller
         }
 
         $this->validate($request, [
-            'phoneword' => 'sometimes|max:6',
+            'phoneword' => ['sometimes', 'max:6', new PhonewordRule($extension->getExtension())],
             'description' => 'required|max:200',
             'category' => 'required|in:MEMBER,AREA,SERVICE',
         ]);
@@ -233,6 +234,39 @@ class PhoneController extends Controller
                 'sip_server' => $this->metaRepository->get('phones_sip_server'),
                 'dect_registration_pin' => $this->metaRepository->get('phones_dect_registration_pin'),
                 'link_prefix' => $this->metaRepository->get('phones_link_dial_prefix'),
+            ]);
+    }
+
+    /**
+     * Reset the password and display the setup page.
+     *
+     * @param PhoneExtension $extension
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function resetPassword(PhoneExtension $extension)
+    {
+        if ($extension->getUser() != Auth::user()) {
+            flash('Unauthorized')->error();
+
+            return redirect()->route('phones.extensions');
+        }
+
+        if ($extension->getType() != ExtensionType::SIP && $extension->getType() != ExtensionType::WEBRTC) {
+            flash('Not a SIP/WebRTC Extension')->error();
+
+            return redirect()->route('phones.extensions');
+        }
+
+        $extension->generateSipPassword();
+        $this->phoneExtensionRepository->save($extension);
+
+        return view('phones.setup')
+            ->with([
+                'extension' => $extension,
+                'sip_server' => $this->metaRepository->get('phones_sip_server'),
+                'dect_registration_pin' => '',
+                'link_prefix' => '',
             ]);
     }
 

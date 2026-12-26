@@ -38,6 +38,7 @@
       You can connect to the phone network in several different ways.
       <ul>
         <li><strong>SIP</strong> is a commonly used Voice over IP (VoIP) protocol and is supported by IP desk phones, as well as software phones (softphones) on your current mobile device or computer</li>
+        <li><strong>WebRTC</strong> is less commonly used than SIP, but useful if you want to interact with Asterisk via WebSockets.</li>
         <li><strong>DECT</strong> phones are wireless handsets, similar to what you may be using at home.</li>
         <li><strong>POTS</strong> is short for Plain Old Telephone Service, and is a copper pair to which an analogue phone can be connected. This can be a rotary dial or tone (DTFM) dial phone.</li>
         <li><strong>Custom</strong> allows you to reserve a number for a custom configuration on the Asterisk server.</li>

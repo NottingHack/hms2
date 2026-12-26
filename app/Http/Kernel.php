@@ -69,7 +69,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'ipcheck' => \App\Http\Middleware\IpCheck::class,
         'entity.bindings' => \LaravelDoctrine\ORM\Middleware\SubstituteBindings::class,
-        'client' => \Laravel\Passport\Http\Middleware\CheckClientCredentials::class,
+        'client' => \Laravel\Passport\Http\Middleware\CheckToken::class,
         'canAny' => \App\Http\Middleware\AuthorizeAny::class,
         'canAll' => \App\Http\Middleware\AuthorizeAll::class,
         'feature' => \App\Http\Middleware\CheckEnabledFeatures::class,

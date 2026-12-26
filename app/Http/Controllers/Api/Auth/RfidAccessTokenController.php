@@ -72,16 +72,15 @@ class RfidAccessTokenController extends Controller
         $user = $rfidTag->getUser();
 
         // revoke any old tokens
-        $tokens = $user->tokens()->where('name', 'Rfid Authorized');
+        $tokens = $user->tokens()->where('name', 'Rfid Authorized')->get();
         foreach ($tokens as $token) {
-            // @phpstan-ignore method.notFound
             $token->revoke();
         }
 
         $token = $user->createToken('Rfid Authorized');
         $response = [
             'token_type' => 'Bearer',
-            'expires_in' => (int) abs(Carbon::now()->diffInSeconds($token->token->expires_at)),
+            'expires_in' => $token->expiresIn,
             'access_token' => $token->accessToken,
         ];
 

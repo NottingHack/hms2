@@ -13,4 +13,5 @@ php artisan hms:database:refresh-procedures
 php artisan permissions:defaults
 php artisan meta:sync
 php artisan db:seed
-php artisan passport:install
+php artisan passport:keys
+php artisan passport:client --personal --no-interaction

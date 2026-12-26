@@ -2,91 +2,62 @@
 
 namespace HMS\Traits;
 
-use Illuminate\Container\Container;
-use Laravel\Passport\Passport;
-use Laravel\Passport\PersonalAccessTokenFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Laravel\Passport\HasApiTokens as PassportHasApiTokens;
 
+/**
+ * Passport's own trait expects to be used on an Eloquent model.
+ * Our User is a Doctrine entity, so this supplies the few model methods it relies on.
+ */
 trait HasApiTokens
 {
-    /**
-     * The current access token for the authentication user.
-     *
-     * @var \Laravel\Passport\Token|\Laravel\Passport\TransientToken|null
-     */
-    protected $accessToken;
+    use PassportHasApiTokens;
 
     /**
-     * Get all of the user's registered OAuth clients.
-     *
-     * @return \Illuminate\Database\Eloquent\Collection
+     * Get the user provider name.
+     * Overridden as Passport only looks for providers using the eloquent driver.
      */
-    public function clients()
+    public function getProviderName(): string
     {
-        // return $this->hasMany(Passport::clientModel(), 'user_id');
-        return Passport::clientModel()::where('user_id', $this->id)->get();
+        return config('auth.guards.api.provider');
     }
 
     /**
-     * Get all of the access tokens for the user.
-     *
-     * @return \Illuminate\Database\Eloquent\Collection
+     * Define a one-to-many relationship to one of Passport's models.
      */
-    public function tokens()
+    protected function hasMany(string $related, string $foreignKey, string $localKey = 'id'): HasMany
     {
-        // return $this->hasMany(Passport::tokenModel(), 'user_id')->orderBy('created_at', 'desc');
-        return Passport::tokenModel()::where('user_id', $this->id)->orderBy('created_at', 'desc')->get();
+        return $this->passportOwner()->hasMany($related, $foreignKey, $localKey);
     }
 
     /**
-     * Get the current access token being used by the user.
-     *
-     * @return \Laravel\Passport\Token|\Laravel\Passport\TransientToken|null
+     * Define a polymorphic one-to-many relationship to one of Passport's models.
      */
-    public function token()
+    protected function morphMany(string $related, string $name): MorphMany
     {
-        return $this->accessToken;
+        return $this->passportOwner()->morphMany($related, $name);
     }
 
     /**
-     * Determine if the current API token has a given scope.
-     *
-     * @param string  $scope
-     *
-     * @return bool
+     * Get an unsaved Eloquent model that stands in for this user as the parent of a Passport relationship.
      */
-    public function tokenCan($scope)
+    private function passportOwner(): Model
     {
-        return $this->accessToken ? $this->accessToken->can($scope) : false;
-    }
+        $owner = new class extends Model
+        {
+            /**
+             * Get the class name stored in Passport's owner_type column.
+             *
+             * @return string
+             */
+            public function getMorphClass()
+            {
+                return config('auth.providers.' . config('auth.guards.api.provider') . '.model');
+            }
+        };
 
-    /**
-     * Create a new personal access token for the user.
-     *
-     * @param string  $name
-     * @param array  $scopes
-     *
-     * @return \Laravel\Passport\PersonalAccessTokenResult
-     */
-    public function createToken($name, array $scopes = [])
-    {
-        return Container::getInstance()->make(PersonalAccessTokenFactory::class)->make(
-            $this->getKey(),
-            $name,
-            $scopes
-        );
-    }
-
-    /**
-     * Set the current access token for the user.
-     *
-     * @param \Laravel\Passport\Token|\Laravel\Passport\TransientToken|null  $accessToken
-     *
-     * @return $this
-     */
-    public function withAccessToken($accessToken)
-    {
-        $this->accessToken = $accessToken;
-
-        return $this;
+        return $owner->forceFill(['id' => $this->getAuthIdentifier()]);
     }
 }

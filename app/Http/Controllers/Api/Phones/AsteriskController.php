@@ -79,7 +79,7 @@ class AsteriskController extends Controller
 
         $simplified = [];
         foreach ($extensions as $extension) {
-            if ($extension->getType() !== ExtensionType::SIP || $extension->getType() !== ExtensionType::WEBRTC) {
+            if ($extension->getType() !== ExtensionType::SIP && $extension->getType() !== ExtensionType::WEBRTC) {
                 continue;
             }
 

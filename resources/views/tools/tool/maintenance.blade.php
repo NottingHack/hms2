@@ -46,7 +46,7 @@
   @endif
         <tr>
           <td>
-            {{ $entry->getDate() }}
+            {{ $entry->getDate()->format('Y-m-d') }}
           </td>
           <td>
             {{ $entry->getMaintainer()->getFullname() }}

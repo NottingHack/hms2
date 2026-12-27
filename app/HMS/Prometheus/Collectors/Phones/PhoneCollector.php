@@ -2,7 +2,6 @@
 
 namespace HMS\Prometheus\Collectors\Phones;
 
-use HMS\Entities\Phones\CallDataRecord;
 use HMS\Entities\Phones\CallDispositionType;
 use HMS\Entities\Phones\ExtensionCategory;
 use HMS\Entities\Phones\ExtensionType;
@@ -47,7 +46,7 @@ class PhoneCollector implements Collector
             ->value(fn () => app()->call([$this, 'getExtensionCount']));
     }
 
-    public function getDurationTotals (
+    public function getDurationTotals(
         PhoneExtensionRepository $phoneExtensionRepository,
         CallDataRecordRepository $callDataRecordRepository
     ) {
@@ -56,14 +55,14 @@ class PhoneCollector implements Collector
         foreach ($phoneExtensionRepository->findAll() as $extension) {
             $values[] = [
                 $callDataRecordRepository->sumOutgoingByNumber($extension->getExtension()),
-                [ $extension->getExtension() ],
+                [$extension->getExtension()],
             ];
         }
 
         return $values;
     }
 
-    public function getAnswerTime (
+    public function getAnswerTime(
         PhoneExtensionRepository $phoneExtensionRepository,
         CallDataRecordRepository $callDataRecordRepository
     ) {
@@ -72,14 +71,14 @@ class PhoneCollector implements Collector
         foreach ($phoneExtensionRepository->findAll() as $extension) {
             $values[] = [
                 $callDataRecordRepository->averageAnswerTimeByNumber($extension->getExtension()),
-                [ $extension->getExtension() ],
+                [$extension->getExtension()],
             ];
         }
 
         return $values;
     }
 
-    public function getCallCounts (
+    public function getCallCounts(
         PhoneExtensionRepository $phoneExtensionRepository,
         CallDataRecordRepository $callDataRecordRepository
     ) {
@@ -88,19 +87,19 @@ class PhoneCollector implements Collector
         foreach ($phoneExtensionRepository->findAll() as $extension) {
             $values[] = [
                 $callDataRecordRepository->countBySource($extension->getExtension()),
-                [ $extension->getExtension(), 'Inbound'],
+                [$extension->getExtension(), 'Inbound'],
             ];
 
             $values[] = [
                 $callDataRecordRepository->countByDestination($extension->getExtension()),
-                [ $extension->getExtension(), 'Outbound'],
+                [$extension->getExtension(), 'Outbound'],
             ];
         }
 
         return $values;
     }
 
-    public function getDispositionCounts (
+    public function getDispositionCounts(
         PhoneExtensionRepository $phoneExtensionRepository,
         CallDataRecordRepository $callDataRecordRepository
     ) {
@@ -109,14 +108,14 @@ class PhoneCollector implements Collector
         foreach (CallDispositionType::STRING_TYPES as $disposition) {
             $values[] = [
                 $callDataRecordRepository->countByDisposition($disposition),
-                [ CallDispositionType::TYPE_STRINGS[$disposition] ],
+                [CallDispositionType::TYPE_STRINGS[$disposition]],
             ];
         }
 
         return $values;
     }
 
-    public function getExtensionCount (
+    public function getExtensionCount(
         PhoneExtensionRepository $phoneExtensionRepository
     ) {
         $values = [];
@@ -124,25 +123,25 @@ class PhoneCollector implements Collector
         foreach (ExtensionType::TYPE_STRINGS as $id => $type) {
             $values[] = [
                 $phoneExtensionRepository->countByType($id),
-                [ 'Type', $type ]
+                ['Type', $type],
             ];
         }
 
         foreach (ExtensionCategory::TYPE_STRINGS as $id => $category) {
             $values[] = [
                 $phoneExtensionRepository->countByCategory($id),
-                [ 'Category', $category ]
+                ['Category', $category],
             ];
         }
 
         $values[] = [
             $phoneExtensionRepository->countByHidden(true),
-            [ 'Hidden', 'True' ],
+            ['Hidden', 'True'],
         ];
 
         $values[] = [
             $phoneExtensionRepository->countByHidden(false),
-            [ 'Hidden', 'False' ],
+            ['Hidden', 'False'],
         ];
 
         $passwordTypeCounts = [
@@ -165,14 +164,13 @@ class PhoneCollector implements Collector
             }
         }
 
-        foreach($passwordTypeCounts as $type => $count) {
+        foreach ($passwordTypeCounts as $type => $count) {
             $values[] = [
                 $count,
-                [ 'Password Type', $type ],
+                ['Password Type', $type],
             ];
         }
 
         return $values;
     }
-
 }

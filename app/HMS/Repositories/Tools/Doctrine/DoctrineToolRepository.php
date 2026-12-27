@@ -13,7 +13,7 @@ class DoctrineToolRepository extends EntityRepository implements ToolRepository
      */
     public function findAll(): array
     {
-        return parent::findAll();
+        return parent::findBy([], ['responsibleTeam' => 'ASC']);
     }
 
     /**

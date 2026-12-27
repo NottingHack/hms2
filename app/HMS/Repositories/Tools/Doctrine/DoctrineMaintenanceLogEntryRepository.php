@@ -2,11 +2,9 @@
 
 namespace HMS\Repositories\Tools\Doctrine;
 
-use Carbon\Carbon;
 use Doctrine\ORM\EntityRepository;
 use HMS\Entities\Tools\MaintenanceLogEntry;
 use HMS\Entities\Tools\Tool;
-use HMS\Entities\User;
 use HMS\Repositories\Tools\MaintenanceLogEntryRepository;
 use LaravelDoctrine\ORM\Pagination\PaginatesFromRequest;
 

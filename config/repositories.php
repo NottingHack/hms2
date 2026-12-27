@@ -76,6 +76,7 @@ return [
         'Tools\Tool',
         'Tools\Booking',
         'Tools\Usage',
+        'Tools\MaintenanceLogEntry',
         'Instrumentation\BarometricPressure',
         'Instrumentation\ElectricMeter',
         'Instrumentation\ElectricReading',

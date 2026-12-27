@@ -67,6 +67,9 @@
             <a class="btn btn-primary btn-sm mb-1" href="{{ Meta::get('induction_request_html') }}" target="_blank">Request an Induction</a>
             @endcannot
             @endif
+            @can('tools.' . $tool->getPermissionName() . '.maintain')
+            <a class="btn btn-secondary btn-sm mb-1" href="{{ route('tools.maintenance', $tool->getId()) }}">Maintenance Log</a>
+            @endcan
           </td>
         </tr>
   @endif

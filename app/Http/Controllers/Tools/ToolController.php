@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Tools;
 
 use App\Http\Controllers\Controller;
+use App\Notifications\Tools\ToolMaintenanceLogged;
 use Carbon\Carbon;
 use HMS\Entities\Tools\MaintenanceLogEntry;
 use HMS\Entities\Tools\Tool;
@@ -510,6 +511,10 @@ class ToolController extends Controller
             ->setTool($tool);
 
         $this->maintenanceLogEntryRepository->save($maintenanceLogEntry);
+
+        if ($tool->getResponsibleTeam()) {
+            $tool->getResponsibleTeam()->notify(new ToolMaintenanceLogged($tool, $maintenanceLogEntry));
+        }
 
         return redirect()->route('tools.maintenance', ['tool' => $tool->getId()]);
     }

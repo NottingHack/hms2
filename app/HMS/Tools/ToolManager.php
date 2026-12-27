@@ -247,6 +247,12 @@ class ToolManager
         } else {
             $tool->setHidden(false);
         }
+        if (isset($details['responsibleTeam']) && $details['responsibleTeam']) {
+            $team = $this->roleRepository->findOneByName($details['responsibleTeam']);
+            $tool->setResponsibleTeam($team);
+        } else {
+            $tool->setResponsibleTeam(null);
+        }
 
         $this->toolRepository->save($tool);
     }

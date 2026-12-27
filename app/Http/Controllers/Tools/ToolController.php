@@ -136,7 +136,7 @@ class ToolController extends Controller
      */
     public function create()
     {
-        return view('tools.tool.create');
+        return view('tools.tool.create')->with('teams', $this->roleRepository->findAllTeams());
     }
 
     /**
@@ -294,7 +294,11 @@ class ToolController extends Controller
      */
     public function edit(Tool $tool)
     {
-        return view('tools.tool.edit')->with('tool', $tool);
+        return view('tools.tool.edit')
+            ->with([
+                'tool' => $tool,
+                'teams' => $this->roleRepository->findAllTeams(),
+            ]);
     }
 
     /**
@@ -316,6 +320,7 @@ class ToolController extends Controller
             'lengthMax' => 'required|integer|min:0',
             'bookingsMax' => 'required|integer|min:1',
             'hidden' => 'sometimes|required',
+            'responsibleTeam' => 'sometimes|nullable|string',
         ]);
 
         $this->toolManager->update($tool, $request->all());

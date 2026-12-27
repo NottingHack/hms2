@@ -86,6 +86,11 @@ class Tool
     protected $transactionTypeOverride;
 
     /**
+     * @var Team
+     */
+    protected $responsibleTeam;
+
+    /**
      * @var \Doctrine\Common\Collections\Collection|Booking[]
      */
     protected $bookings;
@@ -370,6 +375,26 @@ class Tool
     public function setDisplayName($displayName)
     {
         $this->displayName = $displayName;
+
+        return $this;
+    }
+
+    /**
+     * @return Role
+     */
+    public function getResponsibleTeam()
+    {
+        return $this->responsibleTeam;
+    }
+
+    /**
+     * @param Role $responsibleTeam
+     *
+     * @return self
+     */
+    public function setResponsibleTeam($responsibleTeam)
+    {
+        $this->responsibleTeam = $responsibleTeam;
 
         return $this;
     }

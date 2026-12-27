@@ -345,6 +345,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('tools.users-for-grant');
     Route::get('tools/{tool}/usage', [ToolController::class, 'showUsage'])
         ->name('tools.usage');
+    Route::get('tools/{tool}/maintenance', [ToolController::class, 'maintenance'])
+        ->name('tools.maintenance');
+    Route::post('tools/{tool}/maintenance', [ToolController::class, 'addMaintenanceEntry'])
+        ->name('tools.maintenance.add');
     Route::patch('tools/{tool}/grant', [ToolController::class, 'grant'])->name('tools.grant');
     Route::delete('tools/{tool}/revoke/{grantType}/users/{user}', [ToolController::class, 'revoke'])
         ->name('tools.revoke.users');

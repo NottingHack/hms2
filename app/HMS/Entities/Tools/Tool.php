@@ -4,9 +4,12 @@ namespace HMS\Entities\Tools;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Illuminate\Support\Str;
+use LaravelDoctrine\ORM\Notifications\Notifiable;
 
 class Tool
 {
+    use Notifiable;
+
     /**
      * @var int
      */
@@ -397,5 +400,19 @@ class Tool
         $this->responsibleTeam = $responsibleTeam;
 
         return $this;
+    }
+
+    /**
+     * Route notifications to responsible team's channel.
+     *
+     * @return null|string
+     */
+    public function routeNotificationForDiscord($notification): ?string
+    {
+        if (! $this->getResponsibleTeam()) {
+            return null;
+        }
+
+        return $tihs->getResponsibleTeam()->routeNotificationForDiscord($notification);
     }
 }

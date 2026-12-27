@@ -26,11 +26,25 @@ class EmailRegisterOfMembersJob implements ShouldQueue, ShouldBeUnique
     public $timeout = 500;
 
     /**
+     * Fail on a timeout instead of retrying, as a retry would only take just as long.
+     *
+     * @var bool
+     */
+    public $failOnTimeout = true;
+
+    /**
      * The number of seconds after which the unique lock is released.
      *
      * @var int
      */
     public $uniqueFor = 1800;
+
+    /**
+     * How many records to render at a time, ten full pages of seven.
+     *
+     * @var int
+     */
+    protected const RECORDS_PER_BATCH = 70;
 
     /**
      * @var int
@@ -76,10 +90,6 @@ class EmailRegisterOfMembersJob implements ShouldQueue, ShouldBeUnique
             return;
         }
 
-        // The render needs far more than the usual limit. Horizon restarts the worker after
-        // this job, as it ends up over the supervisor's memory setting, so this does not stick.
-        ini_set('memory_limit', '-1');
-
         $pdf = $this->buildPdf($registerOfMembersRepository);
 
         $user->notify(new RegisterOfMembersPdf($pdf));
@@ -114,17 +124,29 @@ class EmailRegisterOfMembersJob implements ShouldQueue, ShouldBeUnique
         }
         $serviceAddress = $serviceAddress->append(config('branding.space_postcode'));
 
-        $viewVars = [
-            'registerOfMembers' => $records,
-            'serviceAddress' => $serviceAddress,
-        ];
+        // At every page break dompdf goes back over all the rows still to come, so one long table gets
+        // very slow. Render it in batches instead, that all draw on to the same canvas.
+        $pdf = null;
+        $canvas = null;
+        foreach ($records->chunk(self::RECORDS_PER_BATCH) as $batch) {
+            $pdf = Pdf::setPaper('a4')
+                ->loadView('pdfs.governance.registerOfMembers', [
+                    'registerOfMembers' => $batch,
+                    'serviceAddress' => $serviceAddress,
+                ]);
 
-        $pdf = Pdf::setPaper('a4')
-            ->loadView('pdfs.governance.registerOfMembers', $viewVars);
-        $pdf->render();
+            if ($canvas) {
+                $canvas->new_page();
+                $pdf->getDomPDF()->setCanvas($canvas);
+                $pdf->getDomPDF()->getFontMetrics()->setCanvas($canvas);
+            }
 
-        // The page total is only known once rendered. Adding the page numbers here saves rendering it all twice.
-        $canvas = $pdf->getCanvas();
+            $pdf->render();
+            $canvas = $pdf->getDomPDF()->getCanvas();
+            gc_collect_cycles();
+        }
+
+        // The page total is only known once everything is rendered, so add the page numbers last.
         $fontMetrics = $pdf->getDomPDF()->getFontMetrics();
         $font = $fontMetrics->getFont('DejaVu Sans');
         $size = 9; // 12px in points

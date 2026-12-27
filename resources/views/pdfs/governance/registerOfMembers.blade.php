@@ -99,11 +99,11 @@
   <table width="100%" class="table" border="0">
     <thead>
       <tr>
-            <th class="w-30" scope="col">Name</th>
-            <th class="w-25" scope="col">Service Address</th>
-            <th class="w-5" scope="col">Membership Guarantee</th>
-            <th class="w-20" scope="col">Date Membership Started</th>
-            <th class="w-20" scope="col">Date Membership Ended</th>
+            <th width="15%" scope="col">Name</th>
+            <th width="21%" scope="col">Service Address</th>
+            <th width="20%" scope="col">Membership Guarantee</th>
+            <th width="22%" scope="col">Date Membership Started</th>
+            <th width="22%" scope="col">Date Membership Ended</th>
       </tr>
     </thead>
     <tbody>

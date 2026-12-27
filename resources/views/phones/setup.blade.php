@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="container">
-  @if ($extension->getType() === 'SIP' || $extension->getType() == 'WEBRTC')
+  @if ($extension->requiresPassword())
   <h4>Configuration Details</h4>
 
   <table class="table table-bordered table-hover">

@@ -81,7 +81,7 @@ class FormController extends Controller
                 $tools = $this->toolRepository->findAll();
 
                 if ($item === 'hms:tools:induction') {
-                    $tools = [... array_filter($this->toolRepository->findAll(), function ($tool) {
+                    $tools = [...array_filter($this->toolRepository->findAll(), function ($tool) {
                         return $tool->isRestricted();
                     })];
                 }

@@ -4,11 +4,10 @@ namespace App\Notifications\Tools;
 
 use App\Notifications\NotificationSensitivityInterface;
 use App\Notifications\NotificationSensitivityType;
-use HMS\Entities\Tools\Tool;
 use HMS\Entities\Tools\MaintenanceLogEntry;
+use HMS\Entities\Tools\Tool;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use NotificationChannels\Discord\DiscordChannel;
 use NotificationChannels\Discord\DiscordMessage;
@@ -46,7 +45,7 @@ class ToolMaintenanceLogged extends Notification implements ShouldQueue, Notific
         return $channels;
     }
 
-    /** Format the notification for Discord
+    /** Format the notification for Discord.
      *
      * @param mixed $notifiable
      *

@@ -15,6 +15,7 @@ use HMS\Prometheus\Collectors\SpaceOpenCollector;
 use HMS\Prometheus\Collectors\Statistics\BoxUsageCollector;
 use HMS\Prometheus\Collectors\Statistics\MembersshipStatisticsCollector;
 use HMS\Prometheus\Collectors\Statistics\ToolUsageCollector;
+use HMS\Prometheus\Collectors\Phones\PhoneCollector;
 use Illuminate\Support\ServiceProvider;
 use Spatie\Prometheus\Collectors\Horizon\CurrentMasterSupervisorCollector;
 use Spatie\Prometheus\Collectors\Horizon\CurrentProcessesPerQueueCollector;
@@ -44,6 +45,7 @@ class PrometheusServiceProvider extends ServiceProvider
 
         $this->registerInstrumentaionCollectors();
         $this->registerStatisticsCollectors();
+        $this->registerPhonesCollectors();
     }
 
     public function registerHorizonCollectors(): self
@@ -83,6 +85,15 @@ class PrometheusServiceProvider extends ServiceProvider
             MeetingCollector::class,
             MembersshipStatisticsCollector::class,
             ToolUsageCollector::class,
+        ]);
+
+        return $this;
+    }
+
+    public function registerPhonesCollectors(): self
+    {
+        Prometheus::registerCollectorClasses([
+            PhoneCollector::class,
         ]);
 
         return $this;

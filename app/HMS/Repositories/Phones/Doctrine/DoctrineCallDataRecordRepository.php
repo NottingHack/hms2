@@ -49,6 +49,38 @@ class DoctrineCallDataRecordRepository extends EntityRepository implements CallD
     }
 
     /**
+     * Sum outgoing calls for a number.
+     *
+     * @param string $number
+     *
+     * @return int|null
+     */
+    public function sumOutgoingByNumber(string $number)
+    {
+        $q = parent::createQueryBuilder('phone_cdr')
+            ->select('SUM(phone_cdr.billableSeconds) AS billableSeconds')
+            ->where('phone_cdr.source = :number');
+
+        return (int) ($q->setParameter('number', $number)->getQuery()->getSingleScalarResult() ?? 0);
+    }
+
+    /**
+     * Average answer time for a number.
+     *
+     * @param string $number
+     *
+     * @return float|null
+     */
+    public function averageAnswerTimeByNumber(string $number)
+    {
+        $q = parent::createQueryBuilder('phone_cdr')
+            ->select('AVG(phone_cdr.durationSeconds - phone_cdr.billableSeconds) AS avgAnswerTime')
+            ->where('phone_cdr.source = :number');
+
+        return (float) ($q->setParameter('number', $number)->getQuery()->getSingleScalarResult() ?? 0);
+    }
+
+    /**
      * Save an call data record.
      *
      * @param CallDataRecord $cdr

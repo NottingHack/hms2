@@ -2,10 +2,8 @@
 
 namespace HMS\Repositories\Tools;
 
-use Carbon\Carbon;
 use HMS\Entities\Tools\MaintenanceLogEntry;
 use HMS\Entities\Tools\Tool;
-use HMS\Entities\User;
 
 interface MaintenanceLogEntryRepository
 {

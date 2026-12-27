@@ -3,7 +3,6 @@
 namespace HMS\Entities\Tools;
 
 use Carbon\Carbon;
-use HMS\Entities\Tools\Tool;
 use HMS\Entities\User;
 
 class MaintenanceLogEntry
@@ -136,5 +135,4 @@ class MaintenanceLogEntry
 
         return $this;
     }
-
 }

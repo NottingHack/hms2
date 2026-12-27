@@ -346,4 +346,14 @@ class PhoneExtension
 
         return $this;
     }
+
+    /**
+     * Determine whether this extension type requires a password.
+     *
+     * @return bool
+     */
+    public function requiresPassword()
+    {
+        return in_array($this->getType(), ExtensionType::WITH_PASSWORD);
+    }
 }

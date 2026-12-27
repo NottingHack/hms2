@@ -39,4 +39,12 @@ abstract class ExtensionType
         self::POTS => 'POTS (Analogue Voice via Copper Pair)',
         self::CUSTOM => 'Custom Asterisk Extension',
     ];
+
+    /**
+     * A list of ExtensionType which has a password set.
+     */
+    public const WITH_PASSWORD = [
+        self::SIP,
+        self::WEBRTC,
+    ];
 }

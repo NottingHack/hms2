@@ -28,6 +28,24 @@ interface CallDataRecordRepository
     public function paginateByNumber(string $number, $perPage = 20, $pageName = 'page');
 
     /**
+     * Sum outgoing calls for a number.
+     *
+     * @param string $number
+     *
+     * @return int|null
+     */
+    public function sumOutgoingByNumber(string $number);
+
+    /**
+     * Average answer time for a number.
+     *
+     * @param string $number
+     *
+     * @return float|null
+     */
+    public function averageAnswerTimeByNumber(string $number);
+
+    /**
      * Save a record.
      *
      * @param CallDataRecord $cdr

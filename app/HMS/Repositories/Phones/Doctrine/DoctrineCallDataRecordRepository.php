@@ -4,6 +4,7 @@ namespace HMS\Repositories\Phones\Doctrine;
 
 use Doctrine\ORM\EntityRepository;
 use HMS\Entities\Phones\CallDataRecord;
+use HMS\Entities\Phones\CallDispositionType;
 use HMS\Repositories\Phones\CallDataRecordRepository;
 use LaravelDoctrine\ORM\Pagination\PaginatesFromRequest;
 
@@ -46,6 +47,43 @@ class DoctrineCallDataRecordRepository extends EntityRepository implements CallD
         $q = $q->setParameter('number', $number)->getQuery();
 
         return $this->paginate($q, $perPage, $pageName);
+    }
+
+    /**
+     * Sum outgoing calls for a number.
+     *
+     * @param string $number
+     *
+     * @return int|null
+     */
+    public function sumOutgoingByNumber(string $number)
+    {
+        $q = parent::createQueryBuilder('phone_cdr')
+            ->select('SUM(phone_cdr.billableSeconds) AS billableSeconds')
+            ->where('phone_cdr.source = :number');
+
+        return (int) ($q->setParameter('number', $number)->getQuery()->getSingleScalarResult() ?? 0);
+    }
+
+    /**
+     * Average answer time for a number.
+     *
+     * @param string $number
+     *
+     * @return float|null
+     */
+    public function averageAnswerTimeByNumber(string $number)
+    {
+        $q = parent::createQueryBuilder('phone_cdr')
+            ->select('AVG(phone_cdr.durationSeconds - phone_cdr.billableSeconds) AS avgAnswerTime')
+            ->where('phone_cdr.source = :number')
+            ->andWhere('phone_cdr.disposition = :answered');
+
+        $q = $q->setParameter('number', $number)
+               ->setParameter('answered', CallDispositionType::ANSWERED)
+               ->getQuery();
+
+        return (float) ($q->getSingleScalarResult() ?? 0);
     }
 
     /**

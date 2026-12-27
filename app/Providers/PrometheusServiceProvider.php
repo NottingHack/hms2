@@ -11,6 +11,7 @@ use HMS\Prometheus\Collectors\Instrumentation\MacAddressCountCollector;
 use HMS\Prometheus\Collectors\Instrumentation\SensorBatteryCollector;
 use HMS\Prometheus\Collectors\Instrumentation\ServiceCollector;
 use HMS\Prometheus\Collectors\Instrumentation\TemperatureCollector;
+use HMS\Prometheus\Collectors\Phones\PhoneCollector;
 use HMS\Prometheus\Collectors\SpaceOpenCollector;
 use HMS\Prometheus\Collectors\Statistics\BoxUsageCollector;
 use HMS\Prometheus\Collectors\Statistics\MembersshipStatisticsCollector;
@@ -44,6 +45,7 @@ class PrometheusServiceProvider extends ServiceProvider
 
         $this->registerInstrumentaionCollectors();
         $this->registerStatisticsCollectors();
+        $this->registerPhonesCollectors();
     }
 
     public function registerHorizonCollectors(): self
@@ -83,6 +85,15 @@ class PrometheusServiceProvider extends ServiceProvider
             MeetingCollector::class,
             MembersshipStatisticsCollector::class,
             ToolUsageCollector::class,
+        ]);
+
+        return $this;
+    }
+
+    public function registerPhonesCollectors(): self
+    {
+        Prometheus::registerCollectorClasses([
+            PhoneCollector::class,
         ]);
 
         return $this;

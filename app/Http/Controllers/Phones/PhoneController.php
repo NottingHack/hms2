@@ -172,7 +172,7 @@ class PhoneController extends Controller
         $extension->setCategory($request->category);
         $extension->setHidden(isset($request->hidden));
 
-        if ($extension->getType() === ExtensionType::SIP || $extension->getType() == ExtensionType::WEBRTC) {
+        if ($extension->requiresPassword()) {
             $extension->generateSipPassword();
         }
 
@@ -252,8 +252,8 @@ class PhoneController extends Controller
             return redirect()->route('phones.extensions');
         }
 
-        if ($extension->getType() != ExtensionType::SIP && $extension->getType() != ExtensionType::WEBRTC) {
-            flash('Not a SIP/WebRTC Extension')->error();
+        if (! $extension->requiresPassword()) {
+            flash('This extension does not require a password.')->error();
 
             return redirect()->route('phones.extensions');
         }

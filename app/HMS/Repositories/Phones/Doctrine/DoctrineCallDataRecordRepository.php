@@ -4,6 +4,7 @@ namespace HMS\Repositories\Phones\Doctrine;
 
 use Doctrine\ORM\EntityRepository;
 use HMS\Entities\Phones\CallDataRecord;
+use HMS\Entities\Phones\CallDispositionType;
 use HMS\Repositories\Phones\CallDataRecordRepository;
 use LaravelDoctrine\ORM\Pagination\PaginatesFromRequest;
 
@@ -75,9 +76,14 @@ class DoctrineCallDataRecordRepository extends EntityRepository implements CallD
     {
         $q = parent::createQueryBuilder('phone_cdr')
             ->select('AVG(phone_cdr.durationSeconds - phone_cdr.billableSeconds) AS avgAnswerTime')
-            ->where('phone_cdr.source = :number');
+            ->where('phone_cdr.source = :number')
+            ->andWhere('phone_cdr.disposition = :answered');
 
-        return (float) ($q->setParameter('number', $number)->getQuery()->getSingleScalarResult() ?? 0);
+        $q = $q->setParameter('number', $number)
+               ->setParameter('answered', CallDispositionType::ANSWERED)
+               ->getQuery();
+
+        return (float) ($q->getSingleScalarResult() ?? 0);
     }
 
     /**

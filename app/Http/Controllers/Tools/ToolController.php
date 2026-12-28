@@ -115,11 +115,15 @@ class ToolController extends Controller
     /**
      * Display a listing of the resource.
      *
+     * @param \Illuminate\Http\Request $request
+     *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
         $tools = $this->toolRepository->findAll();
+        $includeHidden = isset($request->includeHidden) && $request->includeHidden === "true";
+
         $nextBookings = [];
         foreach ($tools as $tool) {
             $nextBookings[$tool->getId()] = $this->bookingRepository->nextForTool($tool);
@@ -129,7 +133,7 @@ class ToolController extends Controller
             fn ($team) => [$team->getName() => $team]
         );
 
-        if (Auth::user()->cannot('tools.edit')) {
+        if (! $includeHidden) {
             $tools = collect($tools)->filter(
                 fn ($tool) => ! $tool->isHidden()
             );
@@ -144,6 +148,7 @@ class ToolController extends Controller
                 'toolsByTeam' => $tools,
                 'teams' => $teams,
                 'nextBookings' => $nextBookings,
+                'includeHidden' => $includeHidden,
             ]);
     }
 

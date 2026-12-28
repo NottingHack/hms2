@@ -5,6 +5,10 @@
 @section('content')
 <div class="container">
   @content('tools.tool.index', 'main')
+  <form class="custom-control custom-switch float-right" method="GET" action="{{ route('tools.index') }}">
+    <input type="checkbox" class="custom-control-input" id="hiddenTools" name="includeHidden" value="true" {{ $includeHidden ? "checked" : "" }} onchange="this.form.submit()">
+    <label class="custom-control-label" for="hiddenTools">Show hidden tools</label>
+  </form>
   <p>
     To book a tool click on the <span class="text-primary"><i class="far fa-calendar-alt" aria-hidden="true"></i></span> or name.<br>
     Use of some tools is restricted and needs an induction first.

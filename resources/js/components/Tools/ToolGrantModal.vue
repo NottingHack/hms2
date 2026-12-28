@@ -1,6 +1,8 @@
 <template>
   <div class="vue-remove">
-    <button type="button" class="btn btn-primary" :class="{ 'btn-sm mb-1': small, 'btn-block': block}" @click="showModal"><i class="fas fa-plus" :class="{ 'fa-lg': !small }" aria-hidden="true"></i> Appoint {{ grantTypeString }}</button>
+    <a :class="{ 'btn-sm mb-1': small, 'btn-block': block, 'btn btn-primary': !dropdown, 'dropdown-item': dropdown}" @click="showModal" href="#">
+      <i class="fas fa-plus" :class="{ 'fa-lg': !small && !dropdown }" aria-hidden="true"></i> Appoint {{ grantTypeString }}
+    </a>
 
     <!-- Modal -->
     <div ref="selectModal" class="modal fade" :id="$id('toolGrantModal')" tabindex="-1" :aria-labelledby="$id('toolGrantLabel')" aria-hidden="true">
@@ -40,6 +42,7 @@
       grantType: String,
       small: false,
       block: false,
+      dropdown: false,
     },
 
     data() {
@@ -70,6 +73,9 @@
       this.$nextTick(function () {
         // remove unwanted element all other is work jQuery required
         $('.vue-remove').contents().unwrap();
+
+        // Move the modal into the body (so it can be used from inside a dropdown)
+        $(this.$refs.selectModal).detach().appendTo($('body'));
       });
 
       $(this.$refs.selectModal).modal('handleUpdate');

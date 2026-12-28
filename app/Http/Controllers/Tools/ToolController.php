@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Tools;
 use App\Http\Controllers\Controller;
 use App\Notifications\Tools\ToolMaintenanceLogged;
 use Carbon\Carbon;
+use HMS\Entities\Role;
 use HMS\Entities\Tools\MaintenanceLogEntry;
 use HMS\Entities\Tools\Tool;
 use HMS\Entities\User;
@@ -181,6 +182,7 @@ class ToolController extends Controller
             'lengthMax' => 'required|integer|min:0',
             'bookingsMax' => 'required|integer|min:1',
             'hidden' => 'sometimes|required',
+            'link' => 'sometimes|url',
         ]);
 
         $tool = $this->toolManager->create(
@@ -191,6 +193,8 @@ class ToolController extends Controller
             $request->bookingLength,
             $request->lengthMax,
             $request->bookingsMax,
+            $this->roleRepository->findOneByName($request->responsibleTeam),
+            $request->link,
             isset($request->hidden) ? true : false,
         );
         flash('Tool \'' . $tool->getName() . '\' created.')->success();
@@ -345,6 +349,7 @@ class ToolController extends Controller
             'bookingsMax' => 'required|integer|min:1',
             'hidden' => 'sometimes|required',
             'responsibleTeam' => 'sometimes|nullable|string',
+            'link' => 'sometimes|url',
         ]);
 
         $this->toolManager->update($tool, $request->all());

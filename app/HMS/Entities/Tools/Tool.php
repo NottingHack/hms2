@@ -94,6 +94,11 @@ class Tool
     protected $responsibleTeam;
 
     /**
+     * @var string
+     */
+    protected $link;
+
+    /**
      * @var \Doctrine\Common\Collections\Collection|Booking[]
      */
     protected $bookings;
@@ -398,6 +403,26 @@ class Tool
     public function setResponsibleTeam($responsibleTeam)
     {
         $this->responsibleTeam = $responsibleTeam;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getLink()
+    {
+        return $this->link;
+    }
+
+    /**
+     * @param string $link
+     *
+     * @return self
+     */
+    public function setLink($link)
+    {
+        $this->link = $link;
 
         return $this;
     }

@@ -104,7 +104,20 @@
       </select>
       @error('responsibleTeam')
       <p class="help-text">
-          <strong>{{ $errors->first('responsibleTeam') }}</strong>
+        <strong>{{ $errors->first('responsibleTeam') }}</strong>
+      </p>
+      @enderror
+    </div>
+
+    <div class="form-group">
+      <label for="link" class="form-label">Link</label>
+      <input id="link" class="form-control @error('link') is-invalid @enderror" type="text" name="link" placeholder="URL for Tool Details" value="{{ old('link', '') }}" required  maxlength="255">
+      <small id="linkHelpBlock" class="form-text text-muted">
+        Link to details about the tool (such as a wiki page).
+      </small>
+      @error('link')
+      <p class="help-text">
+        <strong>{{ $errors->first('link') }}</strong>
       </p>
       @enderror
     </div>

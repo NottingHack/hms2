@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Tools;
 use App\Http\Controllers\Controller;
 use App\Notifications\Tools\ToolMaintenanceLogged;
 use Carbon\Carbon;
-use HMS\Entities\Role;
 use HMS\Entities\Tools\MaintenanceLogEntry;
 use HMS\Entities\Tools\Tool;
 use HMS\Entities\User;
@@ -123,7 +122,7 @@ class ToolController extends Controller
     public function index(Request $request)
     {
         $tools = $this->toolRepository->findAll();
-        $includeHidden = isset($request->includeHidden) && $request->includeHidden === "true";
+        $includeHidden = isset($request->includeHidden) && $request->includeHidden === 'true';
 
         $nextBookings = [];
         foreach ($tools as $tool) {

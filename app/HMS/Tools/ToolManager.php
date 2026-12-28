@@ -150,8 +150,8 @@ class ToolManager
         int $bookingLength,
         int $lengthMax,
         int $bookingsMax = 1,
-        Role $responsibleTeam = null,
-        string $link = null,
+        ?Role $responsibleTeam = null,
+        ?string $link = null,
         bool $hidden = false
     ) {
         // TODO: check tool name is unique

@@ -126,7 +126,7 @@ class ToolController extends Controller
         }
 
         $teams = collect($this->roleRepository->findAllTeams())->mapWithKeys(
-            fn ($team) => [ $team->getName() => $team ]
+            fn ($team) => [$team->getName() => $team]
         );
 
         if (Auth::user()->cannot('tools.edit')) {

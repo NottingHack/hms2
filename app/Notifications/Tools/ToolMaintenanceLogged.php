@@ -69,7 +69,7 @@ class ToolMaintenanceLogged extends Notification implements ShouldQueue, Notific
                     'name' => 'Maintainer',
                     'value' => $this->maintenanceLogEntry->getMaintainer()->getFullName(),
                 ],
-            ]
+            ],
         ];
 
         return (new DiscordMessage())->embed($embed);

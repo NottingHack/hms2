@@ -4,9 +4,12 @@ namespace HMS\Entities\Tools;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Illuminate\Support\Str;
+use LaravelDoctrine\ORM\Notifications\Notifiable;
 
 class Tool
 {
+    use Notifiable;
+
     /**
      * @var int
      */
@@ -84,6 +87,11 @@ class Tool
      * @var string
      */
     protected $transactionTypeOverride;
+
+    /**
+     * @var Team
+     */
+    protected $responsibleTeam;
 
     /**
      * @var \Doctrine\Common\Collections\Collection|Booking[]
@@ -372,5 +380,39 @@ class Tool
         $this->displayName = $displayName;
 
         return $this;
+    }
+
+    /**
+     * @return Role
+     */
+    public function getResponsibleTeam()
+    {
+        return $this->responsibleTeam;
+    }
+
+    /**
+     * @param Role $responsibleTeam
+     *
+     * @return self
+     */
+    public function setResponsibleTeam($responsibleTeam)
+    {
+        $this->responsibleTeam = $responsibleTeam;
+
+        return $this;
+    }
+
+    /**
+     * Route notifications to responsible team's channel.
+     *
+     * @return null|string
+     */
+    public function routeNotificationForDiscord($notification): ?string
+    {
+        if (! $this->getResponsibleTeam()) {
+            return null;
+        }
+
+        return $tihs->getResponsibleTeam()->routeNotificationForDiscord($notification);
     }
 }

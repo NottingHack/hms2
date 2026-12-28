@@ -11,7 +11,7 @@
         @csrf
         <div class="form-group">
           <label for="maintenanceDate">Maintenance Date</label>
-          <input type="date" class="form-control" id="maintenanceDate" name="date" value="{{ old('date', '') }}" />
+          <input type="date" class="form-control" id="maintenanceDate" name="date" value="{{ old('date', date('Y-m-d')) }}" />
           <p class="help-text">
             <strong>{{ $errors->first('date') }}</strong>
           </p>

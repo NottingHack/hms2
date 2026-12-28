@@ -23,5 +23,6 @@
     </field>
     <field name="transactionTypeOverride" type="string" column="transaction_type_override" length="255" nullable="true"/>
     <one-to-many field="bookings" target-entity="HMS\Entities\Tools\Booking" mapped-by="tool"/>
+    <many-to-one field="responsibleTeam" target-entity="HMS\Entities\Role"/>
   </entity>
 </doctrine-mapping>

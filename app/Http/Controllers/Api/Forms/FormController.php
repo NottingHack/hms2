@@ -81,13 +81,16 @@ class FormController extends Controller
                 $tools = $this->toolRepository->findAll();
 
                 if ($item === 'hms:tools:induction') {
-                    $tools = array_filter($this->toolRepository->findAll(), function ($tool) {
+                    $tools = [...array_filter($this->toolRepository->findAll(), function ($tool) {
                         return $tool->isRestricted();
-                    });
+                    })];
                 }
 
                 $item = array_map(function ($tool) {
-                    return $tool->getDisplayName();
+                    return [
+                        'value' => 'tool.' . $tool->getName(),
+                        'text' => $tool->getDisplayName(),
+                    ];
                 }, $tools);
             }
 
@@ -157,6 +160,14 @@ class FormController extends Controller
                     $event->setRole($team);
                 }
             }
+
+            if (str_starts_with($target, 'tool.')) {
+                $tool = $this->toolRepository->findOneByName(str_replace('tool.', '', $target));
+                if ($tool->getResponsibleTeam()) {
+                    $event->setRole($tool->getResponsibleTeam());
+                }
+            }
+
             event($event);
         }
     }

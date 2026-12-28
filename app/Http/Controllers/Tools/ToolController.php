@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Tools;
 
 use App\Http\Controllers\Controller;
+use App\Notifications\Tools\ToolMaintenanceLogged;
 use Carbon\Carbon;
 use HMS\Entities\Tools\MaintenanceLogEntry;
 use HMS\Entities\Tools\Tool;
@@ -124,9 +125,26 @@ class ToolController extends Controller
             $nextBookings[$tool->getId()] = $this->bookingRepository->nextForTool($tool);
         }
 
+        $teams = collect($this->roleRepository->findAllTeams())->mapWithKeys(
+            fn ($team) => [$team->getName() => $team]
+        );
+
+        if (Auth::user()->cannot('tools.edit')) {
+            $tools = collect($tools)->filter(
+                fn ($tool) => ! $tool->isHidden()
+            );
+        }
+
+        $tools = collect($tools)->groupBy(
+            fn ($tool) => $tool->getResponsibleTeam() ? $tool->getResponsibleTeam()->getName() : null
+        );
+
         return view('tools.tool.index')
-            ->with('tools', $tools)
-            ->with('nextBookings', $nextBookings);
+            ->with([
+                'toolsByTeam' => $tools,
+                'teams' => $teams,
+                'nextBookings' => $nextBookings,
+            ]);
     }
 
     /**
@@ -136,7 +154,8 @@ class ToolController extends Controller
      */
     public function create()
     {
-        return view('tools.tool.create');
+        return view('tools.tool.create')
+            ->with('teams', $this->roleRepository->findAllTeams());
     }
 
     /**
@@ -294,7 +313,11 @@ class ToolController extends Controller
      */
     public function edit(Tool $tool)
     {
-        return view('tools.tool.edit')->with('tool', $tool);
+        return view('tools.tool.edit')
+            ->with([
+                'tool' => $tool,
+                'teams' => $this->roleRepository->findAllTeams(),
+            ]);
     }
 
     /**
@@ -316,6 +339,7 @@ class ToolController extends Controller
             'lengthMax' => 'required|integer|min:0',
             'bookingsMax' => 'required|integer|min:1',
             'hidden' => 'sometimes|required',
+            'responsibleTeam' => 'sometimes|nullable|string',
         ]);
 
         $this->toolManager->update($tool, $request->all());
@@ -505,6 +529,10 @@ class ToolController extends Controller
             ->setTool($tool);
 
         $this->maintenanceLogEntryRepository->save($maintenanceLogEntry);
+
+        if ($tool->getResponsibleTeam()) {
+            $tool->getResponsibleTeam()->notify(new ToolMaintenanceLogged($tool, $maintenanceLogEntry));
+        }
 
         return redirect()->route('tools.maintenance', ['tool' => $tool->getId()]);
     }

@@ -48,6 +48,10 @@
           <th>Hidden</th>
           <td>{{ $tool->isHidden() ? "Yes" : "No" }}</td>
         </tr>
+        <tr>
+          <th>Team</th>
+          <td>{{ $tool->getResponsibleTeam() ? $tool->getResponsibleTeam()->getDisplayName() : "None" }}</td>
+        </tr>
       </tbody>
     </table>
   </div>

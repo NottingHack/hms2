@@ -9,24 +9,29 @@
     To book a tool click on the <span class="text-primary"><i class="far fa-calendar-alt" aria-hidden="true"></i></span> or name.<br>
     Use of some tools is restricted and needs an induction first.
   </p>
-  @foreach ($tools as $tool)
+  @foreach ($toolsByTeam as $teamName => $tools)
   @if ($loop->first)
   <div class="table-responsive no-more-tables">
-    <table class="table table-striped table-hover">
+    <table class="table table-hover">
       <thead>
         <tr>
           <th class="d-none d-md-table-cell">&nbsp;</th>
           <th>Tool</th>
           <th>Inducted</th>
           <th>Status</th>
-          <th class="d-none d-md-table-cell">Cost per hour</th>
+          <th class="d-none d-md-table-cell">Cost</th>
           <th>Next booking</th>
           <th>Actions</th>
         </tr>
       </thead>
       <tbody>
   @endif
-  @if (! $tool->isHidden() || \Auth::user()->can('tools.edit'))
+  @foreach ($tools as $tool)
+  @if ($loop->first && $teamName)
+        <tr class="table-light">
+          <th colspan="7"><a href="{{ route("teams.show", $teams[$teamName]->getId()) }}">{{ $teams[$teamName]->getDisplayName() }}</a></th>
+        </tr>
+  @endif
         <tr>
           <td class="d-none d-md-table-cell" style="width:25px"><a href="{{ route('tools.bookings.index', $tool->getId()) }}"><span class="text-primary"><i class="far fa-calendar-alt" aria-hidden="true"></i></span></a></td>
           <td data-title="Tool"><a href="{{ route('tools.bookings.index', $tool->getId()) }}"><span class="d-md-none" class="text-primary"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;</span>{{ $tool->getDisplayName() }}</a></td>
@@ -50,29 +55,38 @@
             <br>{{ $tool->getStatusText() }}
             @endif
           </td>
-          <td data-title="Cost per hour" class="d-none d-md-table-cell">@money($tool->getPph(), 'GBP')</td>
+          <td data-title="Cost per hour" class="d-none d-md-table-cell">@if ($tool->getPph()) @money($tool->getPph(), 'GBP')/hr @endif</td>
           <td data-title="Next booking">{{ $nextBookings[$tool->getId()] ? $nextBookings[$tool->getId()]->getStart()->format('jS F Y @ H:i') : "None" }}</td>
-         <td data-title="Actions" class="actions">
+          <td data-title="Actions" class="actions">
             @canany(['tools.edit', 'tools.maintainer.grant', 'tools.inductor.grant' , 'tools.' . $tool->getPermissionName() . '.inductor.grant', 'tools.' . $tool->getPermissionName() . '.induct'])
-            <a class="btn btn-primary btn-sm mb-1" href="{{ route('tools.show', $tool->getId()) }}"><i class="far fa-eye" aria-hidden="true"></i> View Settings</a>
+            <a class="btn btn-primary btn-sm mb-1" href="{{ route('tools.show', $tool->getId()) }}"><i class="far fa-eye" aria-hidden="true"></i> Details</a>
             @endcan
-            @can('tools.maintainer.grant')
-            <tool-grant-modal :tool-id="{{ $tool->getId() }}" tool-name="{{ $tool->getDisplayName() }}" grant-type="{{ HMS\Tools\ToolManager::MAINTAINER }}" :small="true"></tool-grant-modal>
+            @canany(['tools.edit', 'tools.' . $tool->getPermissionName() . '.maintain'])
+            <a class="btn btn-secondary btn-sm mb-1" href="{{ route('tools.maintenance', $tool->getId()) }}"><i class="far fa-marker" aria-hidden="true"></i> Maintenance</a>
             @endcan
-            @canany(['tools.inductor.grant' , 'tools.' . $tool->getPermissionName() . '.inductor.grant'])
-            <tool-grant-modal :tool-id="{{ $tool->getId() }}" tool-name="{{ $tool->getDisplayName() }}" grant-type="{{ HMS\Tools\ToolManager::INDUCTOR }}" :small="true"></tool-grant-modal>
-            @endcan
+            @canany(['tools.maintainer.grant', 'tools.inductor.grant', 'tools.' . $tool->getPermissionName() . '.inductor.grant'])
+            <div class="btn-group">
+              <button type="button" class="btn btn-sm btn-warning mb-1 dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Appoint</button>
+              <div class="dropdown-menu">
+                @can('tools.maintainer.grant')
+                <tool-grant-modal :tool-id="{{ $tool->getId() }}" tool-name="{{ $tool->getDisplayName() }}" grant-type="{{ HMS\Tools\ToolManager::MAINTAINER }}" :dropdown="true"></tool-grant-modal>
+                @endcan
+                @if ($tool->isRestricted())
+                @canany(['tools.inductor.grant' , 'tools.' . $tool->getPermissionName() . '.inductor.grant'])
+                <tool-grant-modal :tool-id="{{ $tool->getId() }}" tool-name="{{ $tool->getDisplayName() }}" grant-type="{{ HMS\Tools\ToolManager::INDUCTOR }}" :dropdown="true"></tool-grant-modal>
+                @endcan
+                @endif
+              </div>
+            </div>
+            @endcanany
             @if ($tool->isRestricted())
             @cannot('tools.' . $tool->getPermissionName() . '.use')
-            <a class="btn btn-primary btn-sm mb-1" href="{{ Meta::get('induction_request_html') }}" target="_blank">Request an Induction</a>
+            <a class="btn btn-primary btn-sm mb-1" href="{{ Meta::get('induction_request_html') }}" target="_blank"><i class="far fa-graduation-cap"></i> Request an Induction</a>
             @endcannot
             @endif
-            @can('tools.' . $tool->getPermissionName() . '.maintain')
-            <a class="btn btn-secondary btn-sm mb-1" href="{{ route('tools.maintenance', $tool->getId()) }}">Maintenance Log</a>
-            @endcan
           </td>
         </tr>
-  @endif
+  @endforeach
   @if ($loop->last)
       </tbody>
     </table>

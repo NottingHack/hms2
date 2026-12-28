@@ -63,7 +63,7 @@
           <td data-title="Next booking">{{ $nextBookings[$tool->getId()] ? $nextBookings[$tool->getId()]->getStart()->format('jS F Y @ H:i') : "None" }}</td>
           <td data-title="Actions" class="actions">
             @if ($tool->getLink())
-            <a class="btn btn-primary btn-sm mb-1" href="{{ $tool->getLink() }}" target="_blank" role="button"><i class="far fa-tools"></i> Tool Information</a>
+            <a class="btn btn-primary btn-sm mb-1" href="{{ $tool->getLink() }}" target="_blank" role="button"><i class="far fa-question"></i> Help</a>
             @endif
             @canany(['tools.edit', 'tools.maintainer.grant', 'tools.inductor.grant' , 'tools.' . $tool->getPermissionName() . '.inductor.grant', 'tools.' . $tool->getPermissionName() . '.induct'])
             <a class="btn btn-primary btn-sm mb-1" href="{{ route('tools.show', $tool->getId()) }}"><i class="far fa-eye" aria-hidden="true"></i> Details</a>

@@ -9,6 +9,7 @@ use HMS\Entities\Tools\Tool;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Str;
 use NotificationChannels\Discord\DiscordChannel;
 use NotificationChannels\Discord\DiscordMessage;
 
@@ -55,15 +56,10 @@ class ToolMaintenanceLogged extends Notification implements ShouldQueue, Notific
     {
         $url = route('tools.maintenance', $this->tool->getId());
 
-        $description = $this->maintenanceLogEntry->getComment();
-        if (strlen($description) > 40) {
-            $description = substr($description, 0, 40) . '...';
-        }
-
         $embed = [
             'title' => '🛠️ Maintenance Logged: ' . $this->tool->getDisplayName(),
             'url' => $url,
-            'description' => $description,
+            'description' => Str::limit($this->maintenanceLogEntry->getComment(), 40),
             'fields' => [
                 [
                     'name' => 'Maintainer',

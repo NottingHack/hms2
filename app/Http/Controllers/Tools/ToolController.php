@@ -125,9 +125,26 @@ class ToolController extends Controller
             $nextBookings[$tool->getId()] = $this->bookingRepository->nextForTool($tool);
         }
 
+        $teams = collect($this->roleRepository->findAllTeams())->mapWithKeys(
+            fn ($team) => [ $team->getName() => $team ]
+        );
+
+        if (Auth::user()->cannot('tools.edit')) {
+            $tools = collect($tools)->filter(
+                fn ($tool) => ! $tool->isHidden()
+            );
+        }
+
+        $tools = collect($tools)->groupBy(
+            fn ($tool) => $tool->getResponsibleTeam() ? $tool->getResponsibleTeam()->getName() : null
+        );
+
         return view('tools.tool.index')
-            ->with('tools', $tools)
-            ->with('nextBookings', $nextBookings);
+            ->with([
+                'toolsByTeam' => $tools,
+                'teams' => $teams,
+                'nextBookings' => $nextBookings,
+            ]);
     }
 
     /**
@@ -137,7 +154,8 @@ class ToolController extends Controller
      */
     public function create()
     {
-        return view('tools.tool.create')->with('teams', $this->roleRepository->findAllTeams());
+        return view('tools.tool.create')
+            ->with('teams', $this->roleRepository->findAllTeams());
     }
 
     /**

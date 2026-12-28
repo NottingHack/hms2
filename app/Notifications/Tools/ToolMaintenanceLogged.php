@@ -55,10 +55,21 @@ class ToolMaintenanceLogged extends Notification implements ShouldQueue, Notific
     {
         $url = route('tools.maintenance', $this->tool->getId());
 
+        $description = $this->maintenanceLogEntry->getComment();
+        if (strlen($description) > 40) {
+            $description = substr($description, 0, 40) . '...';
+        }
+
         $embed = [
             'title' => '🛠️ Maintenance Logged: ' . $this->tool->getDisplayName(),
             'url' => $url,
-            'description' => $this->maintenanceLogEntry->getComment(),
+            'description' => $description,
+            'fields' => [
+                [
+                    'name' => 'Maintainer',
+                    'value' => $this->maintenanceLogEntry->getMaintainer()->getFullName(),
+                ],
+            ]
         ];
 
         return (new DiscordMessage())->embed($embed);

@@ -5,14 +5,11 @@
 @section('content')
 <div class="container">
   @content('tools.tool.index', 'main')
-  @php
-  $lastTeam = null;
-  @endphp
   <p>
     To book a tool click on the <span class="text-primary"><i class="far fa-calendar-alt" aria-hidden="true"></i></span> or name.<br>
     Use of some tools is restricted and needs an induction first.
   </p>
-  @foreach ($tools as $tool)
+  @foreach ($toolsByTeam as $teamName => $tools)
   @if ($loop->first)
   <div class="table-responsive no-more-tables">
     <table class="table table-hover">
@@ -29,14 +26,11 @@
       </thead>
       <tbody>
   @endif
-  @if (! $tool->isHidden() || \Auth::user()->can('tools.edit'))
-  @if ($lastTeam != $tool->getResponsibleTeam())
+  @foreach ($tools as $tool)
+  @if ($loop->first && $teamName)
         <tr class="table-light">
-          <th colspan="7"><a href="{{ route("teams.show", $tool->getResponsibleTeam()->getId()) }}">{{ $tool->getResponsibleTeam()->getDisplayName() }}</a></th>
+          <th colspan="7"><a href="{{ route("teams.show", $teams[$teamName]->getId()) }}">{{ $teams[$teamName]->getDisplayName() }}</a></th>
         </tr>
-  @php
-  $lastTeam = $tool->getResponsibleTeam();
-  @endphp
   @endif
         <tr>
           <td class="d-none d-md-table-cell" style="width:25px"><a href="{{ route('tools.bookings.index', $tool->getId()) }}"><span class="text-primary"><i class="far fa-calendar-alt" aria-hidden="true"></i></span></a></td>
@@ -83,7 +77,7 @@
             @endcan
           </td>
         </tr>
-  @endif
+  @endforeach
   @if ($loop->last)
       </tbody>
     </table>

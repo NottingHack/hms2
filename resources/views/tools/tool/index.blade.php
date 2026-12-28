@@ -3,7 +3,7 @@
 @section('pageTitle', 'Tools')
 
 @section('content')
-<div class="container">
+<div class="container-fluid">
   @content('tools.tool.index', 'main')
   <form class="custom-control custom-switch float-right" method="GET" action="{{ route('tools.index') }}">
     <input type="checkbox" class="custom-control-input" id="hiddenTools" name="includeHidden" value="true" {{ $includeHidden ? "checked" : "" }} onchange="this.form.submit()">
@@ -105,7 +105,7 @@
 @can('tools.create')
 <br>
 <div class="container">
-  <a href="{{ route('tools.create') }}" class="btn btn-primary btn-block"><i class="fas fa-plus" aria-hidden="true"></i> Add new tool</a>
+  <a href="{{ route('tools.create') }}" class="btn btn-primary"><i class="fas fa-plus" aria-hidden="true"></i> Add new tool</a>
 </div>
 @endcan
 @endsection

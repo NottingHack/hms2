@@ -38,7 +38,7 @@
   @endif
         <tr>
           <td class="d-none d-md-table-cell" style="width:25px"><a href="{{ route('tools.bookings.index', $tool->getId()) }}"><span class="text-primary"><i class="far fa-calendar-alt" aria-hidden="true"></i></span></a></td>
-          <td data-title="Tool"><a href="{{ route('tools.bookings.index', $tool->getId()) }}"><span class="d-md-none" class="text-primary"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;</span>{{ $tool->getDisplayName() }}</a></td>
+          <td data-title="Tool" class="text-nowrap"><a href="{{ route('tools.bookings.index', $tool->getId()) }}"><span class="d-md-none" class="text-primary"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;</span>{{ $tool->getDisplayName() }}</a></td>
           <td data-title="Inducted">
             @if ($tool->isRestricted())
             @can('tools.' . $tool->getPermissionName() . '.use')
@@ -56,10 +56,10 @@
             @endif
             {{ $tool->getStatusString() }}
             @if ($tool->getStatus() == \HMS\Entities\Tools\ToolState::DISABLED && ! is_null($tool->getStatusText()))
-            <br>{{ $tool->getStatusText() }}
+            - {{ $tool->getStatusText() }}
             @endif
           </td>
-          <td data-title="Cost per hour" class="d-none d-md-table-cell">@if ($tool->getPph()) @money($tool->getPph(), 'GBP')/hr @endif</td>
+          <td data-title="Cost per hour" class="text-nowrap">@if ($tool->getPph()) @money($tool->getPph(), 'GBP')/hr @endif</td>
           <td data-title="Next booking">{{ $nextBookings[$tool->getId()] ? $nextBookings[$tool->getId()]->getStart()->format('jS F Y @ H:i') : "None" }}</td>
           <td data-title="Actions" class="actions">
             @if ($tool->getLink())

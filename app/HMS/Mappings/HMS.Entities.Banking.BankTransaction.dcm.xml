@@ -14,7 +14,7 @@
     <field name="description" type="string" length="255"/>
     <field name="amount" type="integer"/>
     <many-to-one field="bank" target-entity="HMS\Entities\Banking\Bank"/>
-    <many-to-one field="account" target-entity="HMS\Entities\Banking\Account"/>
+    <many-to-one field="account" target-entity="HMS\Entities\Banking\Account" inversed-by="bankTransactions"/>
     <many-to-one field="transaction" target-entity="HMS\Entities\Snackspace\Transaction"/>
   </entity>
 </doctrine-mapping>

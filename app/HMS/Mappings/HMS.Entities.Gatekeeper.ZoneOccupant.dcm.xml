@@ -8,6 +8,6 @@
       </options>
     </field>
     <one-to-one field="user" target-entity="HMS\Entities\User"/>
-    <many-to-one field="zone" target-entity="HMS\Entities\Gatekeeper\Zone"/>
+    <many-to-one field="zone" target-entity="HMS\Entities\Gatekeeper\Zone" inversed-by="zoneOccupancts"/>
   </entity>
 </doctrine-mapping>

@@ -9,7 +9,7 @@
     </id>
     <field name="timeExited" type="datetime" nullable="true"/>
     <field name="timeEntered" type="datetime" nullable="true"/>
-    <many-to-one field="zone" target-entity="HMS\Entities\Gatekeeper\Zone"/>
+    <many-to-one field="zone" target-entity="HMS\Entities\Gatekeeper\Zone" inversed-by="zoneOccupancyLogs"/>
     <many-to-one field="user" target-entity="HMS\Entities\User"/>
   </entity>
 </doctrine-mapping>

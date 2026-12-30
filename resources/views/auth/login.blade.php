@@ -29,10 +29,10 @@
             @csrf
 
             <div class="form-group">
-              <input id="login" type="text" name="login" value="{{ old('login') }}" class="form-control{{ $errors->has('login') ? ' is-invalid' : '' }}" placeholder="Email address or Username" required autofocus autocomplete="username">
-              @if ($errors->has('login'))
+              <input id="login" type="text" name="username" value="{{ old('username') }}" class="form-control{{ $errors->has('username') ? ' is-invalid' : '' }}" placeholder="Email address or Username" required autofocus autocomplete="username">
+              @if ($errors->has('username'))
               <span class="invalid-feedback" role="alert">
-                <strong>{{ $errors->first('login') }}</strong>
+                <strong>{{ $errors->first('username') }}</strong>
               </span>
               @endif
             </div>

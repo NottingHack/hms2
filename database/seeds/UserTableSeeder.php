@@ -72,7 +72,7 @@ class UserTableSeeder extends Seeder
         $createCurrentMembers += $numLeftToCreate;
 
         // actually create the current members
-        entity(User::class, $createCurrentMembers)
+        entity(User::class, (int)$createCurrentMembers)
             ->make()
             ->each(function ($u) {
                 $u->getRoles()->add($this->roleRepository->findOneByName(Role::MEMBER_CURRENT));
@@ -82,7 +82,7 @@ class UserTableSeeder extends Seeder
 
         // create all the other types
         foreach ($roles as $role) {
-            entity(User::class, $createOtherUsers)
+            entity(User::class, (int)$createOtherUsers)
                 ->make()
                 ->each(function ($u) use ($role) {
                     $u->getRoles()->add($this->roleRepository->findOneByName($role));

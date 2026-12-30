@@ -17,7 +17,7 @@
     <field name="addressCounty" type="string" column="address_county" length="100" nullable="true"/>
     <field name="addressPostcode" type="string" column="address_postcode" length="10" nullable="true"/>
     <field name="contactNumber" type="string" column="contact_number" length="50" nullable="true"/>
-    <field name="dateOfBirth" type="datetime" column="date_of_birth" nullable="true"/>
+    <field name="dateOfBirth" type="date" column="date_of_birth" nullable="true"/>
     <field name="discordUsername" type="string" column="discord_username" length="32" nullable="true"/>
     <field name="discordUserSnowflake" type="string" column="discord_user_snowflake" length="32" nullable="true"/>
     <field name="balance" type="integer">

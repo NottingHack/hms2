@@ -1,28 +1,30 @@
-FROM trafex/php-nginx:3.10.0 AS build
+FROM trafex/php-nginx:3.15.0 AS build
 
 USER root
 
 RUN cd / && \
-    apk add --no-cache php84-pear php84-dev gcc musl-dev make krb5-dev && \
+    apk add --no-cache php85-pear php85-dev gcc musl-dev make krb5-dev && \
     wget https://pecl.php.net/get/krb5-1.2.4.tgz && \
     tar zxf krb5-1.2.4.tgz && cd krb5-1.2.4 && \
-    phpize84 && \
+    phpize85 && \
     ./configure --with-krb5kadm=S && \
     make -j8 && make install
 
-FROM trafex/php-nginx:3.10.0 AS final
+FROM trafex/php-nginx:3.15.0 AS final
 
-COPY --from=build /usr/lib/php84/modules/krb5.so /usr/lib/php84/modules/krb5.so
+COPY --from=build /usr/lib/php85/modules/krb5.so /usr/lib/php85/modules/krb5.so
 
 USER root
 
-# Upgrade first so the base image's PHP matches the extension packages
-RUN apk upgrade --no-cache && \
-    apk add --no-cache php84-pdo_mysql php84-redis krb5 krb5-pkinit \
-    php84-pcntl php84-posix php84-sodium php84-simplexml git npm && \
-    echo 'extension=krb5.so' > /etc/php84/conf.d/krb5.ini && \
+RUN apk add --no-cache php85-pdo_mysql php85-redis krb5 krb5-pkinit \
+    php85-pcntl php85-posix php85-sodium php85-simplexml git ghostscript && \
+    apk update --no-cache && \
+    echo 'extension=krb5.so' > /etc/php85/conf.d/krb5.ini && \
     echo -e '[safe]\ndirectory = *' > /.gitconfig && \
     wget https://getcomposer.org/download/2.9.7/composer.phar -O /usr/bin/composer && \
-    chmod a+x /usr/bin/composer
+    chmod a+x /usr/bin/composer && \
+    sed -i '/Deny access to . files/,+5d' /etc/nginx/conf.d/default.conf && \
+    sed -i '/http /a client_max_body_size 750m;' /etc/nginx/nginx.conf && \
+    sed -i '/^memory_limit = 128M/cmemory_limit = 2G' /etc/php85/php.ini
 
 USER nobody

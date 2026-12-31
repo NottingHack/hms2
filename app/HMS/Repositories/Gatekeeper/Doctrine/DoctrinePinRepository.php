@@ -36,7 +36,7 @@ class DoctrinePinRepository extends EntityRepository implements PinRepository
      */
     public function save(Pin $pin)
     {
-        $this->_em->persist($pin);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($pin);
+        $this->getEntityManager()->flush();
     }
 }

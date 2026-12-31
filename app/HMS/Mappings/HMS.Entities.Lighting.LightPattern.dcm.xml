@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Lighting\LightPattern" table="light_lighting_pattern" repository-class="HMS\Repositories\Lighting\Doctrine\DoctrineLightPatternRepository">
+    <id name="light" association-key="true"/>
+    <id name="pattern" association-key="true"/>
+    <field name="state" type="string"/>
+    <many-to-one field="light" target-entity="HMS\Entities\Lighting\Light"/>
+    <many-to-one field="pattern" target-entity="HMS\Entities\Lighting\Pattern"/>
+  </entity>
+</doctrine-mapping>

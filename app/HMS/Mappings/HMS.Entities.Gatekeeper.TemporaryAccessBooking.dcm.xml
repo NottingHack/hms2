@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:gedmo="http://gediminasm.org/schemas/orm/doctrine-extensions-mapping" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Gatekeeper\TemporaryAccessBooking" table="temporary_access_bookings" repository-class="HMS\Repositories\Gatekeeper\Doctrine\DoctrineTemporaryAccessBookingRepository">
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="start" type="datetime"/>
+    <field name="end" type="datetime"/>
+    <field name="color" type="string" length="50" nullable="true"/>
+    <field name="notes" type="string" nullable="true"/>
+    <field name="approved" type="boolean">
+      <options>
+        <option name="default">0</option>
+      </options>
+    </field>
+    <field name="guests" type="integer">
+      <options>
+        <option name="unsigned">true</option>
+        <option name="default">0</option>
+      </options>
+    </field>
+    <field name="createdAt" type="datetime">
+      <gedmo:timestampable on="create"/>
+    </field>
+    <field name="updatedAt" type="datetime">
+      <gedmo:timestampable on="update"/>
+    </field>
+    <many-to-one field="user" target-entity="HMS\Entities\User" fetch="EAGER"/>
+    <many-to-one field="bookableArea" target-entity="HMS\Entities\Gatekeeper\BookableArea" fetch="EAGER"/>
+    <many-to-one field="approvedBy" target-entity="HMS\Entities\User" fetch="EAGER"/>
+  </entity>
+</doctrine-mapping>

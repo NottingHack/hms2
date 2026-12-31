@@ -40,7 +40,7 @@ class DoctrineMacAddressRepository extends EntityRepository implements MacAddres
      */
     public function save(MacAddress $macAddress)
     {
-        $this->_em->persist($macAddress);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($macAddress);
+        $this->getEntityManager()->flush();
     }
 }

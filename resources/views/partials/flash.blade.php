@@ -10,7 +10,7 @@
   ])
   @else
   <div class="alert alert-{{ $message['level'] }}" data-closable>
-    {!! $message['message'] !!}
+    {{ $message['message'] }}
     <button type="button" class="close" aria-label="Dismiss alert" data-dismiss="alert" data-close>
       <span aria-hidden="true">&times;</span>
     </button>

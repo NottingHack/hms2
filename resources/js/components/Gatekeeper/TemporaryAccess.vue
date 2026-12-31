@@ -781,7 +781,7 @@
         let extendedProps = info.event.extendedProps;
 
         if (this.settings.view == 'ALL' || extendedProps.userId == this.settings.userId) {
-          let content = info.event.title;
+          let content = _.escape(info.event.title);
 
           // if (this.settings.view == 'ALL') {
           //   if (content != '') {
@@ -796,7 +796,7 @@
               content += '<br>'
             }
 
-            content += 'Area: ' + extendedProps.bookableArea.name;
+            content += 'Area: ' + _.escape(extendedProps.bookableArea.name);
           }
 
           // if (extendedProps.guests != undefined) {
@@ -820,7 +820,7 @@
               }
 
               if (this.settings.view == 'ALL') {
-                content += 'Approved by: ' + extendedProps.approvedByName ?? ''
+                content += 'Approved by: ' + _.escape(extendedProps.approvedByName)
               } else {
                 content += 'Approved'
               }
@@ -838,7 +838,7 @@
               content += '<br>'
             }
 
-            content += 'Notes: ' + $('<span>' + extendedProps.notes + '</span>').text();
+            content += 'Notes: ' + _.escape(extendedProps.notes);
           }
 
           if (content != '') {
@@ -1920,7 +1920,7 @@
           return bookableArea.text;
         }
 
-        let markup = '<span class="badge badge-' + bookableArea.bookingColor + ' ta-badge-font-inherit">' + bookableArea.name + '</span>';
+        let markup = '<span class="badge badge-' + _.escape(bookableArea.bookingColor) + ' ta-badge-font-inherit">' + _.escape(bookableArea.name) + '</span>';
 
         return $(markup);
       },

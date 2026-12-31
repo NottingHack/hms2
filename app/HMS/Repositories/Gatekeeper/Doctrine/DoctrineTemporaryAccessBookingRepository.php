@@ -4,6 +4,7 @@ namespace HMS\Repositories\Gatekeeper\Doctrine;
 
 use Carbon\Carbon;
 use Doctrine\Common\Collections\Criteria;
+use Doctrine\Common\Collections\Order;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\Query\Expr\Join;
 use HMS\Entities\Gatekeeper\BookableArea;
@@ -84,7 +85,7 @@ class DoctrineTemporaryAccessBookingRepository extends EntityRepository implemen
             ->andWhere($expr->gte('temporaryAccessBooking.end', ':now'))
             ->getDQL();
 
-        $qb1 = $this->_em->createQueryBuilder();
+        $qb1 = $this->getEntityManager()->createQueryBuilder();
         $qb1->select('b AS building')
             ->addSelect('(' . $subQuery . ') AS booking_count')
             ->from(Building::class, 'b');
@@ -164,7 +165,7 @@ class DoctrineTemporaryAccessBookingRepository extends EntityRepository implemen
             ->addCriteria($this->byUser($user))
             ->andWhere($expr->lt('temporaryAccessBooking.start', ':before'))
             ->andWhere($expr->eq('bookableArea.building', ':building'))
-            ->orderBy('temporaryAccessBooking.end', Criteria::DESC)
+            ->orderBy('temporaryAccessBooking.end', 'DESC')
             ->setMaxResults(1);
 
         $q = $qb->setParameter('building', $building)
@@ -267,8 +268,8 @@ class DoctrineTemporaryAccessBookingRepository extends EntityRepository implemen
      */
     public function save(TemporaryAccessBooking $temporaryAccessBooking)
     {
-        $this->_em->persist($temporaryAccessBooking);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($temporaryAccessBooking);
+        $this->getEntityManager()->flush();
     }
 
     /**
@@ -278,8 +279,8 @@ class DoctrineTemporaryAccessBookingRepository extends EntityRepository implemen
      */
     public function remove(TemporaryAccessBooking $temporaryAccessBooking)
     {
-        $this->_em->remove($temporaryAccessBooking);
-        $this->_em->flush();
+        $this->getEntityManager()->remove($temporaryAccessBooking);
+        $this->getEntityManager()->flush();
     }
 
     /**
@@ -300,7 +301,7 @@ class DoctrineTemporaryAccessBookingRepository extends EntityRepository implemen
                     $expr->gt('end', $start)
                 )
             )
-            ->orderBy(['start' => Criteria::ASC]);
+            ->orderBy(['start' => Order::Ascending]);
 
         return $criteria;
     }

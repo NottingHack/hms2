@@ -58,7 +58,7 @@ class DoctrineBankRepository extends EntityRepository implements BankRepository
      */
     public function save(Bank $bank)
     {
-        $this->_em->persist($bank);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($bank);
+        $this->getEntityManager()->flush();
     }
 }

@@ -1,12 +1,11 @@
-# NamspacedDummmyMapping.dcm.yml
-DummyNamespace\DummyClass:
-  type: entity
-  repositoryClass: DummyRepositoryImplementationNamespace\DoctrineDummyClassRepository
-  table: dummyTable
-  id:
-    id:
-      type: integer
-      options:
-        unsigned: true
-      generator:
-        strategy: AUTO
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:gedmo="http://gediminasm.org/schemas/orm/doctrine-extensions-mapping" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="DummyNamespace\DummyClass" table="dummyTable" repository-class="DummyRepositoryImplementationNamespace\DoctrineDummyClassRepository">
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+  </entity>
+</doctrine-mapping>

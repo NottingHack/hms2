@@ -12,8 +12,6 @@ class Version20190109002822_alter_booking_soft_delete extends AbstractMigration
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE bookings DROP deleted_at');
     }
 
@@ -22,8 +20,6 @@ class Version20190109002822_alter_booking_soft_delete extends AbstractMigration
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE bookings ADD deleted_at DATETIME DEFAULT NULL');
     }
 }

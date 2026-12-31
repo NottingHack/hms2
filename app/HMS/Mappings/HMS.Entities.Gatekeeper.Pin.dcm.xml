@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:gedmo="http://gediminasm.org/schemas/orm/doctrine-extensions-mapping" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Gatekeeper\Pin" table="pins" repository-class="HMS\Repositories\Gatekeeper\Doctrine\DoctrinePinRepository">
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="pin" type="string" length="12" unique="true"/>
+    <field name="dateAdded" type="datetime">
+      <gedmo:timestampable on="create"/>
+    </field>
+    <field name="expiry" type="datetime" nullable="true"/>
+    <field name="state" type="integer">
+      <options>
+        <option name="default">10</option>
+      </options>
+    </field>
+    <one-to-one field="user" target-entity="HMS\Entities\User" inversed-by="pin"/>
+  </entity>
+</doctrine-mapping>

@@ -38,8 +38,6 @@ class Version20190111021836_populate_bells_and_door_bell extends AbstractMigrati
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('SET foreign_key_checks = 0');
 
         $this->addSql('UPDATE zones SET id = id-1');
@@ -70,8 +68,6 @@ class Version20190111021836_populate_bells_and_door_bell extends AbstractMigrati
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('SET foreign_key_checks = 0');
 
         foreach ($this->door_bell as [$door_id, $bell_id]) {

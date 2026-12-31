@@ -12,8 +12,6 @@ class Version20170711081028_populate_zones extends AbstractMigration
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $zones = [
             [1, 'Off-site', 'Off-site', null],
             [2, 'Metalworking, classroom & bike storage', 'Zone 1', 'ZONE1'],
@@ -33,8 +31,6 @@ class Version20170711081028_populate_zones extends AbstractMigration
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql(
             'DELETE FROM zones WHERE id IN (1, 2, 3)'
         );

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:gedmo="http://gediminasm.org/schemas/orm/doctrine-extensions-mapping" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Banking\Stripe\Charge" table="stripe_charges" repository-class="HMS\Repositories\Banking\Stripe\Doctrine\DoctrineChargeRepository">
+    <id name="id" type="string" length="140">
+      <generator strategy="NONE"/>
+    </id>
+    <field name="paymentIntentId" type="string" nullable="true"/>
+    <field name="refundId" type="string" nullable="true"/>
+    <field name="disputeId" type="string" nullable="true"/>
+    <field name="type" type="string"/>
+    <field name="amount" type="integer"/>
+    <field name="createdAt" type="datetime">
+      <gedmo:timestampable on="create"/>
+    </field>
+    <field name="updatedAt" type="datetime">
+      <gedmo:timestampable on="update"/>
+    </field>
+    <many-to-one field="user" target-entity="HMS\Entities\User"/>
+    <many-to-one field="transaction" target-entity="HMS\Entities\Snackspace\Transaction"/>
+    <many-to-one field="refundTransaction" target-entity="HMS\Entities\Snackspace\Transaction"/>
+    <many-to-one field="withdrawnTransaction" target-entity="HMS\Entities\Snackspace\Transaction"/>
+    <many-to-one field="reinstatedTransaction" target-entity="HMS\Entities\Snackspace\Transaction"/>
+  </entity>
+</doctrine-mapping>

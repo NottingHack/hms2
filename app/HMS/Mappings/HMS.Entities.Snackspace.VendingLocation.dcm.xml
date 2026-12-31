@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Snackspace\VendingLocation" table="vending_locations" repository-class="HMS\Repositories\Snackspace\Doctrine\DoctrineVendingLocationRepository">
+    <unique-constraints>
+      <unique-constraint name="vending_locations_unique_idx" columns="id,encoding"/>
+    </unique-constraints>
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="encoding" type="string" length="10"/>
+    <field name="name" type="string" length="10"/>
+    <many-to-one field="vendingMachine" target-entity="HMS\Entities\Snackspace\VendingMachine"/>
+    <many-to-one field="product" target-entity="HMS\Entities\Snackspace\Product" inversed-by="vendingLocations"/>
+  </entity>
+</doctrine-mapping>

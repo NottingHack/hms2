@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Banking\Account" table="accounts" repository-class="HMS\Repositories\Banking\Doctrine\DoctrineAccountRepository">
+    <indexes>
+      <index name="payment_ref_index" columns="payment_ref"/>
+    </indexes>
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="paymentRef" type="string" length="18" unique="true"/>
+    <field name="legacyRef" type="string" length="18" nullable="true"/>
+    <one-to-many field="users" target-entity="HMS\Entities\User" mapped-by="account"/>
+    <one-to-many field="bankTransactions" target-entity="HMS\Entities\Banking\BankTransaction" mapped-by="account"/>
+  </entity>
+</doctrine-mapping>

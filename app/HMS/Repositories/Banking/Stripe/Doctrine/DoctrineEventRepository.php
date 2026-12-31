@@ -29,8 +29,8 @@ class DoctrineEventRepository extends EntityRepository implements EventRepositor
      */
     public function save(Event $event)
     {
-        $this->_em->persist($event);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($event);
+        $this->getEntityManager()->flush();
 
         return $event;
     }

@@ -19,7 +19,7 @@ class DoctrineBoxRepository extends EntityRepository implements BoxRepository
      *
      * @return int Total number of boxes INUSE
      */
-    public function count(array $criteria = [])
+    public function count(array $criteria = []): int
     {
         return parent::count($criteria);
     }
@@ -125,7 +125,7 @@ class DoctrineBoxRepository extends EntityRepository implements BoxRepository
      */
     public function save(Box $box)
     {
-        $this->_em->persist($box);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($box);
+        $this->getEntityManager()->flush();
     }
 }

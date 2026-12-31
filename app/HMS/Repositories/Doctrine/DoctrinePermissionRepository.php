@@ -13,7 +13,7 @@ class DoctrinePermissionRepository extends EntityRepository implements Permissio
      *
      * @return array The entities.
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }
@@ -37,7 +37,7 @@ class DoctrinePermissionRepository extends EntityRepository implements Permissio
      */
     public function save(Permission $permission)
     {
-        $this->_em->persist($permission);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($permission);
+        $this->getEntityManager()->flush();
     }
 }

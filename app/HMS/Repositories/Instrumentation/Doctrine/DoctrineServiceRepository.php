@@ -13,7 +13,7 @@ class DoctrineServiceRepository extends EntityRepository implements ServiceRepos
      *
      * @return array The entities.
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }
@@ -25,7 +25,7 @@ class DoctrineServiceRepository extends EntityRepository implements ServiceRepos
      */
     public function save(Service $service)
     {
-        $this->_em->persist($service);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($service);
+        $this->getEntityManager()->flush();
     }
 }

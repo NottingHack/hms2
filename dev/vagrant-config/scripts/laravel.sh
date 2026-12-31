@@ -19,14 +19,15 @@ composer install --no-progress
 
 # Set up DB
 php artisan key:generate
-php artisan migrate
-php artisan doctrine:migration:refresh -n
+php artisan migrate:fresh
+php artisan doctrine:migrations:migrate -n
 php artisan hms:database:refresh-views
 php artisan hms:database:refresh-procedures
 php artisan permissions:defaults
 php artisan meta:sync
 php artisan db:seed
-php artisan passport:install
+php artisan passport:keys
+php artisan passport:client --personal --no-interaction
 php artisan ziggy:generate
 
 # Setup task scheduler cron

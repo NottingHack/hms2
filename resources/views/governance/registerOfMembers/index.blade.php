@@ -15,7 +15,10 @@ Register Of Members
   @endcan --}}
   <div class="row mb-2">
     <div class="col">
-      <a href="{{ route('governance.registerOfMembers.pdf') }}" class="btn btn-primary">View PDF</a>
+      <form action="{{ route('governance.registerOfMembers.pdf') }}" method="POST">
+        @csrf
+        <button type="submit" class="btn btn-primary">Email me the PDF</button>
+      </form>
     </div>
   </div>
   <div class="row">

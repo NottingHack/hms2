@@ -28,9 +28,27 @@ class DoctrineProductRepository extends EntityRepository implements ProductRepos
      *
      * @return Product[]
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
+    }
+
+    /**
+     * @param string $queryString
+     * @param int $perPage
+     * @param string $pageName
+     *
+     * @return \Illuminate\Pagination\LengthAwarePaginator
+     */
+    public function paginateQuery($queryString, $perPage = 15, $pageName = 'page')
+    {
+        $queryBuilder = $this->createQueryBuilder('products');
+
+        $queryBuilder->where('products.shortDescription like :query');
+        $queryBuilder->setParameter('query', '%' . $queryString . '%');
+        $query = $queryBuilder->getQuery();
+
+        return $this->paginate($query, $perPage, $pageName);
     }
 
     /**
@@ -40,7 +58,7 @@ class DoctrineProductRepository extends EntityRepository implements ProductRepos
      */
     public function save(Product $product)
     {
-        $this->_em->persist($product);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($product);
+        $this->getEntityManager()->flush();
     }
 }

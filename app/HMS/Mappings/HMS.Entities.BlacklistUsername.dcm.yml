@@ -1,9 +1,0 @@
-# HMS.Entities.BlacklistUsername.dcm.yml
-HMS\Entities\BlacklistUsername:
-  type: entity
-  table: blacklist_usernames
-  id:
-    username:
-      type: string
-      generator:
-        strategy: NONE

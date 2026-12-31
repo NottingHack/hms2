@@ -3,11 +3,13 @@
 @section('pageTitle', 'Space Access')
 
 @section('content')
+@if ($hasBookAccess)
 <div class="container d-block d-md-none">
   <div class="alert alert-info" role="alert">
     Scroll down for access bookings.
   </div>
 </div>
+@endif
 <div class="container">
   <div class="row">
     @if (Meta::get('access_street_door') || Meta::get('access_inner_door'))
@@ -22,7 +24,7 @@
             @endif
             @if (Meta::get('access_inner_door'))
             <hr>
-            <dt class="h5">Inner Door</dt>
+            <dt class="h5">Inner Door / Members' Storage</dt>
             <h4><span class="badge badge-primary">{{  Meta::get('access_inner_door') }}</span></h4>
             @endif
             @if ($roden = Meta::get('access_roden_street_door'))

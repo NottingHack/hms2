@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Instrumentation\MacAddress" table="addresses" repository-class="HMS\Repositories\Instrumentation\Doctrine\DoctrineMacAddressRepository">
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="macAddress" type="string" length="100" unique="true"/>
+    <field name="lastSeen" type="datetime">
+      <options>
+        <option name="default">CURRENT_TIMESTAMP</option>
+      </options>
+    </field>
+    <field name="ignore" type="boolean" column="ignore_addr">
+      <options>
+        <option name="default">0</option>
+      </options>
+    </field>
+    <field name="comments" type="string" nullable="true"/>
+  </entity>
+</doctrine-mapping>

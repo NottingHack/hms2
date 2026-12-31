@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Snackspace\VendLog" table="vend_logs" repository-class="HMS\Repositories\Snackspace\Doctrine\DoctrineVendLogRepository">
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="rfidSerial" type="string" length="50" nullable="true"/>
+    <field name="enqueuedTime" type="datetime" nullable="true"/>
+    <field name="requestTime" type="datetime" nullable="true"/>
+    <field name="successTime" type="datetime" nullable="true"/>
+    <field name="cancelledTime" type="datetime" nullable="true"/>
+    <field name="failedTime" type="datetime" nullable="true"/>
+    <field name="amountScaled" type="integer" nullable="true"/>
+    <field name="position" type="string" length="10" nullable="true"/>
+    <field name="deniedReason" type="string" length="100" nullable="true"/>
+    <many-to-one field="vendingMachine" target-entity="HMS\Entities\Snackspace\VendingMachine"/>
+    <many-to-one field="user" target-entity="HMS\Entities\User"/>
+    <many-to-one field="transaction" target-entity="HMS\Entities\Snackspace\Transaction"/>
+  </entity>
+</doctrine-mapping>

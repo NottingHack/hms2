@@ -94,6 +94,21 @@
       @enderror
     </div>
 
+    <div class="form-group">
+      <label for='responsibleTeam', class="form-label">Responsible team for maintaining this tool</label>
+      <select id="responsibleTeam" class="form-control @error('bookingsMax') is-invalid @enderror" name="responsibleTeam">
+        <option value="">None</option>
+        @foreach ($teams as $team)
+        <option value="{{ $team->getName() }}" {{ old('responsibleTeam', '') == $team->getName() ? "selected" : "" }}>{{ $team->getDisplayName() }}</option>
+        @endforeach
+      </select>
+      @error('responsibleTeam')
+      <p class="help-text">
+          <strong>{{ $errors->first('responsibleTeam') }}</strong>
+      </p>
+      @enderror
+    </div>
+
     <div class="form-group form-check">
       <input id="hidden" class="form-check-input" type="checkbox" name="hidden">
       <label class="form-check-label" for="hidden">

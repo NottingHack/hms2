@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Instrumentation\Service" table="service_status" repository-class="HMS\Repositories\Instrumentation\Doctrine\DoctrineServiceRepository">
+    <id name="name" type="string" column="service_name" length="100">
+      <generator strategy="NONE"/>
+    </id>
+    <field name="status" type="integer"/>
+    <field name="statusString" type="string" column="status_str" nullable="true"/>
+    <field name="queryTime" type="datetime">
+      <options>
+        <option name="default">CURRENT_TIMESTAMP</option>
+      </options>
+    </field>
+    <field name="replyTime" type="datetime" nullable="true"/>
+    <field name="restartTime" type="datetime" nullable="true"/>
+    <field name="description" type="text" nullable="true"/>
+  </entity>
+</doctrine-mapping>

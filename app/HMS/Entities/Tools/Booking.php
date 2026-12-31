@@ -4,13 +4,13 @@ namespace HMS\Entities\Tools;
 
 use Carbon\Carbon;
 use HMS\Entities\User;
+use HMS\Traits\Entities\Timestampable;
 use Illuminate\Contracts\Support\Arrayable as ArrayableContract;
 use JsonSerializable;
-use LaravelDoctrine\Extensions\Timestamps\Timestamps;
 
 class Booking implements ArrayableContract, JsonSerializable
 {
-    use Timestamps;
+    use Timestampable;
 
     /**
      * @var int

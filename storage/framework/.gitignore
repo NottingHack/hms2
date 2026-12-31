@@ -4,5 +4,6 @@ schedule-*
 compiled.php
 services.json
 events.scanned.php
+lsp-*.php
 routes.scanned.php
 down

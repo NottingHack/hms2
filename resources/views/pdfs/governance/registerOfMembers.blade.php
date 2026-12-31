@@ -23,12 +23,6 @@
       /*background-color: orange;*/
     }
 
-    #footer {
-      position: fixed;
-      left: -50px; bottom: -10px; right: -50px; height: 50px;
-      /*background-color: orange;*/
-    }
-
     h2 {
       font-size: 15px;
       margin-bottom: 0;
@@ -77,10 +71,6 @@
       page-break-before: auto;
     }
 
-    .page_number:before {
-      content: "Page " counter(page);
-    }
-
     .font-medium {
       font-weight: 500;
     }
@@ -106,18 +96,14 @@
     <h2>Register Of Members for {{ config('branding.company_name') }} as of {{ today()->toDateString() }}</h2>
   </div>
 
-  <div id="footer" align="center">
-    <p><span class="page_number"></span> of {{ $numPagesTotal }}</p>
-  </div>
-
   <table width="100%" class="table" border="0">
     <thead>
       <tr>
-            <th class="w-30" scope="col">Name</th>
-            <th class="w-25" scope="col">Service Address</th>
-            <th class="w-5" scope="col">Membership Guarantee</th>
-            <th class="w-20" scope="col">Date Membership Started</th>
-            <th class="w-20" scope="col">Date Membership Ended</th>
+            <th width="15%" scope="col">Name</th>
+            <th width="21%" scope="col">Service Address</th>
+            <th width="20%" scope="col">Membership Guarantee</th>
+            <th width="22%" scope="col">Date Membership Started</th>
+            <th width="22%" scope="col">Date Membership Ended</th>
       </tr>
     </thead>
     <tbody>

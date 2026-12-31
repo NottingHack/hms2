@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:gedmo="http://gediminasm.org/schemas/orm/doctrine-extensions-mapping" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Governance\RegisterOfDirectors" table="register_of_directors" repository-class="HMS\Repositories\Governance\Doctrine\DoctrineRegisterOfDirectorsRepository">
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="firstname" type="string"/>
+    <field name="lastname" type="string"/>
+    <field name="address1" type="string" column="address_1" length="100" nullable="true"/>
+    <field name="address2" type="string" column="address_2" length="100" nullable="true"/>
+    <field name="address3" type="string" column="address_3" length="100" nullable="true"/>
+    <field name="addressCity" type="string" column="address_city" length="100" nullable="true"/>
+    <field name="addressCounty" type="string" column="address_county" length="100" nullable="true"/>
+    <field name="addressPostcode" type="string" column="address_postcode" length="10" nullable="true"/>
+    <field name="startedAt" type="datetime"/>
+    <field name="endedAt" type="datetime" nullable="true"/>
+    <field name="createdAt" type="datetime">
+      <gedmo:timestampable on="create"/>
+    </field>
+    <field name="updatedAt" type="datetime">
+      <gedmo:timestampable on="update"/>
+    </field>
+    <many-to-one field="user" target-entity="HMS\Entities\User"/>
+  </entity>
+</doctrine-mapping>

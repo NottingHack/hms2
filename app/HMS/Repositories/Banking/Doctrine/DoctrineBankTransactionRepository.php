@@ -19,7 +19,7 @@ class DoctrineBankTransactionRepository extends EntityRepository implements Bank
      *
      * @return array
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }
@@ -230,7 +230,7 @@ class DoctrineBankTransactionRepository extends EntityRepository implements Bank
      */
     public function save(BankTransaction $bankTransaction)
     {
-        $this->_em->persist($bankTransaction);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($bankTransaction);
+        $this->getEntityManager()->flush();
     }
 }

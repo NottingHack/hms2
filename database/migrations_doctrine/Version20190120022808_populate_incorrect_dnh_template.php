@@ -13,8 +13,6 @@ class Version20190120022808_populate_incorrect_dnh_template extends AbstractMigr
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $now = Carbon::now();
 
         $this->addSql(
@@ -28,8 +26,6 @@ class Version20190120022808_populate_incorrect_dnh_template extends AbstractMigr
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('DELETE FROM label_templates WHERE template_name = \'incorrect_dnh\'');
     }
 }

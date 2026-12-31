@@ -12,8 +12,6 @@ class Version20190121235231_update_zone_outside_permission extends AbstractMigra
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql(
             "UPDATE zones SET permission_code = 'gatekeeper.zoneEntry.outside' WHERE id = 1"
         );
@@ -28,8 +26,6 @@ class Version20190121235231_update_zone_outside_permission extends AbstractMigra
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql(
             'UPDATE zones SET permission_code = NULL WHERE id = 1'
         );

@@ -17,8 +17,6 @@ class Version20190629124053_add_new_doors extends AbstractMigration
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql(
             "UPDATE zones SET permission_code = 'gatekeeper.zoneEntry.downstairsMembersStorage' WHERE short_name = 'Zone 4'"
         );
@@ -38,8 +36,6 @@ class Version20190629124053_add_new_doors extends AbstractMigration
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         foreach ($this->doors as [$id, $description, $short_name, $state, $side_a_zone_id, $side_b_zone_id]) {
             $this->addSql(
                 "DELETE FROM doors WHERE id = $id"

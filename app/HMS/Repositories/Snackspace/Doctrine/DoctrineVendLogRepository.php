@@ -22,8 +22,8 @@ class DoctrineVendLogRepository extends EntityRepository implements VendLogRepos
      */
     public function save(VendLog $vendLog)
     {
-        $this->_em->persist($vendLog);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($vendLog);
+        $this->getEntityManager()->flush();
     }
 
     /**
@@ -37,8 +37,8 @@ class DoctrineVendLogRepository extends EntityRepository implements VendLogRepos
     {
         $vendLog->getUser()->getProfile()->updateBalanceByAmount($vendLog->getTransaction()->getAmount());
 
-        $this->_em->persist($vendLog);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($vendLog);
+        $this->getEntityManager()->flush();
 
         ProcessTransaction::dispatch($vendLog->getTransaction());
 

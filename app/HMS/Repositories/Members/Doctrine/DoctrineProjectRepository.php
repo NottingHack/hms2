@@ -76,7 +76,7 @@ class DoctrineProjectRepository extends EntityRepository implements ProjectRepos
      */
     public function save(Project $project)
     {
-        $this->_em->persist($project);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($project);
+        $this->getEntityManager()->flush();
     }
 }

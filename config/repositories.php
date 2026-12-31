@@ -76,6 +76,7 @@ return [
         'Tools\Tool',
         'Tools\Booking',
         'Tools\Usage',
+        'Tools\MaintenanceLogEntry',
         'Instrumentation\BarometricPressure',
         'Instrumentation\ElectricMeter',
         'Instrumentation\ElectricReading',
@@ -86,5 +87,9 @@ return [
         'Instrumentation\SensorBattery',
         'Instrumentation\Service',
         'Instrumentation\Temperature',
+        'Phones\PhoneExtension',
+        'Phones\CallDataRecord',
+        'Forms\Form',
+        'Forms\FormResponse',
     ],
 ];

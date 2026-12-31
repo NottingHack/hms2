@@ -4,11 +4,11 @@ namespace HMS\Entities\Gatekeeper;
 
 use Carbon\Carbon;
 use HMS\Entities\User;
-use LaravelDoctrine\Extensions\Timestamps\Timestamps;
+use HMS\Traits\Entities\Timestampable;
 
 class TemporaryAccessBooking
 {
-    use Timestamps;
+    use Timestampable;
 
     /**
      * @var int

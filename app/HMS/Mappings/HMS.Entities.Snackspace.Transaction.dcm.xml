@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:gedmo="http://gediminasm.org/schemas/orm/doctrine-extensions-mapping" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Snackspace\Transaction" table="transactions" repository-class="HMS\Repositories\Snackspace\Doctrine\DoctrineTransactionRepository">
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="transactionDatetime" type="datetime">
+      <gedmo:timestampable on="create"/>
+    </field>
+    <field name="amount" type="integer" nullable="true"/>
+    <field name="type" type="string" column="transaction_type"/>
+    <field name="status" type="string" column="transaction_status"/>
+    <field name="description" type="string" column="transaction_desc" length="512" nullable="true"/>
+    <many-to-one field="user" target-entity="HMS\Entities\User"/>
+    <many-to-one field="product" target-entity="HMS\Entities\Snackspace\Product"/>
+    <many-to-one field="recordedUser" target-entity="HMS\Entities\User">
+      <join-column name="recorded_by" referenced-column-name="id"/>
+    </many-to-one>
+  </entity>
+</doctrine-mapping>

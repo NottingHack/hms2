@@ -26,7 +26,7 @@ class DoctrineBuildingRepository extends EntityRepository implements BuildingRep
      *
      * @return Building[]
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }
@@ -38,7 +38,7 @@ class DoctrineBuildingRepository extends EntityRepository implements BuildingRep
      */
     public function save(Building $building)
     {
-        $this->_em->persist($building);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($building);
+        $this->getEntityManager()->flush();
     }
 }

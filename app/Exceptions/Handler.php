@@ -46,6 +46,20 @@ class Handler extends ExceptionHandler
     }
 
     /**
+     * Determine if the exception handler response should be JSON.
+     * Overridden so API routes always get JSON, even without an Accept header.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @param \Throwable $e
+     *
+     * @return bool
+     */
+    protected function shouldReturnJson($request, Throwable $e)
+    {
+        return $request->is('api', 'api/*') || parent::shouldReturnJson($request, $e);
+    }
+
+    /**
      * Convert an unauthorized exception into an unauthorized response.
      *
      * @param \Illuminate\Http\Request $request
@@ -55,7 +69,7 @@ class Handler extends ExceptionHandler
      */
     protected function unauthorized($request, AuthorizationException $exception)
     {
-        if ($request->expectsJson()) {
+        if ($this->shouldReturnJson($request, $exception)) {
             $data = [
                 'errors' => [
                     [
@@ -85,7 +99,7 @@ class Handler extends ExceptionHandler
      */
     protected function unauthenticated($request, AuthenticationException $exception)
     {
-        if ($request->expectsJson()) {
+        if ($this->shouldReturnJson($request, $exception)) {
             $data = [
                 'errors' => [
                     [

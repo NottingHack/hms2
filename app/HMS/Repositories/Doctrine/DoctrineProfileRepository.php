@@ -164,7 +164,7 @@ class DoctrineProfileRepository extends EntityRepository implements ProfileRepos
      */
     public function save(Profile $profile)
     {
-        $this->_em->persist($profile);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($profile);
+        $this->getEntityManager()->flush();
     }
 }

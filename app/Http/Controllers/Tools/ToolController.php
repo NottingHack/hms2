@@ -3,19 +3,23 @@
 namespace App\Http\Controllers\Tools;
 
 use App\Http\Controllers\Controller;
+use App\Notifications\Tools\ToolMaintenanceLogged;
 use Carbon\Carbon;
+use HMS\Entities\Tools\MaintenanceLogEntry;
 use HMS\Entities\Tools\Tool;
 use HMS\Entities\User;
 use HMS\Factories\Tools\UsageFactory;
 use HMS\Repositories\RoleRepository;
 use HMS\Repositories\RoleUpdateRepository;
 use HMS\Repositories\Tools\BookingRepository;
+use HMS\Repositories\Tools\MaintenanceLogEntryRepository;
 use HMS\Repositories\Tools\ToolRepository;
 use HMS\Repositories\Tools\UsageRepository;
 use HMS\Repositories\UserRepository;
 use HMS\Tools\ToolManager;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
@@ -52,6 +56,11 @@ class ToolController extends Controller
     protected $roleUpdateRepository;
 
     /**
+     * @var MaintenanceLogEntryRepository
+     */
+    protected $maintenanceLogEntryRepository;
+
+    /**
      * @var UsageRepository
      */
     protected $usageRepository;
@@ -71,6 +80,7 @@ class ToolController extends Controller
      * @param RoleRepository $roleRepository
      * @param RoleUpdateRepository $roleUpdateRepository
      * @param UsageRepository $usageRepository
+     * @param MaintenanceLogEntryRepository $maintenanceLogEntryRepository
      * @param UsageFactory $usageFactory
      */
     public function __construct(
@@ -81,6 +91,7 @@ class ToolController extends Controller
         RoleRepository $roleRepository,
         RoleUpdateRepository $roleUpdateRepository,
         UsageRepository $usageRepository,
+        MaintenanceLogEntryRepository $maintenanceLogEntryRepository,
         UsageFactory $usageFactory
     ) {
         $this->toolRepository = $toolRepository;
@@ -90,6 +101,7 @@ class ToolController extends Controller
         $this->roleRepository = $roleRepository;
         $this->roleUpdateRepository = $roleUpdateRepository;
         $this->usageRepository = $usageRepository;
+        $this->maintenanceLogEntryRepository = $maintenanceLogEntryRepository;
         $this->usageFactory = $usageFactory;
 
         $this->middleware('feature:tools');
@@ -113,9 +125,26 @@ class ToolController extends Controller
             $nextBookings[$tool->getId()] = $this->bookingRepository->nextForTool($tool);
         }
 
+        $teams = collect($this->roleRepository->findAllTeams())->mapWithKeys(
+            fn ($team) => [$team->getName() => $team]
+        );
+
+        if (Auth::user()->cannot('tools.edit')) {
+            $tools = collect($tools)->filter(
+                fn ($tool) => ! $tool->isHidden()
+            );
+        }
+
+        $tools = collect($tools)->groupBy(
+            fn ($tool) => $tool->getResponsibleTeam() ? $tool->getResponsibleTeam()->getName() : null
+        );
+
         return view('tools.tool.index')
-            ->with('tools', $tools)
-            ->with('nextBookings', $nextBookings);
+            ->with([
+                'toolsByTeam' => $tools,
+                'teams' => $teams,
+                'nextBookings' => $nextBookings,
+            ]);
     }
 
     /**
@@ -125,7 +154,8 @@ class ToolController extends Controller
      */
     public function create()
     {
-        return view('tools.tool.create');
+        return view('tools.tool.create')
+            ->with('teams', $this->roleRepository->findAllTeams());
     }
 
     /**
@@ -283,7 +313,11 @@ class ToolController extends Controller
      */
     public function edit(Tool $tool)
     {
-        return view('tools.tool.edit')->with('tool', $tool);
+        return view('tools.tool.edit')
+            ->with([
+                'tool' => $tool,
+                'teams' => $this->roleRepository->findAllTeams(),
+            ]);
     }
 
     /**
@@ -305,6 +339,7 @@ class ToolController extends Controller
             'lengthMax' => 'required|integer|min:0',
             'bookingsMax' => 'required|integer|min:1',
             'hidden' => 'sometimes|required',
+            'responsibleTeam' => 'sometimes|nullable|string',
         ]);
 
         $this->toolManager->update($tool, $request->all());
@@ -436,5 +471,69 @@ class ToolController extends Controller
         flash('Free time added')->success();
 
         return redirect()->back();
+    }
+
+    /**
+     * Tool maintenance log.
+     *
+     * @param Tool $tool
+     * @param Request $request
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function maintenance(Tool $tool, Request $request)
+    {
+        if (Gate::none([
+            'tools.edit',
+            'tools.' . $tool->getPermissionName() . '.maintain',
+        ])) {
+            throw new AuthorizationException('You are not a maintainer... yet?.');
+        }
+
+        $maintenance = $this->maintenanceLogEntryRepository->paginateForTool($tool);
+
+        return view('tools.tool.maintenance')
+            ->with([
+                'tool' => $tool,
+                'maintenance' => $maintenance,
+            ]);
+    }
+
+    /**
+     * Add a log entry to the tool's maintenance.
+     *
+     * @param Tool $tool
+     * @param Request $request
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function addMaintenanceEntry(Tool $tool, Request $request)
+    {
+        if (Gate::none([
+            'tools.edit',
+            'tools.' . $tool->getPermissionName() . '.maintain',
+        ])) {
+            throw new AuthorizationException('You are not a maintainer... yet?.');
+        }
+
+        $this->validate($request, [
+            'date' => 'required|date',
+            'comment' => 'required|string',
+        ]);
+
+        $maintenanceLogEntry = new MaintenanceLogEntry();
+        $maintenanceLogEntry
+            ->setDate(new Carbon($request->date))
+            ->setComment($request->comment)
+            ->setMaintainer(Auth::user())
+            ->setTool($tool);
+
+        $this->maintenanceLogEntryRepository->save($maintenanceLogEntry);
+
+        if ($tool->getResponsibleTeam()) {
+            $tool->getResponsibleTeam()->notify(new ToolMaintenanceLogged($tool, $maintenanceLogEntry));
+        }
+
+        return redirect()->route('tools.maintenance', ['tool' => $tool->getId()]);
     }
 }

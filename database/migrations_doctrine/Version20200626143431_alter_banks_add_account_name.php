@@ -12,8 +12,6 @@ class Version20200626143431_alter_banks_add_account_name extends AbstractMigrati
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE banks ADD account_name VARCHAR(100) NOT NULL');
 
         $this->addSql('UPDATE banks SET account_name = "Nottingham Hackspace Ltd"');
@@ -24,8 +22,6 @@ class Version20200626143431_alter_banks_add_account_name extends AbstractMigrati
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE banks DROP account_name');
     }
 }

@@ -3,7 +3,7 @@
 namespace HMS\Entities;
 
 use Doctrine\Common\Collections\ArrayCollection;
-use Exception;
+use Doctrine\Common\Collections\Collection;
 use HMS\Auth\KerberosPasswordStore;
 use HMS\Auth\PasswordStore;
 use HMS\Entities\Banking\Account;
@@ -22,10 +22,11 @@ use Illuminate\Contracts\Auth\MustVerifyEmail as MustVerifyEmailContract;
 use Illuminate\Foundation\Auth\Access\Authorizable;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
+use Laravel\Passport\Contracts\OAuthenticatable;
 use LaravelDoctrine\ACL\Contracts\HasPermissions as HasPermissionsContract;
 use LaravelDoctrine\ACL\Contracts\HasRoles as HasRoleContract;
-use LaravelDoctrine\ACL\Permissions\HasPermissions;
-use LaravelDoctrine\ACL\Roles\HasRoles;
+use LaravelDoctrine\ACL\Permissions\WithPermissions;
+use LaravelDoctrine\ACL\Roles\WithRoles;
 use LaravelDoctrine\ORM\Notifications\Notifiable;
 
 class User implements
@@ -34,12 +35,13 @@ class User implements
     HasRoleContract,
     HasPermissionsContract,
     AuthorizableContract,
-    MustVerifyEmailContract
+    MustVerifyEmailContract,
+    OAuthenticatable
 {
     use CanResetPassword,
         Notifiable,
-        HasRoles,
-        HasPermissions,
+        WithRoles,
+        WithPermissions,
         SoftDeletable,
         Timestampable,
         Authorizable,
@@ -242,7 +244,8 @@ class User implements
     public function getAuthPassword()
     {
         if (App::make(PasswordStore::class) instanceof KerberosPasswordStore) {
-            throw new Exception('Not Supported');
+            // Kerberos holds the password. Laravel reads this on login and treats empty as no hash.
+            return '';
         }
 
         return $this->getPassword();
@@ -295,7 +298,7 @@ class User implements
     /**
      * @return \Doctrine\Common\Collections\Collection|Role[]
      */
-    public function getRoles()
+    public function getRoles(): Collection|array
     {
         return $this->roles;
     }
@@ -303,7 +306,7 @@ class User implements
     /**
      * @return \Doctrine\Common\Collections\Collection|\LaravelDoctrine\ACL\Permissions\Permission[]
      */
-    public function getPermissions()
+    public function getPermissions(): Collection|array
     {
         // user's don't directly have permissions, only via their roles
         return new ArrayCollection();

@@ -18,7 +18,7 @@ class DoctrineAccessLogRepository extends EntityRepository implements AccessLogR
      *
      * @return array The entities.
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }
@@ -99,7 +99,7 @@ class DoctrineAccessLogRepository extends EntityRepository implements AccessLogR
      */
     public function save(AccessLog $accessLog)
     {
-        $this->_em->persist($accessLog);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($accessLog);
+        $this->getEntityManager()->flush();
     }
 }

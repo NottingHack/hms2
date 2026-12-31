@@ -12,8 +12,6 @@ class Version20190605121620_alter_product_location_relationship extends Abstract
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('DROP TABLE product_vending_location');
         $this->addSql('ALTER TABLE vending_locations ADD product_id INT UNSIGNED DEFAULT NULL');
         $this->addSql('ALTER TABLE vending_locations ADD CONSTRAINT FK_FB51EA394584665A FOREIGN KEY (product_id) REFERENCES products (id)');
@@ -25,8 +23,6 @@ class Version20190605121620_alter_product_location_relationship extends Abstract
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('CREATE TABLE product_vending_location (vending_location_id INT UNSIGNED NOT NULL, product_id INT UNSIGNED NOT NULL, INDEX IDX_44048F64584665A (product_id), INDEX IDX_44048F6C035A559 (vending_location_id), PRIMARY KEY(vending_location_id, product_id)) DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE = InnoDB COMMENT = \'\' ');
         $this->addSql('ALTER TABLE product_vending_location ADD CONSTRAINT FK_44048F64584665A FOREIGN KEY (product_id) REFERENCES products (id) ON DELETE CASCADE');
         $this->addSql('ALTER TABLE product_vending_location ADD CONSTRAINT FK_44048F6C035A559 FOREIGN KEY (vending_location_id) REFERENCES vending_locations (id) ON DELETE CASCADE');

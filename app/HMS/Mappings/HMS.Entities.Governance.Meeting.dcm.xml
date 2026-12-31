@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Governance\Meeting" table="meetings" repository-class="HMS\Repositories\Governance\Doctrine\DoctrineMeetingRepository">
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="title" type="string"/>
+    <field name="startTime" type="datetime"/>
+    <field name="extraordinary" type="boolean">
+      <options>
+        <option name="default">0</option>
+      </options>
+    </field>
+    <field name="currentMembers" type="integer">
+      <options>
+        <option name="default">0</option>
+      </options>
+    </field>
+    <field name="votingMembers" type="integer">
+      <options>
+        <option name="default">0</option>
+      </options>
+    </field>
+    <field name="quorum" type="integer">
+      <options>
+        <option name="default">0</option>
+      </options>
+    </field>
+    <one-to-many field="proxies" target-entity="HMS\Entities\Governance\Proxy" mapped-by="meeting">
+      <cascade>
+        <cascade-persist/>
+      </cascade>
+      <order-by>
+        <order-by-field name="proxy" direction="ASC"/>
+        <order-by-field name="principal" direction="ASC"/>
+      </order-by>
+    </one-to-many>
+    <many-to-many field="attendees" target-entity="HMS\Entities\User">
+      <join-table name="meeting_attendee"/>
+    </many-to-many>
+    <many-to-many field="absentees" target-entity="HMS\Entities\User">
+      <join-table name="meeting_absentee"/>
+    </many-to-many>
+  </entity>
+</doctrine-mapping>

@@ -12,8 +12,6 @@ class Version20200613162855_alter_zone_add_restricted extends AbstractMigration
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE zones ADD restricted TINYINT(1) DEFAULT \'0\' NOT NULL AFTER permission_code');
 
         // Downstairs Team storage is restricted
@@ -25,8 +23,6 @@ class Version20200613162855_alter_zone_add_restricted extends AbstractMigration
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE zones DROP restricted');
     }
 }

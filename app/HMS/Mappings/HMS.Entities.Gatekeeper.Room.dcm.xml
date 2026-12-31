@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="HMS\Entities\Gatekeeper\Room" table="rooms" repository-class="HMS\Repositories\Gatekeeper\Doctrine\DoctrineRoomRepository">
+    <id name="id" type="integer">
+      <generator strategy="AUTO"/>
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="name" type="string"/>
+    <one-to-many field="lights" target-entity="HMS\Entities\Lighting\Light" mapped-by="room"/>
+    <many-to-one field="floor" target-entity="HMS\Entities\Gatekeeper\Floor" inversed-by="rooms">
+      <cascade>
+        <cascade-persist/>
+      </cascade>
+    </many-to-one>
+    <many-to-one field="zone" target-entity="HMS\Entities\Gatekeeper\Zone" inversed-by="rooms">
+      <cascade>
+        <cascade-persist/>
+      </cascade>
+    </many-to-one>
+  </entity>
+</doctrine-mapping>

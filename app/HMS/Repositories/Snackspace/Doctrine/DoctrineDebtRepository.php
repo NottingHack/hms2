@@ -14,7 +14,7 @@ class DoctrineDebtRepository extends EntityRepository implements DebtRepository
      *
      * @return Debt[]
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }
@@ -58,7 +58,7 @@ class DoctrineDebtRepository extends EntityRepository implements DebtRepository
      */
     public function save(Debt $debt)
     {
-        $this->_em->persist($debt);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($debt);
+        $this->getEntityManager()->flush();
     }
 }

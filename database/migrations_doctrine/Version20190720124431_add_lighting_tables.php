@@ -12,8 +12,6 @@ class Version20190720124431_add_lighting_tables extends AbstractMigration
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('CREATE TABLE lights (id INT UNSIGNED AUTO_INCREMENT NOT NULL, output_channel_id INT UNSIGNED DEFAULT NULL, room_id INT UNSIGNED DEFAULT NULL, name VARCHAR(255) DEFAULT NULL, INDEX IDX_38BCB2E8455662C1 (output_channel_id), INDEX IDX_38BCB2E854177093 (room_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci ENGINE = InnoDB');
         $this->addSql('CREATE TABLE lighting_input_channels (id INT UNSIGNED AUTO_INCREMENT NOT NULL, pattern_id INT UNSIGNED DEFAULT NULL, controller_id INT UNSIGNED DEFAULT NULL, channel INT NOT NULL, statefull TINYINT(1) DEFAULT \'0\' NOT NULL, INDEX IDX_3A1926B7F734A20F (pattern_id), INDEX IDX_3A1926B7F6D1A74B (controller_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci ENGINE = InnoDB');
         $this->addSql('CREATE TABLE buildings (id INT UNSIGNED AUTO_INCREMENT NOT NULL, name VARCHAR(255) NOT NULL, PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci ENGINE = InnoDB');
@@ -41,8 +39,6 @@ class Version20190720124431_add_lighting_tables extends AbstractMigration
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE light_lighting_pattern DROP FOREIGN KEY FK_6AC3221B3DA64B2C');
         $this->addSql('ALTER TABLE floors DROP FOREIGN KEY FK_C76687124D2A7E12');
         $this->addSql('ALTER TABLE rooms DROP FOREIGN KEY FK_7CA11A96854679E2');

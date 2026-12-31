@@ -13,8 +13,6 @@ class Version20190708220136_add_zone_occupant_reset_interval_to_meta extends Abs
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $now = Carbon::now();
 
         $this->addSql(
@@ -27,8 +25,6 @@ class Version20190708220136_add_zone_occupant_reset_interval_to_meta extends Abs
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql(
             'DELETE FROM meta WHERE `key` = \'zone_occupant_reset_interval\''
         );

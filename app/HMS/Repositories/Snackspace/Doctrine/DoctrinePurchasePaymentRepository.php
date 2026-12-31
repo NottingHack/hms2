@@ -56,7 +56,7 @@ class DoctrinePurchasePaymentRepository extends EntityRepository implements Purc
             ->andWhere('pp.payment  < :transaction_id')
             ->getDQL();
 
-        $q = $this->_em->createQueryBuilder();
+        $q = $this->getEntityManager()->createQueryBuilder();
         $q->select('COALESCE(SUM(t.amount),0)')
             ->from(Transaction::class, 't')
             ->where('t.user = :user_id')
@@ -87,7 +87,7 @@ class DoctrinePurchasePaymentRepository extends EntityRepository implements Purc
             ->andWhere('pp.payment  < :transaction_id')
             ->getDQL();
 
-        $q = $this->_em->createQueryBuilder();
+        $q = $this->getEntityManager()->createQueryBuilder();
         $q->select('COALESCE(SUM(-1*t.amount),0)')
             ->from(Transaction::class, 't')
             ->where('t.user = :user_id')
@@ -122,7 +122,7 @@ class DoctrinePurchasePaymentRepository extends EntityRepository implements Purc
             ->andWhere('pp2.purchase <= :transaction_id')
             ->getDQL();
 
-        $q = $this->_em->createQueryBuilder();
+        $q = $this->getEntityManager()->createQueryBuilder();
         $q->select('t AS transaction')
             ->addSelect('(' . $subquery1 . ') AS amountAllocated')
             ->from(Transaction::class, 't')
@@ -165,7 +165,7 @@ class DoctrinePurchasePaymentRepository extends EntityRepository implements Purc
             ->andWhere('pp2.payment <= :transaction_id')
             ->getDQL();
 
-        $q = $this->_em->createQueryBuilder();
+        $q = $this->getEntityManager()->createQueryBuilder();
         $q->select('t as transaction')
             ->addSelect('(' . $subquery1 . ') AS amountAllocated')
             ->from(Transaction::class, 't')
@@ -194,7 +194,7 @@ class DoctrinePurchasePaymentRepository extends EntityRepository implements Purc
      */
     public function save(PurchasePayment $purchasePayment)
     {
-        $this->_em->persist($purchasePayment);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($purchasePayment);
+        $this->getEntityManager()->flush();
     }
 }

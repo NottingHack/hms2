@@ -77,6 +77,6 @@ class MappingMakeCommand extends GeneratorCommand
     {
         $name = str_replace('\\', '.', $name);
 
-        return $this->laravel['path'] . '/HMS/Mappings/' . str_replace('\\', '/', $name) . '.dcm.yml';
+        return $this->laravel['path'] . '/HMS/Mappings/' . str_replace('\\', '/', $name) . '.dcm.xml';
     }
 }

@@ -11,6 +11,7 @@ use App\Http\Controllers\Banking\BankTransactionController;
 use App\Http\Controllers\ContentBlockController;
 use App\Http\Controllers\CSVDownloadController;
 use App\Http\Controllers\EmailController;
+use App\Http\Controllers\Forms\FormController;
 use App\Http\Controllers\Gatekeeper\AccessController;
 use App\Http\Controllers\Gatekeeper\AccessLogController;
 use App\Http\Controllers\Gatekeeper\BookableAreaController;
@@ -29,6 +30,7 @@ use App\Http\Controllers\Members\BoxController;
 use App\Http\Controllers\Members\ProjectController;
 use App\Http\Controllers\MembershipController;
 use App\Http\Controllers\MetaController;
+use App\Http\Controllers\Phones\PhoneController;
 use App\Http\Controllers\RegisterInterestController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\Snackspace\DebtController;
@@ -223,6 +225,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('projects.markAbandoned');
     Route::patch('projects/{project}/markComplete', [ProjectController::class, 'markComplete'])
         ->name('projects.markComplete');
+    Route::get('projects/{project}/tort', [ProjectController::class, 'tort'])
+        ->name('projects.tort');
+    Route::post('projects/{project}/tort', [ProjectController::class, 'performTort'])
+         ->name('projects.performTort');
+    Route::patch('projects/{project}/clear-tort', [ProjectController::class, 'clearTort'])
+        ->name('projects.clearTort');
     Route::get('projects/{project}/print', [ProjectController::class, 'printLabel'])->name('projects.print');
     Route::resource('projects', ProjectController::class)
         ->except(['destroy']);
@@ -241,6 +249,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->except(['edit', 'update', 'destroy']);
     // hms1 link
     Route::get('memberBoxes/view/{box}', [BoxController::class, 'show']);
+
+    // Phones
+    Route::get('phones/directory', [PhoneController::class, 'directory'])->name('phones.directory');
+    Route::get('phones/extensions', [PhoneController::class, 'extensions'])->name('phones.extensions');
+    Route::get('phones/setup/{extension}', [PhoneController::class, 'setup'])->name('phones.extensions.setup');
+    Route::post('phones/setup/{extension}/resetPassword', [PhoneController::class, 'resetPassword'])->name('phones.extensions.resetPassword');
+    Route::get('phones/register', [PhoneController::class, 'registerExtension'])->name('phones.extensions.register');
+    Route::post('phones/extensions', [PhoneController::class, 'createExtension'])->name('phones.extensions.doRegister');
+    Route::delete('phones/delete/{extension}', [PhoneController::class, 'deleteExtension'])->name('phones.extensions.delete');
+    Route::get('phones/edit/{extension}', [PhoneController::class, 'editExtension'])->name('phones.extensions.edit');
+    Route::post('phones/edit/{extension}', [PhoneController::class, 'updateExtension'])->name('phones.extensions.update');
+    Route::get('phones/cdr/{extension}', [PhoneController::class, 'cdr'])->name('phones.extensions.cdr');
 
     // Banking
     Route::name('banking.')->group(function () {
@@ -325,6 +345,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('tools.users-for-grant');
     Route::get('tools/{tool}/usage', [ToolController::class, 'showUsage'])
         ->name('tools.usage');
+    Route::get('tools/{tool}/maintenance', [ToolController::class, 'maintenance'])
+        ->name('tools.maintenance');
+    Route::post('tools/{tool}/maintenance', [ToolController::class, 'addMaintenanceEntry'])
+        ->name('tools.maintenance.add');
     Route::patch('tools/{tool}/grant', [ToolController::class, 'grant'])->name('tools.grant');
     Route::delete('tools/{tool}/revoke/{grantType}/users/{user}', [ToolController::class, 'revoke'])
         ->name('tools.revoke.users');
@@ -409,8 +433,22 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Register Of
         Route::get('register-of-members', [RegisterOfMembersController::class, 'index'])->name('registerOfMembers.index');
-        Route::get('register-of-members/pdf', [RegisterOfMembersController::class, 'pdf'])->name('registerOfMembers.pdf');
+        Route::post('register-of-members/pdf', [RegisterOfMembersController::class, 'pdf'])->name('registerOfMembers.pdf');
         Route::get('register-of-directors', [RegisterOfDirectorsController::class, 'index'])->name('registerOfDirectors.index');
         Route::get('register-of-directors/pdf', [RegisterOfDirectorsController::class, 'pdf'])->name('registerOfDirectors.pdf');
+    });
+
+    // Forms
+    Route::prefix('forms')->name('forms.')->group(function () {
+        Route::get('/', [FormController::class, 'index'])->name('index');
+        Route::get('new', [FormController::class, 'newForm'])->name('new');
+        Route::post('new', [FormController::class, 'createForm'])->name('createForm');
+        Route::get('{form}/edit', [FormController::class, 'editForm'])->name('edit');
+        Route::post('{form}/edit', [FormController::class, 'updateForm'])->name('update');
+        Route::get('{form}', [FormController::class, 'view'])->name('view');
+        Route::get('{form}/responses', [FormController::class, 'responses'])->name('responses');
+        Route::get('{form}/responses', [FormController::class, 'responses'])->name('responses');
+        Route::get('{form}/permissions', [FormController::class, 'permissions'])->name('permissions');
+        Route::post('{form}/permissions', [FormController::class, 'updatePermissions'])->name('updatePermissions');
     });
 });

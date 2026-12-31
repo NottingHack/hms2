@@ -59,7 +59,7 @@ class DoctrineEmailRepository extends EntityRepository implements EmailRepositor
      */
     public function save(Email $email)
     {
-        $this->_em->persist($email);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($email);
+        $this->getEntityManager()->flush();
     }
 }

@@ -47,7 +47,7 @@ class DoctrineContentBlockRepository extends EntityRepository implements Content
      */
     public function save(ContentBlock $content)
     {
-        $this->_em->persist($content);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($content);
+        $this->getEntityManager()->flush();
     }
 }

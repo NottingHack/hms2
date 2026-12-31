@@ -13,7 +13,7 @@ class DoctrineBarometricPressureRepository extends EntityRepository implements B
      *
      * @return BarometricPressure[]
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }
@@ -25,7 +25,7 @@ class DoctrineBarometricPressureRepository extends EntityRepository implements B
      */
     public function save(BarometricPressure $barometricPressure)
     {
-        $this->_em->persist($barometricPressure);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($barometricPressure);
+        $this->getEntityManager()->flush();
     }
 }

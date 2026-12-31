@@ -13,7 +13,7 @@ class DoctrineHumidityRepository extends EntityRepository implements HumidityRep
      *
      * @return Humidity[]
      */
-    public function findAll()
+    public function findAll(): array
     {
         return parent::findAll();
     }
@@ -25,7 +25,7 @@ class DoctrineHumidityRepository extends EntityRepository implements HumidityRep
      */
     public function save(Humidity $humidity)
     {
-        $this->_em->persist($humidity);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($humidity);
+        $this->getEntityManager()->flush();
     }
 }

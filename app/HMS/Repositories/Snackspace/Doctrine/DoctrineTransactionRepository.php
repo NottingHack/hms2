@@ -90,8 +90,8 @@ class DoctrineTransactionRepository extends EntityRepository implements Transact
     {
         $transaction->getUser()->getProfile()->updateBalanceByAmount($transaction->getAmount());
         $transaction->setStatus(TransactionState::COMPLETE);
-        $this->_em->persist($transaction);
-        $this->_em->flush();
+        $this->getEntityManager()->persist($transaction);
+        $this->getEntityManager()->flush();
 
         ProcessTransaction::dispatch($transaction);
 

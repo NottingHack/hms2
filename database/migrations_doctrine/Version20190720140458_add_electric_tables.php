@@ -12,8 +12,6 @@ class Version20190720140458_add_electric_tables extends AbstractMigration
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('CREATE TABLE electric_readings (id INT UNSIGNED AUTO_INCREMENT NOT NULL, meter_id INT UNSIGNED DEFAULT NULL, reading INT NOT NULL, date DATE NOT NULL, INDEX IDX_206AAE626E15CA9E (meter_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci ENGINE = InnoDB');
         $this->addSql('CREATE TABLE electric_meters (id INT UNSIGNED AUTO_INCREMENT NOT NULL, room_id INT UNSIGNED DEFAULT NULL, name VARCHAR(255) NOT NULL, INDEX IDX_10D0AD5854177093 (room_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci ENGINE = InnoDB');
         $this->addSql('ALTER TABLE electric_readings ADD CONSTRAINT FK_206AAE626E15CA9E FOREIGN KEY (meter_id) REFERENCES electric_meters (id)');
@@ -29,8 +27,6 @@ class Version20190720140458_add_electric_tables extends AbstractMigration
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         $this->addSql('ALTER TABLE electric_readings DROP FOREIGN KEY FK_206AAE626E15CA9E');
         $this->addSql('DROP TABLE electric_readings');
         $this->addSql('DROP TABLE electric_meters');

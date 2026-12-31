@@ -45,8 +45,6 @@ class Version20190111052902_switch_to_utf8mb4 extends AbstractMigration
      */
     public function up(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         foreach ($this->tables as $tbl_name) {
             $this->addSql("ALTER TABLE $tbl_name DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
             $this->addSql("ALTER TABLE $tbl_name CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
@@ -58,8 +56,6 @@ class Version20190111052902_switch_to_utf8mb4 extends AbstractMigration
      */
     public function down(Schema $schema): void
     {
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() != 'mysql', 'Migration can only be executed safely on \'mysql\'.');
-
         foreach ($this->tables as $tbl_name) {
             $this->addSql("ALTER TABLE $tbl_name DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci");
             $this->addSql("ALTER TABLE $tbl_name CONVERT TO CHARACTER SET utf8 COLLATE utf8_unicode_ci");

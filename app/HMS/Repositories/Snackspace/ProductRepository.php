@@ -28,7 +28,16 @@ interface ProductRepository
      *
      * @return \Illuminate\Pagination\LengthAwarePaginator
      */
-    public function paginateAll($perPage = 15, $pageName = 'page');
+    public function paginateAll(int $perPage = 15, string $pageName = 'page');
+
+    /**
+     * @param string $queryString
+     * @param int $perPage
+     * @param string $pageName
+     *
+     * @return \Illuminate\Pagination\LengthAwarePaginator
+     */
+    public function paginateQuery($queryString, $perPage = 15, $pageName = 'page');
 
     /**
      * Save Product to the DB.

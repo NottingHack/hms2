@@ -47,7 +47,7 @@ class LoginController extends Controller
      */
     public function username()
     {
-        return 'login';
+        return 'username';
     }
 
     /**
@@ -60,7 +60,7 @@ class LoginController extends Controller
      */
     protected function credentials(Request $request)
     {
-        $login = $request->get('login');
+        $login = $request->get('username');
         $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
 
         return [

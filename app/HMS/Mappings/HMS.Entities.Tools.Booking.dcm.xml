@@ -17,6 +17,6 @@
       <gedmo:timestampable on="update"/>
     </field>
     <many-to-one field="user" target-entity="HMS\Entities\User"/>
-    <many-to-one field="tool" target-entity="HMS\Entities\Tools\Tool"/>
+    <many-to-one field="tool" target-entity="HMS\Entities\Tools\Tool" inversed-by="bookings"/>
   </entity>
 </doctrine-mapping>

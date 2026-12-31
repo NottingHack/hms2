@@ -7,7 +7,7 @@
         <option name="unsigned">true</option>
       </options>
     </id>
-    <field name="toAddress" type="array"/>
+    <field name="toAddress" type="json"/>
     <field name="subject" type="string"/>
     <field name="body" type="text"/>
     <field name="fullString" type="text"/>
@@ -16,7 +16,7 @@
     </field>
     <field name="messageId" type="string"/>
     <many-to-one field="role" target-entity="HMS\Entities\Role"/>
-    <many-to-many field="users" target-entity="HMS\Entities\User">
+    <many-to-many field="users" target-entity="HMS\Entities\User" inversed-by="emails">
       <join-table name="email_users">
         <join-columns>
           <join-column name="email_id" referenced-column-name="id"/>

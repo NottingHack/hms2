@@ -12,7 +12,7 @@
     </id>
     <field name="encoding" type="string" length="10"/>
     <field name="name" type="string" length="10"/>
-    <many-to-one field="vendingMachine" target-entity="HMS\Entities\Snackspace\VendingMachine"/>
+    <many-to-one field="vendingMachine" target-entity="HMS\Entities\Snackspace\VendingMachine" inversed-by="vendingLocations"/>
     <many-to-one field="product" target-entity="HMS\Entities\Snackspace\Product" inversed-by="vendingLocations"/>
   </entity>
 </doctrine-mapping>

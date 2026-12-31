@@ -54,6 +54,7 @@ class ProfileTableSeeder extends Seeder
                         $p = entity(Profile::class)->make(['user' => $user]);
                         break;
                 }
+                $p->setCreditLimit(0);
                 EntityManager::persist($p);
             }
         }

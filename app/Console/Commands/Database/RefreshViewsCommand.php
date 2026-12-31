@@ -39,7 +39,8 @@ class RefreshViewsCommand extends Command
     public function handle()
     {
         // disable strict mode for now
-        config()->set('database.connections.mysql.strict', false);
+        $strictKey = 'database.connections.' . DB::getDefaultConnection() . '.strict';
+        config()->set($strictKey, false);
         DB::reconnect();
 
         $databaseName = DB::getDatabaseName();
@@ -69,7 +70,7 @@ class RefreshViewsCommand extends Command
         }
 
         // now changing back the strict ON
-        config()->set('database.connections.mysql.strict', true);
+        config()->set($strictKey, true);
         DB::reconnect();
     }
 }

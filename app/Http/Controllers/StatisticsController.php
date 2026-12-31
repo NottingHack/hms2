@@ -77,12 +77,13 @@ class StatisticsController extends Controller
     {
         // pull stats from the cache if they are there, if not store a fresh copy for 1 day
         $laserUsage = Cache::remember('statistics.laserUsage', 86400, function () {
-            config(['database.connections.mysql.strict' => false]);
+            $strictKey = 'database.connections.' . DB::getDefaultConnection() . '.strict';
+            config([$strictKey => false]);
             DB::reconnect(); //important as the existing connection if any would be in strict mode
             $laserUsage = LaserUsage::all();
 
             //now changing back the strict ON
-            config(['database.connections.mysql.strict' => true]);
+            config([$strictKey => true]);
             DB::reconnect();
 
             return $laserUsage;
@@ -131,12 +132,13 @@ class StatisticsController extends Controller
     {
         // pull stats from the cache if they are there, if not store a fresh copy for 1 day
         $snackspaceMonthly = Cache::remember('statistics.snackspace-monthly', 86400, function () {
-            config(['database.connections.mysql.strict' => false]);
+            $strictKey = 'database.connections.' . DB::getDefaultConnection() . '.strict';
+            config([$strictKey => false]);
             DB::reconnect(); //important as the existing connection if any would be in strict mode
             $snackspaceMonthly = SnackspaceMonthly::all();
 
             //now changing back the strict ON
-            config(['database.connections.mysql.strict' => true]);
+            config([$strictKey => true]);
             DB::reconnect();
 
             return $snackspaceMonthly;

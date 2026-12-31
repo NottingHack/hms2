@@ -5,9 +5,8 @@ cd /vagrant/
 mysql -uhmsdev -phmsdev mailserver -e "DELETE FROM alias"
 mysql -uhmsdev -phmsdev mailserver -e "DELETE FROM mailbox"
 
-php artisan migrate:reset
-php artisan doctrine:migration:refresh
-php artisan migrate
+php artisan migrate:fresh
+php artisan doctrine:migrations:migrate -n
 php artisan hms:database:refresh-views
 php artisan hms:database:refresh-procedures
 php artisan permissions:defaults

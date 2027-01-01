@@ -59,6 +59,10 @@ class IPPController extends Controller
      * Create a new controller instance.
      *
      * @param PrinterRepository $printerRepository
+     * @param PrinterJobRepository $printerJobRepository
+     * @param UserRepository $userRepository
+     * @param TransactionRepository $transactionRepository
+     *
      */
     public function __construct(
         PrinterRepository $printerRepository,
@@ -309,8 +313,6 @@ class IPPController extends Controller
             }
 
             $helper->determinePageUsage($printerJob);
-
-            $response = $printer->forward($helper->getBody());
 
             $this->printerJobRepository->save($printerJob);
         } else {

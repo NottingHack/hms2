@@ -12,30 +12,38 @@ use obray\ipp\enums\Types;
 
 class IPPPayloadHelper
 {
+    /**
+     * Symbol to demarc the end of IPP attributes.
+     */
     public const END_OF_ATTRIBUTES_TAG = 0x03;
 
     /**
-     * @var string $body
+     * @var string
      */
     protected $body;
 
     /**
-     * @var IPPPayload $ippPayload
+     * @var IPPPayload
      */
     protected $ippPayload;
 
     /**
-     * @var string $temporaryFileName
+     * @var string
      */
     protected $temporaryFileName;
 
     /**
-     * @var Printer $printer
+     * @var Printer
      */
     protected $printer;
 
     /**
      * Creates an instance of the IPPPrinter helper.
+     *
+     * @param string $body
+     * @param Printer $printer
+     *
+     * @return self
      */
     public function __construct($body, $printer)
     {

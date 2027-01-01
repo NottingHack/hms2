@@ -15,21 +15,12 @@ class DoctrinePrinterRepository extends EntityRepository implements PrinterRepos
      * Save Printer to the DB.
      *
      * @param Printer $printer
+     *
+     * @return void
      */
     public function save(Printer $printer)
     {
         $this->_em->persist($printer);
-        $this->_em->flush();
-    }
-
-    /**
-     * Remove a Printer from the DB.
-     *
-     * @param Printer $printer
-     */
-    public function remove(Printer $printer)
-    {
-        $this->_em->remove($printer);
         $this->_em->flush();
     }
 }

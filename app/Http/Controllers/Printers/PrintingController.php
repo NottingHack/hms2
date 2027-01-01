@@ -27,8 +27,8 @@ class PrintingController extends Controller
     /**
      * Create a new controller instance.
      *
-     * @param LinkRepository $linkRepository
-     * @param LinkFactory $linkFactory
+     * @param PrinterRepository $printerRepository
+     * @param PrinterJobRepository $printerJobRepository
      */
     public function __construct(PrinterRepository $printerRepository, PrinterJobRepository $printerJobRepository)
     {
@@ -40,7 +40,7 @@ class PrintingController extends Controller
     }
 
     /**
-     * Display a listing of the resource.
+     * Show the printers.
      *
      * @return \Illuminate\Http\Response
      */

@@ -13,7 +13,15 @@ class DoctrinePrinterJobRepository extends EntityRepository implements PrinterJo
 {
     use PaginatesFromRequest;
 
-    public function findOneByPrinterAndIppJobId(Printer $printer, int $ippJobId)
+    /**
+     * Find a PrinterJob for a given Printer and remote job id.
+     *
+     * @param Printer $printer
+     * @param int $ippJobId
+     *
+     * @return null|PrinterJob
+     */
+    public function findOneByPrinterAndIppJobId(Printer $printer, int $ippJobId): ?PrinterJob
     {
         return $this->findOneBy([
             'printer' => $printer->getPrinterId(),
@@ -21,6 +29,15 @@ class DoctrinePrinterJobRepository extends EntityRepository implements PrinterJo
         ]);
     }
 
+    /**
+     * Paginate all print jobs from a user.
+     *
+     * @param User $user
+     * @param int $perPage
+     * @param string $pageName
+     *
+     * @return \Illuminate\Pagination\LengthAwarePaginator
+     */
     public function paginateByUser(User $user, $perPage = 15, $pageName = 'page')
     {
         $q = parent::createQueryBuilder('printer_jobs')
@@ -36,6 +53,8 @@ class DoctrinePrinterJobRepository extends EntityRepository implements PrinterJo
      * Save Printer to the DB.
      *
      * @param Printer $printer
+     *
+     * @return void
      */
     public function save(PrinterJob $printerJob)
     {

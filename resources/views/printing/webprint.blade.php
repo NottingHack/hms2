@@ -13,7 +13,7 @@
           PDF Upload
         </div>
         <div class="card-body">
-	  <p class="card-text">Choose a file from your device</p>
+          <p class="card-text">Choose a file from your device</p>
 
           <div class="form-group">
             <label for="printer" class="form-label">Printer</label>
@@ -31,10 +31,10 @@
           </div>
 
           <div class="form-group">
-	    <div class="custom-file">
+            <div class="custom-file">
 	      <input type="file" class="custom-file-input" id="pdfFile" name="pdf">
-	      <label class="custom-file-label" for="pdfFile">Choose PDF</label>
-	    </div>
+              <label class="custom-file-label" for="pdfFile">Choose PDF</label>
+            </div>
             @if ($errors->has('pdf'))
             <p class="help-text">
               <strong>{{ $errors->first('pdf') }}</strong>

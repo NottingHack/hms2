@@ -39,6 +39,9 @@ class PrinterJobStatus
      */
     public const FAILED = 100;
 
+    /**
+     * Friendly strings for the type.
+     */
     public const TYPE_STRINGS = [
         self::VALIDATED => 'Validated',
         self::CREATED => 'Created',

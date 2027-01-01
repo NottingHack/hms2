@@ -52,60 +52,127 @@ class Printer
      */
     protected $costA3Colour;
 
+    /**
+     * @var Carbon
+     */
     protected $deletedAt;
 
+    /**
+     * @var Carbon
+     */
     protected $updatedAt;
 
+    /**
+     * @var Carbon
+     */
     protected $createdAt;
 
+    /**
+     * @var IPPPrinter
+     */
     protected $ippPrinter;
 
-    public function getPrinterId()
+    /**
+     * Get the printer's id.
+     *
+     * @return int
+     */
+    public function getPrinterId(): int
     {
         return $this->printerId;
     }
 
-    public function getPrinterName()
+    /**
+     * Get the printer's name.
+     *
+     * @return string
+     */
+    public function getPrinterName(): string
     {
         return $this->printerName;
     }
 
-    public function getIppUri()
+    /**
+     * Get the IPP URI which requests are forwarded to.
+     *
+     * $return string
+     */
+    public function getIppUri(): string
     {
         return $this->ippUri;
     }
 
+    /**
+     * Get the username for connecting to the remote printer.
+     * (This is a bit pointless currently, but maybe one day useful)
+     *
+     * @return string
+     */
     public function getIppUsername(): string
     {
         return config('hms.printers.ipp.username');
     }
 
+    /**
+     * Get the password for connecting to the remote printer.
+     * (This is a bit pointless currently, but maybe one day useful)
+     *
+     * @return string
+     */
     public function getIppPassword(): string
     {
         return config('hms.printers.ipp.password');
     }
 
-    public function getCostA4Black()
+    /**
+     * Get the cost in pence for an A4 Black/White impression.
+     *
+     * @return int
+     */
+    public function getCostA4Black(): int
     {
         return $this->costA4Black;
     }
 
-    public function getCostA4Colour()
+    /**
+     * Get the cost in pence for an A4 Colour impression.
+     *
+     * @return int
+     */
+    public function getCostA4Colour(): int
     {
         return $this->costA4Colour;
     }
 
-    public function getCostA3Black()
+    /**
+     * Get the cost in pence for an A3 Black/White impression.
+     *
+     * @return int
+     */
+    public function getCostA3Black(): int
     {
         return $this->costA3Black;
     }
 
-    public function getCostA3Colour()
+    /**
+     * Get the cost in pence for an A3 Colour impression.
+     *
+     * @return int
+     */
+    public function getCostA3Colour(): int
     {
         return $this->costA3Colour;
     }
 
-    public function getUserEndpoint(User $user)
+    /**
+     * Get the JWT for a user/printer pair.
+     * This will be appended to `/ipp/print/`.
+     *
+     * @param User $user
+     *
+     * @return string
+     */
+    public function getUserEndpoint(User $user): string
     {
         $payload = [
             'u' => $user->getId(),
@@ -117,7 +184,12 @@ class Printer
         return JWT::encode($payload, $key, 'HS256');
     }
 
-    public function getIppPrinter()
+    /**
+     * Get an instance of IPPPrinter for this printer.
+     *
+     * @return IPPPrinter
+     */
+    public function getIppPrinter(): IPPPrinter
     {
         if ($this->ippPrinter) {
             return $this->ippPrinter;
@@ -129,17 +201,14 @@ class Printer
         return $this->ippPrinter;
     }
 
-    public function getStatus()
-    {
-        try {
-            $attributes = $this->getIppPrinter()->getPrinterAttributes();
-            return $attributes->statusCode;
-        } catch (\obray\ipp\exceptions\NetworkError $e) {
-            return 'network error';
-        }
-    }
-
-    public function forward($body)
+    /**
+     * Forward an IPP Payload to the 'actual' printer.
+     *
+     * @param string $body
+     *
+     * @return string
+     */
+    public function forward($body): string
     {
         $options = [
             'http' => [

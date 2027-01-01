@@ -107,7 +107,7 @@ Route::get('gatekeeper/b/{building}/u/{user}/have-left', [AccessController::clas
     ->middleware('signed');
 
 // Routes in the following group can only be access from inside the hackspace (as defined by the ip range in .env)
-Route::middleware(['ipcheck'])->group(function () {
+Route::middleware(['ipcheck', 'throttle:6,1'])->group(function () {
     Route::get('register-interest', [RegisterInterestController::class, 'index'])->name('registerInterest');
     Route::post('register-interest', [RegisterInterestController::class, 'registerInterest']);
 });

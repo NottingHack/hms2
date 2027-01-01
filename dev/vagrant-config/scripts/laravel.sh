@@ -15,18 +15,12 @@ cd /vagrant
 # check we have the submodule
 git submodule update --init
 
-# artisan can't boot with the doctrine driver until the permissions table exists
-export ACL_PERMISSIONS_DRIVER=config
-
 composer install --no-progress
 
 # Set up DB
 php artisan key:generate
 php artisan migrate:fresh
 php artisan doctrine:migrations:migrate -n
-
-unset ACL_PERMISSIONS_DRIVER
-
 php artisan hms:database:refresh-views
 php artisan hms:database:refresh-procedures
 php artisan permissions:defaults

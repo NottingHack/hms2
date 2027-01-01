@@ -2,12 +2,10 @@
 
 namespace App\Jobs\Printers;
 
-use Exception;
 use HMS\Entities\Printers\PrinterJobStatus;
 use HMS\Entities\Snackspace\Transaction;
 use HMS\Entities\Snackspace\TransactionState;
 use HMS\Entities\Snackspace\TransactionType;
-use HMS\Repositories\Printers\PrinterRepository;
 use HMS\Repositories\Printers\PrinterJobRepository;
 use HMS\Repositories\Snackspace\TransactionRepository;
 use Illuminate\Bus\Queueable;
@@ -15,7 +13,6 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Log;
 use obray\ipp\enums\JobState as IPPJobState;
 
 class PrinterJobChecksJob implements ShouldQueue

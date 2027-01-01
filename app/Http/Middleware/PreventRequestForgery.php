@@ -13,6 +13,6 @@ class PreventRequestForgery extends Middleware
      */
     protected $except = [
         'git-deploy',
-        'ipp/print/*'
+        'ipp/print/*',
     ];
 }

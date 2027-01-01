@@ -2,10 +2,6 @@
 
 namespace HMS\Entities\Printers;
 
-use Carbon\Carbon;
-use HMS\Traits\Entities\Timestampable;
-use HMS\Entities\User;
-
 class PrinterJobStatus
 {
     /**

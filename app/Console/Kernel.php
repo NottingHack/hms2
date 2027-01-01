@@ -12,9 +12,9 @@ use App\Jobs\Governance\RecalculateMeetingQuorumJob;
 use App\Jobs\Governance\RemoveTempoarayRegisterOfAccessJob;
 use App\Jobs\Membership\AuditYoungHackersJob;
 use App\Jobs\Membership\RetentionEmailJob;
+use App\Jobs\Printers\PrinterJobChecksJob;
 use App\Jobs\Snackspace\LogDebtJob;
 use App\Jobs\Snackspace\MemberDebtNotificationJob;
-use App\Jobs\Printers\PrinterJobChecksJob;
 use HMS\Facades\Features;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
@@ -83,7 +83,7 @@ class Kernel extends ConsoleKernel
 
         if (Features::isEnabled('printers')) {
             $schedule->job(new PrinterJobChecksJob)->everyMinute();
-        };
+        }
     }
 
     /**

@@ -2,9 +2,8 @@
 
 namespace HMS\Entities\Printers;
 
-use Firebase\JWT\JWT;
-use Firebase\JWT\Key;
 use Carbon\Carbon;
+use Firebase\JWT\JWT;
 use HMS\Entities\User;
 use HMS\Traits\Entities\Timestampable;
 use obray\ipp\Printer as IPPPrinter;
@@ -104,7 +103,7 @@ class Printer
 
     /**
      * Get the username for connecting to the remote printer.
-     * (This is a bit pointless currently, but maybe one day useful)
+     * (This is a bit pointless currently, but maybe one day useful).
      *
      * @return string
      */
@@ -115,7 +114,7 @@ class Printer
 
     /**
      * Get the password for connecting to the remote printer.
-     * (This is a bit pointless currently, but maybe one day useful)
+     * (This is a bit pointless currently, but maybe one day useful).
      *
      * @return string
      */
@@ -176,7 +175,7 @@ class Printer
     {
         $payload = [
             'u' => $user->getId(),
-            'p' => $this->printerId
+            'p' => $this->printerId,
         ];
 
         $key = config('hms.printers.key');
@@ -219,14 +218,14 @@ class Printer
             'ssl' => [
                 'verify_peer' => false,
                 'verify_peer_name' => false,
-            ]
+            ],
         ];
 
         $context = stream_context_create($options);
 
         $fp = fopen($this->ippUri, 'r', false, $context);
         $response = '';
-        while (!feof($fp)) {
+        while (! feof($fp)) {
             $response .= fread($fp, 1024);
         }
         fclose($fp);

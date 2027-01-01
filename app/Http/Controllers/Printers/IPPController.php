@@ -5,33 +5,21 @@ namespace App\Http\Controllers\Printers;
 use App\Http\Controllers\Controller;
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
-use HMS\Entities\Role;
-use HMS\Entities\User;
-use HMS\Entities\Profile;
-use HMS\Entities\Snackspace\Transaction;
-use HMS\Entities\Snackspace\TransactionType;
-use HMS\Entities\Snackspace\TransactionState;
 use HMS\Entities\Printers\Printer;
 use HMS\Entities\Printers\PrinterJob;
 use HMS\Entities\Printers\PrinterJobStatus;
-use HMS\Repositories\UserRepository;
-use HMS\Repositories\Printers\PrinterRepository;
-use HMS\Repositories\Printers\PrinterJobRepository;
-use HMS\Repositories\Snackspace\TransactionRepository;
+use HMS\Entities\User;
 use HMS\Helpers\IPPPayloadHelper;
+use HMS\Repositories\Printers\PrinterJobRepository;
+use HMS\Repositories\Printers\PrinterRepository;
+use HMS\Repositories\Snackspace\TransactionRepository;
+use HMS\Repositories\UserRepository;
 use Illuminate\Http\Request;
-use obray\ipp\transport\IPPPayload;
 use obray\ipp\OperationAttributes as IPPOperationAttributes;
 use obray\ipp\PrinterAttributes as IPPPrinterAttributes;
-use obray\ipp\types\Operation as IPPOperation;
-use obray\ipp\types\VersionNumber as IPPVersionNumber;
-use obray\ipp\types\StatusCode as IPPStatusCode;
-use obray\ipp\types\Integer as IPPInteger;
-use obray\ipp\types\basic\SignedInteger as IPPSignedInteger;
+use obray\ipp\transport\IPPPayload;
 use obray\ipp\types\MimeMediaType as IPPMimeMediaType;
-use obray\ipp\types\Charset as IPPCharset;
-use obray\ipp\types\Keyword as IPPKeyword;
-use obray\ipp\types\NaturalLanguage as IPPNaturalLanguage;
+use obray\ipp\types\Operation as IPPOperation;
 
 class IPPController extends Controller
 {
@@ -62,7 +50,6 @@ class IPPController extends Controller
      * @param PrinterJobRepository $printerJobRepository
      * @param UserRepository $userRepository
      * @param TransactionRepository $transactionRepository
-     *
      */
     public function __construct(
         PrinterRepository $printerRepository,
@@ -77,7 +64,7 @@ class IPPController extends Controller
     }
 
     /**
-     * Create or update a PrinterJob object from the IPP request and response
+     * Create or update a PrinterJob object from the IPP request and response.
      *
      * @param IPPPayload $request
      * @param IPPPayload $response
@@ -128,9 +115,9 @@ class IPPController extends Controller
     /**
      * Produce an IPP error payload when an invalid document is provided.
      *
-     * @var int $requestId
-     * @var Printer $printer
-     * @var User $user
+     * @var int
+     * @var Printer
+     * @var User
      *
      * @return \Illuminate\Http\Response
      */
@@ -141,15 +128,15 @@ class IPPController extends Controller
         $printerAttributes->set('printer-state', 0x03); // idle
         $printerAttributes->set('printer-state-reason', 'other');
         $printerAttributes->set('printer-supply-info-uri', route('printing.index'));
-        $printerAttributes->set('document-format-supported', new IPPMimeMediaType("application/pdf"));
-        $printerAttributes->set('document-format-default', new IPPMimeMediaType("application/pdf"));
+        $printerAttributes->set('document-format-supported', new IPPMimeMediaType('application/pdf'));
+        $printerAttributes->set('document-format-default', new IPPMimeMediaType('application/pdf'));
         $printerAttributes->set('overrides-supported', false);
         $printerAttributes->set('page-ranges-supported', false);
 
         $operationAttributes = new IPPOperationAttributes();
 
         $ippResponsePayload = pack('n', 0x0200); // 2.0
-        $ippResponsePayload .= pack('n', 0x040a); // client-error-document-format-not-supported
+        $ippResponsePayload .= pack('n', 0x040A); // client-error-document-format-not-supported
         $ippResponsePayload .= pack('N', $requestId);
         $ippResponsePayload .= $operationAttributes->encode();
         $ippResponsePayload .= $printerAttributes->encode();
@@ -162,9 +149,9 @@ class IPPController extends Controller
     /**
      * Produce an IPP payload for getting information about the printer.
      *
-     * @var int $requestId
-     * @var Printer $printer
-     * @var User $user
+     * @var int
+     * @var Printer
+     * @var User
      *
      * @return \Illuminate\Http\Response
      */
@@ -172,7 +159,7 @@ class IPPController extends Controller
     {
         $statusMessage = 'Insufficient snackspace balance';
         if ($user->getProfile()->getBalance()) {
-            $statusMessage = 'User ' . $user->getUsername() . ' - ' .  money($user->getProfile()->getBalance(), 'GBP');
+            $statusMessage = 'User ' . $user->getUsername() . ' - ' . money($user->getProfile()->getBalance(), 'GBP');
         }
 
         $supportedResolutions = $printer->getIppPrinter()->getSupportedResolutions();
@@ -194,7 +181,7 @@ class IPPController extends Controller
         $printerAttributes->set('page-ranges-supported', false);
         $printerAttributes->set('charset-supported', 'utf-8');
         $printerAttributes->set('charset-configured', 'utf-8');
-        $printerAttributes->set('compression-supported', "none");
+        $printerAttributes->set('compression-supported', 'none');
         $printerAttributes->set('generated-natural-language-supported', 'en-gb');
         $printerAttributes->set('natural-language-configured', 'en-gb');
         $printerAttributes->set('printer-location', $user->getUsername() . ' @ ' . config('branding.space_name', 'HMS'));
@@ -223,7 +210,7 @@ class IPPController extends Controller
     /**
      * Validate an IPP Create-Job / Print-Job request.
      *
-     * @var IPPPayloadHelper $ippPayloadHelper
+     * @var IPPPayloadHelper
      *
      * @return bool
      */
@@ -237,6 +224,7 @@ class IPPController extends Controller
         \Log::debug('Printing: Document mime type determined to be ' . $mime);
         if ($mime !== 'application/pdf' && $mime !== 'application/vnd.cups-raster') {
             $ippPayloadHelper->cleanup();
+
             return false;
         }
 
@@ -246,7 +234,7 @@ class IPPController extends Controller
     /**
      * Handles / intercepts an incoming IPP request.
      *
-     * @var string $jwt
+     * @var string
      *
      * @return \Illuminate\Http\Response
      */
@@ -254,8 +242,8 @@ class IPPController extends Controller
     {
         $key = config('hms.printers.key', null);
         $decoded = JWT::decode($jwt, new Key($key, 'HS256'));
-        $user = $this->userRepository->findOneById((int)$decoded->u);
-        $printer = $this->printerRepository->findOneByPrinterId((int)$decoded->p);
+        $user = $this->userRepository->findOneById((int) $decoded->u);
+        $printer = $this->printerRepository->findOneByPrinterId((int) $decoded->p);
 
         if (! $user || ! $printer) {
             return response('Invalid Printer URL', 404);

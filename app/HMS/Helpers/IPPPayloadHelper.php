@@ -2,13 +2,12 @@
 
 namespace HMS\Helpers;
 
+use GravityMedia\Ghostscript\Ghostscript;
 use HMS\Entities\Printers\Printer;
 use HMS\Entities\Printers\PrinterJob;
-use obray\ipp\transport\IPPPayload;
-use GravityMedia\Ghostscript\Ghostscript;
-use Symfony\Component\Process\Process;
-use setasign\Fpdi\Fpdi;
 use obray\ipp\enums\Types;
+use obray\ipp\transport\IPPPayload;
+use Symfony\Component\Process\Process;
 
 class IPPPayloadHelper
 {
@@ -60,7 +59,7 @@ class IPPPayloadHelper
      *
      * @return bool
      */
-    function ippPatchUri(string $newUri, string $attrName = 'printer-uri'): bool
+    public function ippPatchUri(string $newUri, string $attrName = 'printer-uri'): bool
     {
         $len = strlen($this->body);
         $offset = 8;
@@ -93,6 +92,7 @@ class IPPPayloadHelper
                             . pack('n', strlen($newUri))
                             . $newUri
                             . substr($this->body, $valueEnd);
+
                 return true;
             }
 
@@ -122,11 +122,11 @@ class IPPPayloadHelper
         $document = $documentProperty->getValue($ippRequestPayload);
 
         // If the job begins with PJL magic, we need to trim that off and just save the PDF.
-        if (str_starts_with($document, chr(0x1b) . '%-12345X')) {
+        if (str_starts_with($document, chr(0x1B) . '%-12345X')) {
             // Skip over the '@PJL ENTER LANGUAGE ...'
             \Log::debug('Printing: The document appears to be begin with a PJL header.');
             $offset = strpos($document, '@PJL ENTER LANGUAGE ');
-            $offset = strpos($document, chr(0x0a), $offset);
+            $offset = strpos($document, chr(0x0A), $offset);
             \Log::debug('Printing: ... skipping to offset ' . $offset);
             $document = substr($document, $offset + 1);
         }
@@ -208,7 +208,7 @@ class IPPPayloadHelper
         }
 
         $ghostscript = new Ghostscript([
-            'quiet' => false
+            'quiet' => false,
         ]);
 
         $inkCoverageOutput = null;
@@ -263,10 +263,10 @@ class IPPPayloadHelper
                 throw new Exception('GhostScript CMYK Formatting issue');
             }
 
-            $cyanCoverage = (float)$cmykCoverage[1];
-            $magentaCoverage = (float)$cmykCoverage[2];
-            $yellowCoverage = (float)$cmykCoverage[3];
-            $blackCoverage = (float)$cmykCoverage[4];
+            $cyanCoverage = (float) $cmykCoverage[1];
+            $magentaCoverage = (float) $cmykCoverage[2];
+            $yellowCoverage = (float) $cmykCoverage[3];
+            $blackCoverage = (float) $cmykCoverage[4];
 
             if ($cyanCoverage == $magentaCoverage &&
                 $magentaCoverage == $yellowCoverage &&

@@ -31,8 +31,8 @@ use App\Http\Controllers\Members\ProjectController;
 use App\Http\Controllers\MembershipController;
 use App\Http\Controllers\MetaController;
 use App\Http\Controllers\Phones\PhoneController;
-use App\Http\Controllers\Printers\PrintingController;
 use App\Http\Controllers\Printers\IPPController;
+use App\Http\Controllers\Printers\PrintingController;
 use App\Http\Controllers\RegisterInterestController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\Snackspace\DebtController;
@@ -460,7 +460,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('{form}/permissions', [FormController::class, 'updatePermissions'])->name('updatePermissions');
     });
 });
-
 
 // IPP Printing
 Route::middleware(['ipcheck'])->group(function () {

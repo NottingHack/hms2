@@ -61,5 +61,4 @@ class DoctrinePrinterJobRepository extends EntityRepository implements PrinterJo
         $this->getEntityManager()->persist($printerJob);
         $this->getEntityManager()->flush();
     }
-
 }

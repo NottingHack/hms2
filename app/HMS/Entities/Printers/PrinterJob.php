@@ -3,11 +3,11 @@
 namespace HMS\Entities\Printers;
 
 use Carbon\Carbon;
-use HMS\Traits\Entities\Timestampable;
 use HMS\Entities\User;
+use HMS\Traits\Entities\Timestampable;
 use Illuminate\Support\Str;
+use obray\ipp\Job as IPPJob;
 use obray\ipp\transport\IPPPayload;
-use \obray\ipp\Job as IPPJob;
 
 class PrinterJob
 {
@@ -79,7 +79,7 @@ class PrinterJob
     protected $createdAt;
 
     /**
-     * Create a new instance of PrinterJob
+     * Create a new instance of PrinterJob.
      *
      * @param Printer $printer
      *
@@ -342,7 +342,7 @@ class PrinterJob
     }
 
     /**
-     * Get a description of this job
+     * Get a description of this job.
      *
      * @return string
      */
@@ -356,10 +356,18 @@ class PrinterJob
 
         $pageStrings = [];
 
-        if ($this->pagesA4Black) $pageStrings[] = $this->pagesA4Black . ' x A4 B/W';
-        if ($this->pagesA4Colour) $pageStrings[] = $this->pagesA4Colour . ' x A4 Colour';
-        if ($this->pagesA3Black) $pageStrings[] .= $this->pagesA3Black . ' x A3 B/W';
-        if ($this->pagesA3Colour) $pageStrings[] .= $this->pagesA3Colour . ' x A3 Colour';
+        if ($this->pagesA4Black) {
+            $pageStrings[] = $this->pagesA4Black . ' x A4 B/W';
+        }
+        if ($this->pagesA4Colour) {
+            $pageStrings[] = $this->pagesA4Colour . ' x A4 Colour';
+        }
+        if ($this->pagesA3Black) {
+            $pageStrings[] .= $this->pagesA3Black . ' x A3 B/W';
+        }
+        if ($this->pagesA3Colour) {
+            $pageStrings[] .= $this->pagesA3Colour . ' x A3 Colour';
+        }
 
         $string .= implode(', ', $pageStrings);
 

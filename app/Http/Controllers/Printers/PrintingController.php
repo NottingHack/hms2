@@ -4,10 +4,8 @@ namespace App\Http\Controllers\Printers;
 
 use App\Http\Controllers\Controller;
 use HMS\Entites\User;
-use HMS\Entities\Printers\Printer;
-use HMS\Entities\Printers\PrinterJob;
-use HMS\Repositories\Printers\PrinterRepository;
 use HMS\Repositories\Printers\PrinterJobRepository;
+use HMS\Repositories\Printers\PrinterRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use obray\ipp\Printer as IPPPrinter;
@@ -15,12 +13,12 @@ use obray\ipp\Printer as IPPPrinter;
 class PrintingController extends Controller
 {
     /**
-     * @var PrinterRepository $printerRepository
+     * @var PrinterRepository
      */
     protected $printerRepository;
 
     /**
-     * @var PrinterJobRepository $printerJobRepository
+     * @var PrinterJobRepository
      */
     protected $printerJobRepository;
 
@@ -48,7 +46,7 @@ class PrintingController extends Controller
     {
         return view('printing.index')->with([
             'printers' => $this->printerRepository->findAll(),
-            'user' => Auth::user()
+            'user' => Auth::user(),
         ]);
     }
 
@@ -87,7 +85,7 @@ class PrintingController extends Controller
     {
         $request->validate([
             'printer' => 'required|integer',
-            'pdf' => 'required|mimes:pdf'
+            'pdf' => 'required|mimes:pdf',
         ]);
 
         $printer = $this->printerRepository->findOneByPrinterId($request->printer);

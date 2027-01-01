@@ -81,8 +81,8 @@ return [
                 [
                     'key' => CURLOPT_SSL_VERIFYHOST,
                     'value' => env('PRINTERS_CURLOPT_VERIFYHOST', false),
-                ]
-            ]
+                ],
+            ],
         ],
 
         'key' => env('PRINTERS_KEY', null),
@@ -90,7 +90,7 @@ return [
         'filters' => [
             'raster2pdf' => env('PRINTERS_FILTER_RASTER2PDF', '/usr/bin/raster2pdf'),
             'pdfinfo' => env('PRINTERS_FILTER_PDFINFO', '/usr/bin/pdfinfo'),
-        ]
+        ],
     ],
 
     /*

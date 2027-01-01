@@ -2,13 +2,12 @@
 
 namespace HMS\Repositories\Printers;
 
-use HMS\Entities\User;
 use HMS\Entities\Printers\Printer;
 use HMS\Entities\Printers\PrinterJob;
+use HMS\Entities\User;
 
 interface PrinterJobRepository
 {
-
     /**
      * Find a PrinterJob for a given Printer and remote job id.
      *
@@ -36,5 +35,4 @@ interface PrinterJobRepository
      * @param Printer $printer
      */
     public function save(PrinterJob $pinterJob);
-
 }

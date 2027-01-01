@@ -51,6 +51,13 @@ class IPPPayloadHelper
     }
 
     /**
+     * Destructor (ensure the temporary file is cleaned up if there's an issue)
+     */
+    function __destruct() {
+        $this->cleanup();
+    }
+
+    /**
      * Patches the printer uri attribute of an IPP request payload.
      * This is needed because the `printer-uri` attribute is used by CUPS to determine which print queue to use.
      *
@@ -312,5 +319,6 @@ class IPPPayloadHelper
         }
 
         unlink($this->temporaryFileName);
+        $this->temporaryFile = null;
     }
 }

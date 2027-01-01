@@ -216,10 +216,6 @@ class IPPController extends Controller
      */
     private function validateRequest(IPPPayloadHelper &$ippPayloadHelper): bool
     {
-        // We need to:
-        //   - make sure we have received a Create-Job request
-        //   - make sure it is application/pdf
-        //   - the user has a snackspace balance
         $mime = $ippPayloadHelper->determineDocumentMimeType();
         \Log::debug('Printing: Document mime type determined to be ' . $mime);
         if ($mime !== 'application/pdf' && $mime !== 'application/vnd.cups-raster') {
@@ -257,7 +253,7 @@ class IPPController extends Controller
         $operationId = unpack('n', substr($requestPayload, 2, 2))[1];
         $requestId = unpack('N', substr($requestPayload, 4, 4))[1];
 
-        if ($operationId == IPPOperation::GET_PRINTER_ATTRIBUTES) {
+        if ($operationId == IPPOperation::GET_PRINTER_ATTRIBUTES || $user->getBalance() <= 0) {
             // We won't pass this to the printer. We want to force PDF documents and return snackspace-related strings.
             return $this->getPrinterAttributes($requestId, $printer, $user);
         }

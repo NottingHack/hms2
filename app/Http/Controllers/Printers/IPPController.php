@@ -305,6 +305,8 @@ class IPPController extends Controller
             $response = $printer->forward($helper->getBody());
         }
 
+        $ippPayloadHelper->cleanup();
+
         // The client will likely begin sending Get-Job-Attributes, which we will continue to proxy, but it is not
         // guaranteed. We'll skip processing those here, and poll our own Get-Job-Attributes in the background.
 

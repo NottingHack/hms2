@@ -20,7 +20,7 @@
         "guzzlehttp/guzzle": "^7.2",
         "karpy47/php-mqtt-client": "^1.0.4",
         "laracasts/flash": "^3.0",
-        "laravel-doctrine/acl": "^2.0",
+        "laravel-doctrine/acl": "^2.1.1",
         "laravel-doctrine/extensions": "^2.0",
         "laravel-doctrine/migrations": "^3.2",
         "laravel-doctrine/orm": "^3.0",

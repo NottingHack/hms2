@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "38d3acfe73d1e4d0ada263a7e1ab2686",
+    "content-hash": "532dc095534c97ad45d27f8a3093530a",
     "packages": [
         {
             "name": "agenciasys/ofxparser",
@@ -2974,16 +2974,16 @@
         },
         {
             "name": "laravel-doctrine/acl",
-            "version": "2.1.0",
+            "version": "2.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel-doctrine/acl.git",
-                "reference": "5b2faa48f37f35fd2cdba18c5729f82b775d0f6f"
+                "reference": "d3f34a83251b3d3ec7fcbd8a3964b3af2934e2e1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel-doctrine/acl/zipball/5b2faa48f37f35fd2cdba18c5729f82b775d0f6f",
-                "reference": "5b2faa48f37f35fd2cdba18c5729f82b775d0f6f",
+                "url": "https://api.github.com/repos/laravel-doctrine/acl/zipball/d3f34a83251b3d3ec7fcbd8a3964b3af2934e2e1",
+                "reference": "d3f34a83251b3d3ec7fcbd8a3964b3af2934e2e1",
                 "shasum": ""
             },
             "require": {
@@ -3048,10 +3048,10 @@
             ],
             "support": {
                 "issues": "https://github.com/laravel-doctrine/acl/issues",
-                "source": "https://github.com/laravel-doctrine/acl/tree/2.1.0"
+                "source": "https://github.com/laravel-doctrine/acl/tree/2.1.1"
             },
-            "time": "2026-04-28T02:11:28+00:00",
-            "published-time": "2026-04-28T02:13:26+00:00"
+            "time": "2026-12-31T19:33:31+00:00",
+            "published-time": "2026-12-31T19:33:58+00:00"
         },
         {
             "name": "laravel-doctrine/extensions",

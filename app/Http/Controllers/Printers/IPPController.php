@@ -175,7 +175,7 @@ class IPPController extends Controller
         $printerAttributes->set('printer-supply-description', $statusMessage);
         $printerAttributes->set('printer-supply-info-uri', route('printing.index'));
         $printerAttributes->set('printer-uri-supported', route('ipp.user', $printer->getUserEndpoint($user)));
-        $printerAttributes->set('document-format-supported', ['application/pdf', 'application/vnd.cups-raster']);
+        $printerAttributes->set('document-format-supported', ['image/pwg-raster', 'application/pdf']);
         $printerAttributes->set('document-format-default', 'application/pdf');
         $printerAttributes->set('overrides-supported', false);
         $printerAttributes->set('page-ranges-supported', false);
@@ -230,11 +230,12 @@ class IPPController extends Controller
     /**
      * Handles / intercepts an incoming IPP request.
      *
+     * @var Request $request
      * @var string
      *
      * @return \Illuminate\Http\Response
      */
-    public function proxy($jwt)
+    public function proxy(Request $request, $jwt)
     {
         $key = config('hms.printers.key', null);
         $decoded = JWT::decode($jwt, new Key($key, 'HS256'));
@@ -246,7 +247,7 @@ class IPPController extends Controller
         }
 
         // A bare minimum request will be Version (2), Operation-ID (2), Request-ID (4), End-of-Attrib (1)
-        $requestPayload = file_get_contents('php://input');
+        $requestPayload = $request->getContent();
         if (strlen($requestPayload) < 9) {
             return response(null, 500);
         }

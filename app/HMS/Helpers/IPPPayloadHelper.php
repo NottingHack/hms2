@@ -5,6 +5,7 @@ namespace HMS\Helpers;
 use GravityMedia\Ghostscript\Ghostscript;
 use HMS\Entities\Printers\Printer;
 use HMS\Entities\Printers\PrinterJob;
+use Illuminate\Support\Facades\Storage;
 use obray\ipp\enums\Types;
 use obray\ipp\transport\IPPPayload;
 use Symfony\Component\Process\Process;
@@ -138,28 +139,12 @@ class IPPPayloadHelper
             $document = substr($document, $offset + 1);
         }
 
-        $temporaryFile = tempnam('/tmp', 'hms_gs_');
-        file_put_contents($temporaryFile, $document);
-
-        $this->temporaryFileName = $temporaryFile;
-
-        return $temporaryFile;
-    }
-
-    /**
-     * Obtain a handful of bytes from the beginning of the temporary file.
-     *
-     * @param int $max
-     *
-     * @return string|null
-     */
-    public function getTemporaryFileBytes($max = 16): ?string
-    {
-        if ($this->temporaryFileName) {
-            return file_get_contents($this->temporaryFileName, false, null, 0, $max);
+        $this->temporaryFileName = uniqid('hms_gs_');
+        if (Storage::put($this->temporaryFileName, $document) === false) {
+            throw \Exception('Printing: Failed to save temporary document.');
         }
 
-        return null;
+        return $this->temporaryFileName;
     }
 
     /**
@@ -170,30 +155,21 @@ class IPPPayloadHelper
     public function determineDocumentMimeType(): ?string
     {
         $this->saveDocumentAsTemporaryFile();
-        $header = $this->getTemporaryFileBytes();
 
-        if (str_starts_with($header, '%PDF-')) {
-            return 'application/pdf';
-        }
-
-        if (str_starts_with($header, '%!PS-Adobe')) {
-            return 'application/postscript';
-        }
-
-        if (str_starts_with($header, 'RaS2') || str_starts_with('RaSt') || str_starts_with('RaS3')) {
-            return 'application/vnd.cups-raster';
+        if ($this->temporaryFileName) {
+            return Storage::mimeType($this->temporaryFileName);
         }
 
         return null;
     }
 
-    public function rasterToPdf($temporaryFile)
+    public function rasterToPdf()
     {
         // Symfony\Process v8 supports `inheritStdio` which would allow use to provide streams for the input and output... For now though...
         \Log::debug('Printing: Converting pwg raster to pdf');
 
         $raster2pdf = config('hms.printers.filters.raster2pdf', 'raster2pdf');
-        $process = new Process([$raster2pdf, $temporaryFile]);
+        $process = new Process([$raster2pdf, Storage::path($this->temporaryFile)]);
         $process->run();
         $process->wait();
     }
@@ -209,9 +185,10 @@ class IPPPayloadHelper
     public function determinePageUsage(&$printerJob)
     {
         $temporaryFile = $this->saveDocumentAsTemporaryFile();
+
         $mime = $this->determineDocumentMimeType();
         if ($mime == 'application/vnd.cups-raster') {
-            $this->rasterToPdf($temporaryFile);
+            $this->rasterToPdf();
         }
 
         $ghostscript = new Ghostscript([
@@ -223,7 +200,7 @@ class IPPPayloadHelper
 
         try {
             $inkCoverage = $ghostscript->createInkcovDevice();
-            $process = $inkCoverage->createProcess($temporaryFile);
+            $process = $inkCoverage->createProcess(Storage::path($temporaryFile));
             $process->start();
             $process->wait();
             $inkCoverageOutput = $process->getOutput();
@@ -237,7 +214,7 @@ class IPPPayloadHelper
         try {
             $pdfinfo = config('hms.printers.filters.pdfinfo', 'pdfinfo');
 
-            $process = new Process([$pdfinfo, $temporaryFile]);
+            $process = new Process([$pdfinfo, Storage::path($temporaryFile)]);
             $process->run();
             $process->wait();
             $pageSizeOutput = explode(PHP_EOL, $process->getOutput());
@@ -318,7 +295,7 @@ class IPPPayloadHelper
             return;
         }
 
-        unlink($this->temporaryFileName);
+        Storage::delete($this->temporaryFileName);
         $this->temporaryFileName = null;
     }
 }

@@ -8,6 +8,7 @@ use HMS\Repositories\Printers\PrinterJobRepository;
 use HMS\Repositories\Printers\PrinterRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use obray\ipp\Printer as IPPPrinter;
 
 class PrintingController extends Controller
@@ -96,7 +97,7 @@ class PrintingController extends Controller
         $userPrinterUri = route('ipp.user', $printer->getUserEndpoint(Auth::user()));
         $userPrinter = new IPPPrinter($userPrinterUri, '', '', $curlOptions);
 
-        $response = $userPrinter->printJob(file_get_contents($pdf->getRealPath()), 1, [
+        $response = $userPrinter->printJob($pdf->get(), 1, [
             'document/format' => $pdf->getMimeType(),
             'job-name' => 'WebPrint - ' . $pdf->getClientOriginalName(),
         ]);

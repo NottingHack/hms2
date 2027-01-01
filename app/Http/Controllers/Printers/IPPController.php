@@ -253,7 +253,7 @@ class IPPController extends Controller
         $operationId = unpack('n', substr($requestPayload, 2, 2))[1];
         $requestId = unpack('N', substr($requestPayload, 4, 4))[1];
 
-        if ($operationId == IPPOperation::GET_PRINTER_ATTRIBUTES || $user->getBalance() <= 0) {
+        if ($operationId == IPPOperation::GET_PRINTER_ATTRIBUTES || $user->getProfile()->getBalance() <= 0) {
             // We won't pass this to the printer. We want to force PDF documents and return snackspace-related strings.
             return $this->getPrinterAttributes($requestId, $printer, $user);
         }
@@ -305,7 +305,7 @@ class IPPController extends Controller
             $response = $printer->forward($helper->getBody());
         }
 
-        $ippPayloadHelper->cleanup();
+        $helper->cleanup();
 
         // The client will likely begin sending Get-Job-Attributes, which we will continue to proxy, but it is not
         // guaranteed. We'll skip processing those here, and poll our own Get-Job-Attributes in the background.

@@ -319,6 +319,6 @@ class IPPPayloadHelper
         }
 
         unlink($this->temporaryFileName);
-        $this->temporaryFile = null;
+        $this->temporaryFileName = null;
     }
 }

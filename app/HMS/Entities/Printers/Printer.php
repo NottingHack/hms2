@@ -126,9 +126,9 @@ class Printer
     /**
      * Get the cost in pence for an A4 Black/White impression.
      *
-     * @return int
+     * @return int|null
      */
-    public function getCostA4Black(): int
+    public function getCostA4Black()
     {
         return $this->costA4Black;
     }
@@ -136,9 +136,9 @@ class Printer
     /**
      * Get the cost in pence for an A4 Colour impression.
      *
-     * @return int
+     * @return int|null
      */
-    public function getCostA4Colour(): int
+    public function getCostA4Colour()
     {
         return $this->costA4Colour;
     }
@@ -146,9 +146,9 @@ class Printer
     /**
      * Get the cost in pence for an A3 Black/White impression.
      *
-     * @return int
+     * @return int|null
      */
-    public function getCostA3Black(): int
+    public function getCostA3Black()
     {
         return $this->costA3Black;
     }
@@ -156,9 +156,9 @@ class Printer
     /**
      * Get the cost in pence for an A3 Colour impression.
      *
-     * @return int
+     * @return int|null
      */
-    public function getCostA3Colour(): int
+    public function getCostA3Colour()
     {
         return $this->costA3Colour;
     }

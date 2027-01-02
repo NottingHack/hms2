@@ -54,7 +54,8 @@ class IPPPayloadHelper
     /**
      * Destructor (ensure the temporary file is cleaned up if there's an issue).
      */
-    public function __destruct() {
+    public function __destruct()
+    {
         $this->cleanup();
     }
 

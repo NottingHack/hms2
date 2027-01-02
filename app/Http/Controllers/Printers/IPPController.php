@@ -14,8 +14,8 @@ use HMS\Repositories\Printers\PrinterJobRepository;
 use HMS\Repositories\Printers\PrinterRepository;
 use HMS\Repositories\Snackspace\TransactionRepository;
 use HMS\Repositories\UserRepository;
-use Illuminate\Http\Response;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use obray\ipp\OperationAttributes as IPPOperationAttributes;
 use obray\ipp\PrinterAttributes as IPPPrinterAttributes;
 use obray\ipp\transport\IPPPayload;
@@ -231,7 +231,7 @@ class IPPController extends Controller
     /**
      * Handles / intercepts an incoming IPP request.
      *
-     * @var Request $request
+     * @var Request
      * @var string
      *
      * @return \Illuminate\Http\Response
@@ -249,6 +249,7 @@ class IPPController extends Controller
 
         if ($user->cannot('printers.' . $printer->getPermissionName() . '.print')) {
             \Log::debug('User ' . $user->getUsername() . ' is not authorised to print on ' . $printer->getPrinterName());
+
             return response('You do not have permission to use this printer', Response::HTTP_UNAUTHORIZED);
         }
 

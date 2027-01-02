@@ -22,7 +22,7 @@
   @endif
         @canany(['forms.respond', 'forms.' . $form->getPermissionName() . '.respond', 'forms.edit', 'forms.' . $form->getPermissionName() . '.edit', 'forms.viewResponses', 'forms.' . $form->getPermissionName() . '.viewResponses' ])
         <tr>
-          <td class="text-nowrap">
+          <td class="text-nowrap align-middle">
             @if ($form->getMaxResponses() > 0 && $userResponseCounts[$form->getId()] >= $form->getMaxResponses())
             {{ $form->getName() }} <div><small class="text-muted">(You cannot respond to this form again)</small></div>
             @else

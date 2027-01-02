@@ -4,6 +4,7 @@ namespace HMS\Tools;
 
 use HMS\Entities\Tools\Tool;
 use HMS\Entities\Tools\ToolState;
+use HMS\Entities\Role;
 use HMS\Entities\User;
 use HMS\Factories\Tools\ToolFactory;
 use HMS\Repositories\PermissionRepository;
@@ -129,14 +130,16 @@ class ToolManager
     /**
      * Function to create a new tool and setup the permissions.
      *
-     * @param string $name          Tool name (as used in mqtt topic and permisions)
-     * @param string $displayName   Public title of the tool
-     * @param bool   $restricted    Does this tool require an induction
-     * @param int    $pph           Cost per hour in pence
-     * @param int    $bookingLength Default booking length for this tool, minutes
-     * @param int    $lengthMax     Maximum amount of time a booking can be made for, minutes
-     * @param int    $bookingsMax   Maximum number of bookings a user can have at any one time
-     * @param bool   $hidden        Whether the tool is visible to regular users
+     * @param string $name             Tool name (as used in mqtt topic and permisions)
+     * @param string $displayName      Public title of the tool
+     * @param bool   $restricted       Does this tool require an induction
+     * @param int    $pph              Cost per hour in pence
+     * @param int    $bookingLength    Default booking length for this tool, minutes
+     * @param int    $lengthMax        Maximum amount of time a booking can be made for, minutes
+     * @param int    $bookingsMax      Maximum number of bookings a user can have at any one time
+     * @param Role   $responsibleTeam  The team responsible for maintaining the tool.
+     * @param string $link             A URL to get more information about the tool.
+     * @param bool   $hidden           Whether the tool is visible to regular users
      *
      * @return Tool
      */
@@ -148,6 +151,8 @@ class ToolManager
         int $bookingLength,
         int $lengthMax,
         int $bookingsMax = 1,
+        ?Role $responsibleTeam,
+        ?string $link,
         bool $hidden = false
     ) {
         // TODO: check tool name is unique
@@ -160,6 +165,8 @@ class ToolManager
             $bookingLength,
             $lengthMax,
             $bookingsMax,
+            $responsibleTeam,
+            $link,
             $hidden
         );
 
@@ -252,6 +259,11 @@ class ToolManager
             $tool->setResponsibleTeam($team);
         } else {
             $tool->setResponsibleTeam(null);
+        }
+        if (isset($details['link'])) {
+            $tool->setLink($details['link']);
+        } else {
+            $tool->setLink(null);
         }
 
         $this->toolRepository->save($tool);

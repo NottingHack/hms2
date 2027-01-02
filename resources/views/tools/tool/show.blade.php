@@ -52,6 +52,10 @@
           <th>Team</th>
           <td>{{ $tool->getResponsibleTeam() ? $tool->getResponsibleTeam()->getDisplayName() : "None" }}</td>
         </tr>
+        <tr>
+          <th>Link</th>
+          <td>@if ($tool->getLink())<a href="{{ $tool->getLink() }}" target="_blank">Tool Information</a>@endif</td>
+        </tr>
       </tbody>
     </table>
   </div>

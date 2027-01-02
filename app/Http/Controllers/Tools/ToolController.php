@@ -115,11 +115,15 @@ class ToolController extends Controller
     /**
      * Display a listing of the resource.
      *
+     * @param \Illuminate\Http\Request $request
+     *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
         $tools = $this->toolRepository->findAll();
+        $includeHidden = isset($request->includeHidden) && $request->includeHidden === 'true';
+
         $nextBookings = [];
         foreach ($tools as $tool) {
             $nextBookings[$tool->getId()] = $this->bookingRepository->nextForTool($tool);
@@ -129,7 +133,7 @@ class ToolController extends Controller
             fn ($team) => [$team->getName() => $team]
         );
 
-        if (Auth::user()->cannot('tools.edit')) {
+        if (! $includeHidden) {
             $tools = collect($tools)->filter(
                 fn ($tool) => ! $tool->isHidden()
             );
@@ -144,6 +148,7 @@ class ToolController extends Controller
                 'toolsByTeam' => $tools,
                 'teams' => $teams,
                 'nextBookings' => $nextBookings,
+                'includeHidden' => $includeHidden,
             ]);
     }
 
@@ -176,6 +181,8 @@ class ToolController extends Controller
             'lengthMax' => 'required|integer|min:0',
             'bookingsMax' => 'required|integer|min:1',
             'hidden' => 'sometimes|required',
+            'responsibleTeam' => 'sometimes|nullable',
+            'link' => 'sometimes|nullable|url',
         ]);
 
         $tool = $this->toolManager->create(
@@ -186,6 +193,8 @@ class ToolController extends Controller
             $request->bookingLength,
             $request->lengthMax,
             $request->bookingsMax,
+            isset($request->responsibleTeam) ? $this->roleRepository->findOneByName($request->responsibleTeam) : null,
+            $request->link,
             isset($request->hidden) ? true : false,
         );
         flash('Tool \'' . $tool->getName() . '\' created.')->success();
@@ -340,6 +349,7 @@ class ToolController extends Controller
             'bookingsMax' => 'required|integer|min:1',
             'hidden' => 'sometimes|required',
             'responsibleTeam' => 'sometimes|nullable|string',
+            'link' => 'sometimes|nullable|url',
         ]);
 
         $this->toolManager->update($tool, $request->all());

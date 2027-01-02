@@ -3,8 +3,12 @@
 @section('pageTitle', 'Tools')
 
 @section('content')
-<div class="container">
+<div class="container-fluid">
   @content('tools.tool.index', 'main')
+  <form class="custom-control custom-switch float-right" method="GET" action="{{ route('tools.index') }}">
+    <input type="checkbox" class="custom-control-input" id="hiddenTools" name="includeHidden" value="true" {{ $includeHidden ? "checked" : "" }} onchange="this.form.submit()">
+    <label class="custom-control-label" for="hiddenTools">Show hidden tools</label>
+  </form>
   <p>
     To book a tool click on the <span class="text-primary"><i class="far fa-calendar-alt" aria-hidden="true"></i></span> or name.<br>
     Use of some tools is restricted and needs an induction first.
@@ -34,7 +38,7 @@
   @endif
         <tr>
           <td class="d-none d-md-table-cell" style="width:25px"><a href="{{ route('tools.bookings.index', $tool->getId()) }}"><span class="text-primary"><i class="far fa-calendar-alt" aria-hidden="true"></i></span></a></td>
-          <td data-title="Tool"><a href="{{ route('tools.bookings.index', $tool->getId()) }}"><span class="d-md-none" class="text-primary"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;</span>{{ $tool->getDisplayName() }}</a></td>
+          <td data-title="Tool" class="text-nowrap"><a href="{{ route('tools.bookings.index', $tool->getId()) }}"><span class="d-md-none" class="text-primary"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;</span>{{ $tool->getDisplayName() }}</a></td>
           <td data-title="Inducted">
             @if ($tool->isRestricted())
             @can('tools.' . $tool->getPermissionName() . '.use')
@@ -52,12 +56,15 @@
             @endif
             {{ $tool->getStatusString() }}
             @if ($tool->getStatus() == \HMS\Entities\Tools\ToolState::DISABLED && ! is_null($tool->getStatusText()))
-            <br>{{ $tool->getStatusText() }}
+            - {{ $tool->getStatusText() }}
             @endif
           </td>
-          <td data-title="Cost per hour" class="d-none d-md-table-cell">@if ($tool->getPph()) @money($tool->getPph(), 'GBP')/hr @endif</td>
+          <td data-title="Cost per hour" class="text-nowrap">@if ($tool->getPph()) @money($tool->getPph(), 'GBP')/hr @endif</td>
           <td data-title="Next booking">{{ $nextBookings[$tool->getId()] ? $nextBookings[$tool->getId()]->getStart()->format('jS F Y @ H:i') : "None" }}</td>
           <td data-title="Actions" class="actions">
+            @if ($tool->getLink())
+            <a class="btn btn-primary btn-sm mb-1" href="{{ $tool->getLink() }}" target="_blank" role="button"><i class="far fa-question"></i> Help</a>
+            @endif
             @canany(['tools.edit', 'tools.maintainer.grant', 'tools.inductor.grant' , 'tools.' . $tool->getPermissionName() . '.inductor.grant', 'tools.' . $tool->getPermissionName() . '.induct'])
             <a class="btn btn-primary btn-sm mb-1" href="{{ route('tools.show', $tool->getId()) }}"><i class="far fa-eye" aria-hidden="true"></i> Details</a>
             @endcan
@@ -98,7 +105,7 @@
 @can('tools.create')
 <br>
 <div class="container">
-  <a href="{{ route('tools.create') }}" class="btn btn-primary btn-block"><i class="fas fa-plus" aria-hidden="true"></i> Add new tool</a>
+  <a href="{{ route('tools.create') }}" class="btn btn-primary"><i class="fas fa-plus" aria-hidden="true"></i> Add new tool</a>
 </div>
 @endcan
 @endsection

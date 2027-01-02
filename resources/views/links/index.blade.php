@@ -3,22 +3,17 @@
 @section('pageTitle', 'Links')
 
 @section('content')
-<div class="container">
+<div class="container-fluid">
   <h2>Useful links for Members</h2>
   <hr>
-
-  @can('link.create')
-  <a href="{{ route('links.create') }}" class="btn btn-primary btn-block"><i class="fas fa-plus" aria-hidden="true"></i> Add new link</a>
-  <br>
-  @endcan
 
   <div class="card-columns">
     @foreach ($links as $link)
     <div class="card text-center">
       <div class="card-header text-center">
-          <a href="{{ $link->getLink() }}" target="_blank">
-            <h3>{{ $link->getName() }}</h3>
-          </a>
+        <a href="{{ $link->getLink() }}" target="_blank">
+          <h3>{{ $link->getName() }}</h3>
+        </a>
       </div>
       @if ($link->getDescription())
       <div class="card-body">
@@ -44,5 +39,9 @@
   <div class="pagination-links">
     {{ $links->links() }}
   </div>
+
+  @can('link.create')
+  <a href="{{ route('links.create') }}" class="btn btn-primary"><i class="fas fa-plus" aria-hidden="true"></i> Add new link</a>
+  @endcan
 </div>
 @endsection

@@ -14,6 +14,7 @@ use HMS\Repositories\Printers\PrinterJobRepository;
 use HMS\Repositories\Printers\PrinterRepository;
 use HMS\Repositories\Snackspace\TransactionRepository;
 use HMS\Repositories\UserRepository;
+use Illuminate\Http\Response;
 use Illuminate\Http\Request;
 use obray\ipp\OperationAttributes as IPPOperationAttributes;
 use obray\ipp\PrinterAttributes as IPPPrinterAttributes;
@@ -243,7 +244,12 @@ class IPPController extends Controller
         $printer = $this->printerRepository->findOneByPrinterId((int) $decoded->p);
 
         if (! $user || ! $printer) {
-            return response('Invalid Printer URL', 404);
+            return response('Invalid Printer URL', Response::HTTP_NOT_FOUND);
+        }
+
+        if ($user->cannot('printers.' . $printer->getPermissionName() . '.print')) {
+            \Log::debug('User ' . $user->getUsername() . ' is not authorised to print on ' . $printer->getPrinterName());
+            return response('You do not have permission to use this printer', Response::HTTP_UNAUTHORIZED);
         }
 
         // A bare minimum request will be Version (2), Operation-ID (2), Request-ID (4), End-of-Attrib (1)

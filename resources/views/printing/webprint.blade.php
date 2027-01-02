@@ -19,7 +19,9 @@
             <label for="printer" class="form-label">Printer</label>
             <select class="form-control" id="printer" name="printer">
               @foreach ($printers as $printer)
+              @can('printers.' . $printer->getPermissionName() . '.print')
               <option value="{{ $printer->getPrinterId() }}" @if (old('printer', null) == $printer->getPrinterId()) selected @endif>{{ $printer->getPrinterName() }}</option>
+              @endcan
               @endforeach
             </select>
 

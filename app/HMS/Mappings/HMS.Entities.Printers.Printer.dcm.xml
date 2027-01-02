@@ -24,6 +24,7 @@
     <field name="costA4Colour" type="integer" nullable="true"/>
     <field name="costA3Black" type="integer" nullable="true"/>
     <field name="costA3Colour" type="integer" nullable="true"/>
+    <field name="permissionName" type="string" length="32"/>
     <field name="deletedAt" type="datetime" nullable="true"/>
 
     <field name="createdAt" type="datetime">

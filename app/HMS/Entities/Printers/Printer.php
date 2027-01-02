@@ -58,6 +58,11 @@ class Printer
     protected $costA3Colour;
 
     /**
+     * @var string
+     */
+    protected $permissionName;
+
+    /**
      * @var Carbon
      */
     protected $deletedAt;
@@ -249,6 +254,30 @@ class Printer
     public function setCostA3Colour($costA3Colour): self
     {
         $this->costA3Colour = $costA3Colour;
+
+        return $this;
+    }
+
+    /**
+     * Gets the printer's permission name.
+     *
+     * @return null|string
+     */
+    public function getPermissionName(): ?string
+    {
+        return $this->permissionName;
+    }
+
+    /**
+     * Sets the printer's permission name.
+     *
+     * @param string $permissionName
+     *
+     * @return self
+     */
+    public function setPermissionName($permissionName): self
+    {
+        $this->permissionName = $permissionName;
 
         return $this;
     }

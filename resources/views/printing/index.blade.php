@@ -22,6 +22,7 @@
       </thead>
       <tbody>
         @foreach ($printers as $printer)
+        @canany(['printers.' . $printer->getPermissionName() . '.print', 'printers.edit'])
         <tr>
           <td data-title="Name" class="align-middle">
             {{ $printer->getPrinterName() }}
@@ -65,6 +66,7 @@
             </a>
           </td>
           @endcan
+          @endcanany
         </tr>
         @endforeach
       </tbody>

@@ -10,7 +10,7 @@
 
   <div class="form-group">
     <label for="ippUri" class="form-label">Target IPP Printer</label>
-    <input class="form-control" id="ippUri" type="text" name="ippUri" value="{{ old('ippUri', $printer->getIppUri()) }}" required autofocus>
+    <input class="form-control" id="ippUri" type="text" name="ippUri" value="{{ old('ippUri', $printer->getIppUri()) }}" required>
     @if ($errors->has('ippUri'))
       <p class="help-text">
         <strong>{{ $errors->first('ippUri') }}</strong>
@@ -52,6 +52,32 @@
         <strong>{{ $errors->first('costA3Colour') }}</strong>
       </p>
     </div>
+  </div>
+
+
+  <div class="form-group">
+    <label for="permissionName">Permission Name:</label>
+    <input type="text" class="form-control" id="permissionName" name="permissionName" value="{{ old('permissionName', $printer->getPermissionName()) }}" @if ($printer->getPermissionName()) disabled @endif />
+    <p class="help-text">
+      <strong>{{ $errors->first('permissionName') }}</strong>
+    </p>
+    <small class="form-text text-muted">
+      This should be a short name for the printer, without any special characters. This cannot be changed later.
+    </small>
+  </div>
+
+  <div class="form-group">
+    <label for="printRoles">Roles able to print:</label>
+    <select class="js-permission-select custom-select" style="width: 100%" id="printRoles" name="printRoles[]" multiple="multiple">
+      @foreach ($roles as $role)
+        <option value="{{ $role->getName() }}" {{ $role->getPermissions()->contains($canPrint) ? 'selected="selected"' : '' }}>
+          {{ $role->getDisplayName() }}
+        </option>
+      @endforeach
+    </select>
+    <small class="form-text text-muted">
+      They must also have the <strong>printers.print</strong> role.
+    </small>
   </div>
 
   <button type="submit" class="btn btn-primary mt-3">

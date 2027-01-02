@@ -4,6 +4,7 @@ namespace HMS\Tools;
 
 use HMS\Entities\Tools\Tool;
 use HMS\Entities\Tools\ToolState;
+use HMS\Entities\Role;
 use HMS\Entities\User;
 use HMS\Factories\Tools\ToolFactory;
 use HMS\Repositories\PermissionRepository;
@@ -150,8 +151,8 @@ class ToolManager
         int $bookingLength,
         int $lengthMax,
         int $bookingsMax = 1,
-        ?Role $responsibleTeam = null,
-        ?string $link = null,
+        ?Role $responsibleTeam,
+        ?string $link,
         bool $hidden = false
     ) {
         // TODO: check tool name is unique
@@ -261,6 +262,8 @@ class ToolManager
         }
         if (isset($details['link'])) {
             $tool->setLink($details['link']);
+        } else {
+            $tool->setLink(null);
         }
 
         $this->toolRepository->save($tool);

@@ -16,7 +16,7 @@
     <field name="bookingLength" type="integer" column="booking_length"/>
     <field name="lengthMax" type="integer" column="length_max"/>
     <field name="bookingsMax" type="integer" column="bookings_max"/>
-    <field name="link" type="string" length="255"/>
+    <field name="link" type="string" length="255" nullable="true"/>
     <field name="hidden" type="boolean">
       <options>
         <option name="default">0</option>

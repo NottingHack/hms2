@@ -17,7 +17,7 @@ final class Version20261228123145_add_tool_link extends AbstractMigration
     public function up(Schema $schema): void
     {
         $this->addSql(<<<'SQL'
-            ALTER TABLE tools ADD link VARCHAR(255) NOT NULL
+            ALTER TABLE tools ADD link VARCHAR(255)
         SQL);
     }
 

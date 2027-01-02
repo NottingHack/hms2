@@ -181,7 +181,8 @@ class ToolController extends Controller
             'lengthMax' => 'required|integer|min:0',
             'bookingsMax' => 'required|integer|min:1',
             'hidden' => 'sometimes|required',
-            'link' => 'sometimes|url',
+            'responsibleTeam' => 'sometimes|nullable',
+            'link' => 'sometimes|nullable|url',
         ]);
 
         $tool = $this->toolManager->create(
@@ -192,7 +193,7 @@ class ToolController extends Controller
             $request->bookingLength,
             $request->lengthMax,
             $request->bookingsMax,
-            $this->roleRepository->findOneByName($request->responsibleTeam),
+            isset($request->responsibleTeam) ? $this->roleRepository->findOneByName($request->responsibleTeam) : null,
             $request->link,
             isset($request->hidden) ? true : false,
         );
@@ -348,7 +349,7 @@ class ToolController extends Controller
             'bookingsMax' => 'required|integer|min:1',
             'hidden' => 'sometimes|required',
             'responsibleTeam' => 'sometimes|nullable|string',
-            'link' => 'sometimes|url',
+            'link' => 'sometimes|nullable|url',
         ]);
 
         $this->toolManager->update($tool, $request->all());

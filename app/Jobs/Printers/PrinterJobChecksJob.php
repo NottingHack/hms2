@@ -43,10 +43,12 @@ class PrinterJobChecksJob implements ShouldQueue
                 $printerJob->setStatus(PrinterJobStatus::COMPLETE);
                 $printerJobRepository->save($printerJob);
 
-                $transaction = new Transaction($printerJob->getUser(), -$printerJob->getCost(), TransactionState::COMPLETE)
-                    ->setType(TransactionType::PRINTING)
-                    ->setDescription($printerJob);
-                $transactionRepository->saveAndUpdateBalance($transaction);
+                if ($printerJob->getCost() > 0) {
+                    $transaction = new Transaction($printerJob->getUser(), -$printerJob->getCost(), TransactionState::COMPLETE)
+                        ->setType(TransactionType::PRINTING)
+                        ->setDescription($printerJob);
+                    $transactionRepository->saveAndUpdateBalance($transaction);
+                }
             }
 
             if ($state === IPPJobState::CANCELED || $state === IPPJobState::ABORTED) {

@@ -27,8 +27,14 @@ class Printer
      */
     protected $ippUri;
 
+    /**
+     * @var string
+     */
     protected $ippUsername;
 
+    /**
+     * @var string
+     */
     protected $ippPassword;
 
     /**
@@ -76,7 +82,7 @@ class Printer
      *
      * @return int
      */
-    public function getPrinterId(): int
+    public function getPrinterId(): ?int
     {
         return $this->printerId;
     }
@@ -86,19 +92,47 @@ class Printer
      *
      * @return string
      */
-    public function getPrinterName(): string
+    public function getPrinterName(): ?string
     {
         return $this->printerName;
     }
 
     /**
+     * Set the printer's name.
+     *
+     * @param string $printerName
+     *
+     * @return self
+     */
+    public function setPrinterName(string $printerName): self
+    {
+        $this->printerName = $printerName;
+
+        return $this;
+    }
+
+    /**
      * Get the IPP URI which requests are forwarded to.
      *
-     * $return string
+     * @return string
      */
-    public function getIppUri(): string
+    public function getIppUri(): ?string
     {
         return $this->ippUri;
+    }
+
+    /**
+     * Set the IPP URI which requests are forwarded to.
+     *
+     * @param string $ippUri
+     *
+     * @return self
+     */
+    public function setIppUri(string $ippUri): self
+    {
+        $this->ippUri = $ippUri;
+
+        return $this;
     }
 
     /**
@@ -128,9 +162,23 @@ class Printer
      *
      * @return int|null
      */
-    public function getCostA4Black()
+    public function getCostA4Black(): ?int
     {
         return $this->costA4Black;
+    }
+
+    /**
+     * Set the cost in pence for an A4 Black/White impression.
+     *
+     * @param int $costA4Black
+     *
+     * @return self
+     */
+    public function setCostA4Black($costA4Black): self
+    {
+        $this->costA4Black = $costA4Black;
+
+        return $this;
     }
 
     /**
@@ -138,9 +186,23 @@ class Printer
      *
      * @return int|null
      */
-    public function getCostA4Colour()
+    public function getCostA4Colour(): ?int
     {
         return $this->costA4Colour;
+    }
+
+    /**
+     * Set the cost in pence for an A4 Colou impression.
+     *
+     * @param int $costA4Colour
+     *
+     * @return self
+     */
+    public function setCostA4Colour($costA4Colour): self
+    {
+        $this->costA4Colour = $costA4Colour;
+
+        return $this;
     }
 
     /**
@@ -148,9 +210,23 @@ class Printer
      *
      * @return int|null
      */
-    public function getCostA3Black()
+    public function getCostA3Black(): ?int
     {
         return $this->costA3Black;
+    }
+
+    /**
+     * Set the cost in pence for an A3 Black/White impression.
+     *
+     * @param int $costA3Black
+     *
+     * @return self
+     */
+    public function setCostA3Black($costA3Black): self
+    {
+        $this->costA3Black = $costA3Black;
+
+        return $this;
     }
 
     /**
@@ -158,9 +234,23 @@ class Printer
      *
      * @return int|null
      */
-    public function getCostA3Colour()
+    public function getCostA3Colour(): ?int
     {
         return $this->costA3Colour;
+    }
+
+    /**
+     * Set the cost in pence for an A3 Colou impression.
+     *
+     * @param int $costA3Colour
+     *
+     * @return self
+     */
+    public function setCostA3Colour($costA3Colour): self
+    {
+        $this->costA3Colour = $costA3Colour;
+
+        return $this;
     }
 
     /**

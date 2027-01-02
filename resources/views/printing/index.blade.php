@@ -15,6 +15,9 @@
           <th>£/A3 BW</th>
           <th>£/A3 Colour</th>
           <th>IPP URI</th>
+          @can('printers.edit')
+          <th>Actions</th>
+          @endcan
         </tr>
       </thead>
       <tbody>
@@ -54,10 +57,22 @@
                </div>
             </div>
           </td>
+          @can('printers.edit')
+          <td data-title="Actions" class="align-middle">
+            <a href="{{ route('printing.editPrinter', $printer->getPrinterId()) }}"
+              class="btn btn-primary btn-sm">
+              <i class="far fa-edit"></i> Edit
+            </a>
+          </td>
+          @endcan
         </tr>
         @endforeach
       </tbody>
     </table>
+
+    @can('printers.edit')
+    <a href="{{ route('printing.addPrinter') }}" class="btn btn-primary">Add a Printer</a>
+    @endcan
   </div>
 </div>
 @endsection

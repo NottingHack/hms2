@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Printers;
 
 use App\Http\Controllers\Controller;
-use HMS\Entites\User;
+use HMS\Entities\Printers\Printer;
 use HMS\Repositories\Printers\PrinterJobRepository;
 use HMS\Repositories\Printers\PrinterRepository;
 use Illuminate\Http\Request;
@@ -34,8 +34,8 @@ class PrintingController extends Controller
         $this->printerRepository = $printerRepository;
         $this->printerJobRepository = $printerJobRepository;
 
-        $this->middleware('can:printers.print')->only(['index']);
-        $this->middleware('can:printers.edit')->only(['edit', 'update', 'destroy']);
+        $this->middleware('can:printers.print')->only(['index', 'jobs', 'webprint', 'submitWebPrint']);
+        $this->middleware('can:printers.edit')->only(['editPrinter', 'submitEditPrinter', 'addPrinter', 'submitAddPrinter']);
     }
 
     /**
@@ -104,4 +104,66 @@ class PrintingController extends Controller
 
         return redirect(route('printing.jobs'));
     }
+
+    public function addPrinter()
+    {
+        $printer = new Printer();
+
+        return view('printing.create')
+            ->with('printer', $printer);
+    }
+
+    public function submitAddPrinter(Request $request)
+    {
+        $request->validate([
+            'printerName' => 'required|string|max:255',
+            'ippUri' => 'required|string|max:255',
+            'costA4Black' => 'required|int|min:0',
+            'costA4Colour' => 'required|int|min:0',
+            'costA3Black' => 'required|int|min:0',
+            'costA3Colour' => 'required|int|min:0',
+        ]);
+
+        $printer = new Printer()
+            ->setPrinterName($request->printerName)
+            ->setIppUri($request->ippUri)
+            ->setCostA4Black($request->costA4Black)
+            ->setCostA4Colour($request->costA4Colour)
+            ->setCostA3Black($request->costA3Black)
+            ->setCostA3Colour($request->costA3Colour);
+
+        $this->printerRepository->save($printer);
+
+        return redirect(route('printing.index'));
+    }
+
+    public function editPrinter(Printer $printer)
+    {
+        return view('printing.edit')
+            ->with('printer', $printer);
+    }
+
+    public function submitEditPrinter(Request $request, Printer $printer)
+    {
+        $request->validate([
+            'printerName' => 'required|string|max:255',
+            'ippUri' => 'required|string|max:255',
+            'costA4Black' => 'required|int|min:0',
+            'costA4Colour' => 'required|int|min:0',
+            'costA3Black' => 'required|int|min:0',
+            'costA3Colour' => 'required|int|min:0',
+        ]);
+
+        $printer->setPrinterName($request->printerName)
+                ->setIppUri($request->ippUri)
+                ->setCostA4Black($request->costA4Black)
+                ->setCostA4Colour($request->costA4Colour)
+                ->setCostA3Black($request->costA3Black)
+                ->setCostA3Colour($request->costA3Colour);
+
+        $this->printerRepository->save($printer);
+
+        return redirect(route('printing.index'));
+    }
+
 }

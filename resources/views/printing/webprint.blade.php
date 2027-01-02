@@ -7,7 +7,7 @@
     <p>Printing from this form currently only supports PDF files.</p>
 
     <div class="card">
-      <form method="POST" action="{{ route('printing.webprint.submit') }}" enctype="multipart/form-data">
+      <form method="POST" action="{{ route('printing.webPrint.submit') }}" enctype="multipart/form-data">
         @csrf
         <div class="card-header">
           PDF Upload

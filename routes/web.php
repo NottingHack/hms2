@@ -206,10 +206,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('labels', LabelTemplateController::class);
 
     // Printing
-    Route::get('printing/printers', [PrintingController::class, 'index'])->name('printing.index');
-    Route::get('printing/jobs', [PrintingController::class, 'jobs'])->name('printing.jobs');
-    Route::get('printing/webprint', [PrintingController::class, 'webPrint'])->name('printing.webprint');
-    Route::post('printing/webprint', [PrintingController::class, 'submitWebPrint'])->name('printing.webprint.submit');
+    Route::prefix('printing')->name('printing.')->group(function () {
+        Route::get('/printers', [PrintingController::class, 'index'])->name('index');
+        Route::get('/jobs', [PrintingController::class, 'jobs'])->name('jobs');
+        Route::get('/printers/add', [PrintingController::class, 'addPrinter'])->name('addPrinter');
+        Route::post('/printers/add', [PrintingController::class, 'submitAddPrinter'])->name('addPrinter.submit');
+        Route::get('/printers/edit/{printer}', [PrintingController::class, 'editPrinter'])->name('editPrinter');
+        Route::post('/printers/edit/{printer}', [PrintingController::class, 'submitEditPrinter'])->name('editPrinter.submit');
+
+        // Web Printing
+        Route::get('/webprint', [PrintingController::class, 'webPrint'])->name('webPrint');
+        Route::post('/webprint', [PrintingController::class, 'submitWebPrint'])->name('webPrint.submit');
+    });
 
     // Membership
     Route::get('membership', [MembershipController::class, 'index'])->name('membership.index');

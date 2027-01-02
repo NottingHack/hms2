@@ -88,8 +88,8 @@ return [
                 ],
                 'webprint' => [
                     'text' => '<i class="fas fa-file-pdf fa-fw"></i> Web Print',
-                    'route' => 'printing.webprint',
-                    'match' => 'printing.webprint',
+                    'route' => 'printing.webPrint',
+                    'match' => 'printing.webPrint',
                     'permissions' => ['printers.print'],
                 ],
             ],
